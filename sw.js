@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jejak-hujan-1870-v2';
+const CACHE_NAME = 'jejak-hujan-1870-v3';
 
 const CORE_ASSETS = [
   './',
@@ -74,9 +74,7 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => {
-          if (request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
+          if (request.mode === 'navigate') return caches.match('./index.html');
           return new Response('', { status: 503, statusText: 'Offline' });
         });
     })

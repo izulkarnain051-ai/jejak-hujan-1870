@@ -1506,5 +1506,66 @@
     ],
     "confession": "Kajian saya jauh lebih bernilai daripada nyawa seorang akauntan yang tamak!",
     "epilogueNote": "Formula rahsia Hana Takahashi dirampas polis. Kini hanya tinggal babak klimaks: Kripta Kabus Utara."
+  },
+  "enemies": [
+    {
+      "id": "E4-1",
+      "type": "ENEMY-THUG",
+      "name": "Samseng Kilang",
+      "col": 9.5,
+      "row": 16.5,
+      "speed": 1.85,
+      "waypoints": [
+        [
+          7.5,
+          16.5
+        ],
+        [
+          14.0,
+          16.5
+        ]
+      ]
+    },
+    {
+      "id": "E4-2",
+      "type": "ENEMY-THUG",
+      "name": "Pengawal Besi",
+      "col": 16.5,
+      "row": 13.0,
+      "speed": 1.85,
+      "waypoints": [
+        [
+          13.5,
+          13.0
+        ],
+        [
+          21.5,
+          13.0
+        ]
+      ]
+    },
+    {
+      "id": "E4-3",
+      "type": "ENEMY-ASSASSIN",
+      "name": "Pemburu Malam",
+      "col": 6.0,
+      "row": 11.0,
+      "speed": 2.1,
+      "waypoints": [
+        [
+          4.5,
+          11.0
+        ],
+        [
+          11.5,
+          11.0
+        ]
+      ]
+    }
+  ],
+  "showdown": {
+    "weapon": "Asid Makmal & Sepana Besi",
+    "rounds": 3,
+    "windowSec": 1.8
   }
 }

@@ -1856,5 +1856,30 @@
     ],
     "confession": "Dia mahu merampas kedai saya esok pagi... Saya tak ada pilihan lain!",
     "epilogueNote": "Alibi Kassim Vance runtuh sepenuhnya. Konstabel Miller menahan beliau sementara petunjuk rahsia menunjuk ke arah Dermaga Kabus."
+  },
+  "enemies": [
+    {
+      "id": "E1-1",
+      "type": "ENEMY-THUG",
+      "name": "Penyerang Lorong",
+      "col": 8.5,
+      "row": 22.0,
+      "speed": 1.65,
+      "waypoints": [
+        [
+          5.5,
+          22.0
+        ],
+        [
+          15.5,
+          22.0
+        ]
+      ]
+    }
+  ],
+  "showdown": {
+    "weapon": "Pisau Lipat Berdarah",
+    "rounds": 2,
+    "windowSec": 2.4
   }
 }

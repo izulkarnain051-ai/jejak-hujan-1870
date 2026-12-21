@@ -1520,5 +1520,66 @@
     ],
     "confession": "Bandar ini sentiasa gelap, Detektif... Jika saya tidak melakukannya, orang lain akan mengambil tempat saya.",
     "epilogueNote": "Dr. Victor Moreau akhirnya ditangkap. Buat kali pertama, matahari terbit menembusi hujan pagi di bandar 1870 — Legenda Bandar 1870 telah tercipta!"
+  },
+  "enemies": [
+    {
+      "id": "E5-1",
+      "type": "ENEMY-ASSASSIN",
+      "name": "Pengikut Kripta",
+      "col": 7.5,
+      "row": 15.5,
+      "speed": 2.1,
+      "waypoints": [
+        [
+          5.5,
+          15.5
+        ],
+        [
+          11.5,
+          15.5
+        ]
+      ]
+    },
+    {
+      "id": "E5-2",
+      "type": "ENEMY-ASSASSIN",
+      "name": "Bayang Pembunuh",
+      "col": 16.5,
+      "row": 15.5,
+      "speed": 2.15,
+      "waypoints": [
+        [
+          14.5,
+          15.5
+        ],
+        [
+          20.5,
+          15.5
+        ]
+      ]
+    },
+    {
+      "id": "E5-3",
+      "type": "ENEMY-ASSASSIN",
+      "name": "Pelindung Dalang",
+      "col": 12.5,
+      "row": 11.5,
+      "speed": 2.25,
+      "waypoints": [
+        [
+          9.5,
+          11.5
+        ],
+        [
+          15.5,
+          11.5
+        ]
+      ]
+    }
+  ],
+  "showdown": {
+    "weapon": "Pisau Bedah (Scalpel)",
+    "rounds": 3,
+    "windowSec": 1.65
   }
 }

@@ -1,4 +1,4 @@
-// js/main.js — Pengawal utama Jejak Hujan: 1870 v2.0 (Poster Home, Ruang Dalaman, Zum Kamera & Potret Ekspresi)
+// js/main.js — Pengawal utama Jejak Hujan: 1870 v3.0 (Pertempuran, Elak/Silau, & Konfrontasi Pembunuh)
 
 import { AssetManager } from './assets.js';
 import { StorageManager } from './storage.js';
@@ -19,6 +19,8 @@ class JejakHujanApp {
     this.accuseSuspectId = null;
     this.accuseEvidenceId = null;
     this.toastTimer = null;
+    this.hurtFlashTimer = null;
+    this.showdown = { active: false, round: 0, total: 2, required: 'dodge', timer: 0, maxTime: 2.0, rafId: null, lastTs: 0 };
   }
 
   async init() {
@@ -30,7 +32,7 @@ class JejakHujanApp {
     try {
       await this.assets.loadAll((p) => {
         if (loadBar) loadBar.style.width = `${Math.round(p * 100)}%`;
-        if (loadText) loadText.textContent = `Memuatkan dunia 1870... ${Math.round(p * 100)}%`;
+        if (loadText) loadText.textContent = `Membuka arkib kes 1870... ${Math.round(p * 100)}%`;
       });
     } catch (err) {
       if (loadText) loadText.textContent = `Ralat memuatkan aset: ${err.message}`;
@@ -38,24 +40,18 @@ class JejakHujanApp {
     }
 
     this.assets.setSfxEnabled(this.storage.data.sfxEnabled);
-
     for (let n = 61; n <= 80; n++) {
-      const id = `P-${n}`;
-      this.evidenceUrls[id] = this.assets.getEvidenceDataUrl(id);
+      this.evidenceUrls[`P-${n}`] = this.assets.getEvidenceDataUrl(`P-${n}`);
     }
 
     const canvas = document.getElementById('game-canvas');
     this.dialogue = new DialogueSystem(this.assets, this.storage, this.player, {
-      onLockChange: (locked) => {
-        if (this.engine) this.engine.locked = locked;
-      },
-      onTalkingNpcChange: (npcId) => {
-        if (this.engine) this.engine.talkingNpcId = npcId;
-      },
+      onLockChange: (locked) => { if (this.engine) this.engine.locked = locked; },
+      onTalkingNpcChange: (npcId) => { if (this.engine) this.engine.talkingNpcId = npcId; },
       onHudRefresh: () => this.refreshHud(),
       onToast: (msg) => this.showToast(msg),
       onOpenAccuse: (npc) => this.openAccuseModal(npc ? npc.id : null),
-      onCaseFail: () => this.openFailModal()
+      onCaseFail: (reason) => this.openFailModal(reason)
     });
 
     this.engine = new IsometricEngine(canvas, this.assets, this.storage, this.player, {
@@ -64,7 +60,9 @@ class JejakHujanApp {
       onNpcInteract: (npc) => this.dialogue.openNpc(npc),
       onExitGate: () => this.handleExitGate(),
       onSceneChange: (room) => this.handleSceneChange(room),
-      onNearestChange: (item) => this.updateActionPrompt(item)
+      onNearestChange: (item) => this.updateActionPrompt(item),
+      onPlayerHurt: (hpLeft, attackerName) => this.handlePlayerHurt(hpLeft, attackerName),
+      onEnemyStun: (count) => this.showToast(`⚡ ${count} penyerang dipengsankan dengan Silau Lentera!`)
     });
 
     this._bindKeyboard();
@@ -74,8 +72,25 @@ class JejakHujanApp {
     this.loadCase(this.currentCaseId, false);
     this.engine.start();
 
+    setInterval(() => this._updateCooldownButtons(), 120);
+
     document.getElementById('loading-overlay').classList.add('hidden');
     this.showTitleScreen();
+  }
+
+  _updateCooldownButtons() {
+    const dBtn = document.getElementById('btn-dodge');
+    const fBtn = document.getElementById('btn-flare');
+    if (dBtn) {
+      const cd = this.player.dodgeCooldown;
+      dBtn.disabled = cd > 0;
+      dBtn.textContent = cd > 0 ? `ELAK ${cd.toFixed(1)}s` : 'ELAK';
+    }
+    if (fBtn) {
+      const cd = this.player.flareCooldown;
+      fBtn.disabled = cd > 0;
+      fBtn.textContent = cd > 0 ? `SILAU ${cd.toFixed(1)}s` : 'SILAU';
+    }
   }
 
   _getAllCaseEvidenceCount(caseData) {
@@ -85,18 +100,14 @@ class JejakHujanApp {
   }
 
   _getAllCaseSuspects(caseData) {
-    const out = [];
-    const seen = new Set();
-    const addFrom = (arr) => {
+    const out = [], seen = new Set();
+    const add = (arr) => {
       for (const npc of arr || []) {
-        if (npc.isSuspect && !seen.has(npc.id)) {
-          seen.add(npc.id);
-          out.push(npc);
-        }
+        if (npc.isSuspect && !seen.has(npc.id)) { seen.add(npc.id); out.push(npc); }
       }
     };
-    addFrom(caseData.npcs);
-    for (const r of caseData.interiors || []) addFrom(r.npcs);
+    add(caseData.npcs);
+    for (const r of caseData.interiors || []) add(r.npcs);
     return out;
   }
 
@@ -107,7 +118,6 @@ class JejakHujanApp {
       const btn = document.getElementById('btn-install-pwa');
       if (btn) btn.classList.remove('hidden');
     });
-
     const btn = document.getElementById('btn-install-pwa');
     if (btn) {
       btn.addEventListener('click', async () => {
@@ -128,182 +138,142 @@ class JejakHujanApp {
 
   _bindKeyboard() {
     window.addEventListener('keydown', (e) => {
-      this.player.keys.add(e.code);
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
-        e.preventDefault();
+      if (this.showdown.active) {
+        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { e.preventDefault(); this.resolveShowdownInput('dodge'); }
+        else if (e.code === 'KeyF') { e.preventDefault(); this.resolveShowdownInput('flare'); }
+        return;
       }
+
+      this.player.keys.add(e.code);
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+
       if (e.code === 'KeyE' || e.code === 'Space') {
-        if (this.dialogue.mode === 'npc') {
-          this.dialogue.finishTyping();
-        } else if (!this.engine.locked) {
-          this.assets.unlockAudio();
-          this.engine.interactNearest();
-        }
+        if (this.dialogue.mode === 'npc') this.dialogue.finishTyping();
+        else if (!this.engine.locked) { this.assets.unlockAudio(); this.engine.interactNearest(); }
+      } else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+        if (!this.engine.locked) { this.assets.unlockAudio(); this.player.triggerDodge(); }
+      } else if (e.code === 'KeyF') {
+        if (!this.engine.locked) { this.assets.unlockAudio(); this.player.triggerFlare(this.engine); }
       } else if (e.code === 'Escape') {
         this.closeAllModals();
         this.dialogue.close();
       }
     });
-
-    window.addEventListener('keyup', (e) => {
-      this.player.keys.delete(e.code);
-    });
+    window.addEventListener('keyup', (e) => this.player.keys.delete(e.code));
   }
 
   _bindVirtualPad() {
     const pad = document.getElementById('virtual-dpad');
-    if (!pad) return;
-    const dirs = pad.querySelectorAll('[data-dx]');
-    for (const btn of dirs) {
-      const dx = Number(btn.dataset.dx);
-      const dy = Number(btn.dataset.dy);
-      const start = (e) => {
-        e.preventDefault();
-        this.assets.unlockAudio();
-        btn.classList.add('pressed');
-        this.player.setVirtualDir(dx, dy);
-      };
-      const end = () => {
-        btn.classList.remove('pressed');
-        this.player.setVirtualDir(0, 0);
-      };
-      btn.addEventListener('pointerdown', start);
-      btn.addEventListener('pointerup', end);
-      btn.addEventListener('pointercancel', end);
-      btn.addEventListener('pointerleave', end);
+    if (pad) {
+      for (const btn of pad.querySelectorAll('[data-dx]')) {
+        const dx = Number(btn.dataset.dx), dy = Number(btn.dataset.dy);
+        const start = (e) => { e.preventDefault(); this.assets.unlockAudio(); btn.classList.add('pressed'); this.player.setVirtualDir(dx, dy); };
+        const end = () => { btn.classList.remove('pressed'); this.player.setVirtualDir(0, 0); };
+        btn.addEventListener('pointerdown', start);
+        btn.addEventListener('pointerup', end);
+        btn.addEventListener('pointercancel', end);
+        btn.addEventListener('pointerleave', end);
+      }
     }
-
     const actionBtn = document.getElementById('btn-touch-action');
     if (actionBtn) {
       actionBtn.addEventListener('click', () => {
         this.assets.unlockAudio();
-        if (!this.engine.interactNearest()) {
-          this.showToast('Hampiri bukti, pintu bercahaya, atau watak.');
-        }
+        if (!this.engine.interactNearest()) this.showToast('Hampiri bukti, pintu bercahaya, atau watak.');
       });
     }
+    const dBtn = document.getElementById('btn-dodge');
+    if (dBtn) dBtn.addEventListener('click', () => { this.assets.unlockAudio(); if (!this.engine.locked) this.player.triggerDodge(); });
+    const fBtn = document.getElementById('btn-flare');
+    if (fBtn) fBtn.addEventListener('click', () => { this.assets.unlockAudio(); if (!this.engine.locked) this.player.triggerFlare(this.engine); });
   }
 
   _bindUiButtons() {
     document.getElementById('btn-start-game').addEventListener('click', () => {
-      this.assets.unlockAudio();
-      this.assets.playSfx('click');
+      this.assets.unlockAudio(); this.assets.playSfx('click');
       document.getElementById('title-screen').classList.add('hidden');
       this.openIntroBanner();
     });
-
     document.getElementById('btn-title-cases').addEventListener('click', () => {
-      this.assets.unlockAudio();
-      this.assets.playSfx('click');
+      this.assets.unlockAudio(); this.assets.playSfx('click');
       document.getElementById('title-screen').classList.add('hidden');
       this.openCaseSelector();
     });
-
-    document.getElementById('btn-open-cases').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      this.openCaseSelector();
-    });
-
-    document.getElementById('btn-zoom-in').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      this.engine.adjustZoom(0.25);
-    });
-
-    document.getElementById('btn-zoom-out').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      this.engine.adjustZoom(-0.25);
-    });
-
-    document.getElementById('btn-exit-room').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      this.engine.exitInterior();
-    });
-
+    document.getElementById('btn-open-cases').addEventListener('click', () => { this.assets.playSfx('click'); this.openCaseSelector(); });
+    document.getElementById('btn-zoom-in').addEventListener('click', () => { this.assets.playSfx('click'); this.engine.adjustZoom(0.25); });
+    document.getElementById('btn-zoom-out').addEventListener('click', () => { this.assets.playSfx('click'); this.engine.adjustZoom(-0.25); });
+    document.getElementById('btn-exit-room').addEventListener('click', () => { this.assets.playSfx('click'); this.engine.exitInterior(); });
     document.getElementById('btn-toggle-audio').addEventListener('click', () => {
       this.assets.unlockAudio();
-      const next = !this.storage.data.sfxEnabled;
-      this.storage.data.sfxEnabled = next;
+      this.storage.data.sfxEnabled = !this.storage.data.sfxEnabled;
       this.storage.save();
-      this.assets.setSfxEnabled(next);
+      this.assets.setSfxEnabled(this.storage.data.sfxEnabled);
       this.refreshHud();
     });
-
     document.getElementById('btn-toggle-bag').addEventListener('click', () => {
       this.assets.playSfx('click');
       document.getElementById('bag-panel').classList.toggle('collapsed');
     });
-
     document.getElementById('btn-intro-begin').addEventListener('click', () => {
       this.assets.playSfx('click');
       document.getElementById('intro-modal').classList.add('hidden');
       this.engine.locked = false;
     });
-
     document.getElementById('btn-close-cases').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      document.getElementById('case-modal').classList.add('hidden');
-      this.engine.locked = false;
+      this.assets.playSfx('click'); document.getElementById('case-modal').classList.add('hidden'); this.engine.locked = false;
     });
-
     document.getElementById('btn-close-evidence').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      document.getElementById('evidence-modal').classList.add('hidden');
-      this.engine.locked = false;
+      this.assets.playSfx('click'); document.getElementById('evidence-modal').classList.add('hidden'); this.engine.locked = false;
     });
-
     document.getElementById('btn-close-accuse').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      document.getElementById('accuse-modal').classList.add('hidden');
-      this.engine.locked = this.dialogue.mode === 'npc';
+      this.assets.playSfx('click'); document.getElementById('accuse-modal').classList.add('hidden'); this.engine.locked = this.dialogue.mode === 'npc';
     });
-
-    document.getElementById('btn-confirm-accuse').addEventListener('click', () => {
-      this.submitAccusation();
-    });
-
+    document.getElementById('btn-confirm-accuse').addEventListener('click', () => this.submitAccusation());
+    document.getElementById('btn-sd-dodge').addEventListener('click', () => this.resolveShowdownInput('dodge'));
+    document.getElementById('btn-sd-flare').addEventListener('click', () => this.resolveShowdownInput('flare'));
     document.getElementById('btn-solved-continue').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      document.getElementById('solved-modal').classList.add('hidden');
-      const caseData = this.assets.cases[this.currentCaseId];
-      if (caseData.isFinalCase) this.openEpilogue();
-      else {
-        this.engine.locked = false;
-        this.showToast('Terokai Pintu Gerbang Kabus atau pilih babak seterusnya.');
-      }
+      this.assets.playSfx('click'); document.getElementById('solved-modal').classList.add('hidden');
+      if (this.assets.cases[this.currentCaseId].isFinalCase) this.openEpilogue();
+      else { this.engine.locked = false; this.showToast('Terokai Pintu Gerbang Kabus atau pilih babak seterusnya.'); }
     });
-
     document.getElementById('btn-solved-next').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      document.getElementById('solved-modal').classList.add('hidden');
+      this.assets.playSfx('click'); document.getElementById('solved-modal').classList.add('hidden');
       if (this.currentCaseId < 5) this.loadCase(this.currentCaseId + 1, true);
       else this.openEpilogue();
     });
-
     document.getElementById('btn-fail-retry').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      document.getElementById('fail-modal').classList.add('hidden');
+      this.assets.playSfx('click'); document.getElementById('fail-modal').classList.add('hidden');
       this.storage.resetCase(this.currentCaseId);
       this.loadCase(this.currentCaseId, true);
     });
-
     document.getElementById('btn-epilogue-replay').addEventListener('click', () => {
-      this.assets.playSfx('click');
-      document.getElementById('epilogue-modal').classList.add('hidden');
-      this.loadCase(1, false);
-      this.openCaseSelector();
+      this.assets.playSfx('click'); document.getElementById('epilogue-modal').classList.add('hidden');
+      this.loadCase(1, false); this.openCaseSelector();
     });
+  }
+
+  handlePlayerHurt(hpLeft, attackerName) {
+    this.flashHurt();
+    this.refreshHud();
+    this.showToast(`⚠ Diserang oleh ${attackerName}! (-1 ♥ Nyawa) — Tekan F (Silau) atau Shift (Elak)!`);
+    if (hpLeft <= 0) {
+      this.openFailModal('Nyawa Detektif Armand habis akibat serangan hendap!');
+    }
+  }
+
+  flashHurt() {
+    const el = document.getElementById('hurt-flash');
+    if (!el) return;
+    el.classList.add('active');
+    if (this.hurtFlashTimer) clearTimeout(this.hurtFlashTimer);
+    this.hurtFlashTimer = setTimeout(() => el.classList.remove('active'), 360);
   }
 
   handleSceneChange(room) {
     this.dialogue.close();
     const exitBtn = document.getElementById('btn-exit-room');
-    if (room) {
-      exitBtn.classList.remove('hidden');
-      this.showToast(`Memasuki: ${room.name}`);
-    } else {
-      exitBtn.classList.add('hidden');
-      this.showToast('Kembali ke kawasan luar');
-    }
+    if (room) { exitBtn.classList.remove('hidden'); this.showToast(`Memasuki: ${room.name}`); }
+    else { exitBtn.classList.add('hidden'); this.showToast('Kembali ke kawasan luar'); }
     this.refreshHud();
   }
 
@@ -322,6 +292,7 @@ class JejakHujanApp {
   loadCase(caseId, showIntro = true) {
     const data = this.assets.cases[caseId];
     if (!data) return;
+    this.stopShowdown();
     this.currentCaseId = caseId;
     this.storage.setCurrentCase(caseId);
     this.engine.loadCase(data);
@@ -338,7 +309,7 @@ class JejakHujanApp {
     document.getElementById('intro-kicker').textContent = `${data.difficulty} • ${data.timeLabel}`;
     document.getElementById('intro-title').textContent = data.intro.title;
     document.getElementById('intro-summary').textContent = data.intro.summary;
-    document.getElementById('intro-objective').textContent = data.intro.objective;
+    document.getElementById('intro-objective').textContent = `${data.intro.objective} Awas penyerang sindiket di lorong gelap — guna [Shift] Elak & [F] Silau Lentera!`;
     document.getElementById('intro-modal').classList.remove('hidden');
   }
 
@@ -350,6 +321,17 @@ class JejakHujanApp {
     document.getElementById('hud-case-title').textContent = room
       ? `${data.shortTitle.toUpperCase()} — ${room.name.toUpperCase()}`
       : (data ? data.title.toUpperCase() : 'JEJAK HUJAN: 1870');
+
+    const hpEl = document.getElementById('hud-hp');
+    if (hpEl) {
+      hpEl.innerHTML = '';
+      for (let i = 0; i < this.player.maxHp; i++) {
+        const h = document.createElement('span');
+        h.className = i < this.player.hp ? 'heart filled' : 'heart empty';
+        h.textContent = '♥';
+        hpEl.appendChild(h);
+      }
+    }
 
     const starsEl = document.getElementById('hud-stars');
     starsEl.innerHTML = '';
@@ -385,19 +367,11 @@ class JejakHujanApp {
         const def = this.assets.propsById[evId];
         if (!def) continue;
         const item = document.createElement('button');
-        item.type = 'button';
-        item.className = 'bag-item';
-        const img = document.createElement('img');
-        img.src = this.evidenceUrls[evId] || '';
-        img.alt = def.name;
-        const name = document.createElement('span');
-        name.textContent = def.name;
-        item.appendChild(img);
-        item.appendChild(name);
-        item.addEventListener('click', () => {
-          this.assets.playSfx('click');
-          this.openEvidenceDetail(evId);
-        });
+        item.type = 'button'; item.className = 'bag-item';
+        const img = document.createElement('img'); img.src = this.evidenceUrls[evId] || ''; img.alt = def.name;
+        const name = document.createElement('span'); name.textContent = def.name;
+        item.appendChild(img); item.appendChild(name);
+        item.addEventListener('click', () => { this.assets.playSfx('click'); this.openEvidenceDetail(evId); });
         bagList.appendChild(item);
       }
     }
@@ -406,35 +380,15 @@ class JejakHujanApp {
   updateActionPrompt(item) {
     const btn = document.getElementById('btn-touch-action');
     if (!btn) return;
-    if (!item) {
-      btn.textContent = 'SIASAT';
-      btn.classList.remove('highlight');
-    } else if (item.type === 'evidence') {
-      btn.textContent = 'KUTIP';
-      btn.classList.add('highlight');
-    } else if (item.type === 'coin') {
-      btn.textContent = 'SYILING';
-      btn.classList.add('highlight');
-    } else if (item.type === 'door') {
-      btn.textContent = 'MASUK';
-      btn.classList.add('highlight');
-    } else if (item.type === 'exit_room') {
-      btn.textContent = 'KELUAR';
-      btn.classList.add('highlight');
-    } else if (item.type === 'exit') {
-      btn.textContent = 'TERUS';
-      btn.classList.add('highlight');
-    } else {
-      btn.textContent = 'SOAL';
-      btn.classList.add('highlight');
-    }
+    const labels = { evidence: 'KUTIP', coin: 'SYILING', door: 'MASUK', exit_room: 'KELUAR', exit: 'TERUS', npc: 'SOAL' };
+    if (!item) { btn.textContent = 'SIASAT'; btn.classList.remove('highlight'); }
+    else { btn.textContent = labels[item.type] || 'SIASAT'; btn.classList.add('highlight'); }
   }
 
   handleEvidencePickup(ev) {
     const added = this.storage.addEvidence(this.currentCaseId, ev.id);
     if (!added) return;
-    this.assets.playSfx('clue');
-    this.refreshHud();
+    this.assets.playSfx('clue'); this.refreshHud();
     const def = this.assets.propsById[ev.id];
     this.showToast(`Bukti ditemui: ${def ? def.name : ev.id}`);
     this.dialogue.showNarration(`BUKTI: ${def ? def.name : ev.id}`, 'PLAYER', ev.pickupText, false, 'calm');
@@ -442,15 +396,13 @@ class JejakHujanApp {
 
   handleCoinPickup(coin) {
     if (this.storage.addCoin(this.currentCaseId, coin.id)) {
-      this.assets.playSfx('coin');
-      this.refreshHud();
+      this.assets.playSfx('coin'); this.refreshHud();
       this.showToast('+1 Syiling Emas Victoria!');
     }
   }
 
   handleExitGate() {
-    const caseData = this.assets.cases[this.currentCaseId];
-    if (caseData.isFinalCase) this.openEpilogue();
+    if (this.assets.cases[this.currentCaseId].isFinalCase) this.openEpilogue();
     else this.loadCase(this.currentCaseId + 1, true);
   }
 
@@ -468,7 +420,6 @@ class JejakHujanApp {
     this.engine.locked = true;
     const grid = document.getElementById('case-grid');
     grid.innerHTML = '';
-
     for (let i = 1; i <= 5; i++) {
       const c = this.assets.cases[i];
       const cs = this.storage.getCaseState(i);
@@ -477,25 +428,16 @@ class JejakHujanApp {
       card.type = 'button';
       card.className = 'case-card' + (i === this.currentCaseId ? ' active' : '') + (cs.solved ? ' solved' : '');
       card.innerHTML = `
-        <div class="case-card-top">
-          <span class="case-badge">BABAK ${i}</span>
-          <span class="case-diff">${c.difficulty}</span>
-        </div>
+        <div class="case-card-top"><span class="case-badge">BABAK ${i}</span><span class="case-diff">${c.difficulty}</span></div>
         <div class="case-card-title">${c.shortTitle}</div>
         <div class="case-card-sub">${c.subtitle}</div>
-        <div class="case-card-meta">
-          <span>${cs.solved ? '✓ SELESAI' : `${cs.evidence.length}/${totalEv} Bukti`}</span>
-          <span class="case-stars">${'★'.repeat(cs.stars)}${'☆'.repeat(3 - cs.stars)}</span>
-        </div>
+        <div class="case-card-meta"><span>${cs.solved ? '✓ SELESAI' : `${cs.evidence.length}/${totalEv} Bukti`}</span><span class="case-stars">${'★'.repeat(cs.stars)}${'☆'.repeat(3 - cs.stars)}</span></div>
       `;
       card.addEventListener('click', () => {
-        this.assets.playSfx('click');
-        document.getElementById('case-modal').classList.add('hidden');
-        this.loadCase(i, true);
+        this.assets.playSfx('click'); document.getElementById('case-modal').classList.add('hidden'); this.loadCase(i, true);
       });
       grid.appendChild(card);
     }
-
     document.getElementById('case-modal').classList.remove('hidden');
   }
 
@@ -503,16 +445,11 @@ class JejakHujanApp {
     const data = this.assets.cases[this.currentCaseId];
     const cs = this.storage.getCaseState(this.currentCaseId);
     this.engine.locked = true;
-
     const suspectWrap = document.getElementById('accuse-suspects');
     const evWrap = document.getElementById('accuse-evidence');
-    suspectWrap.innerHTML = '';
-    evWrap.innerHTML = '';
-
+    suspectWrap.innerHTML = ''; evWrap.innerHTML = '';
     const suspects = this._getAllCaseSuspects(data);
-    this.accuseSuspectId = suspects.some((s) => s.id === preselectNpcId)
-      ? preselectNpcId
-      : (suspects[0] ? suspects[0].id : null);
+    this.accuseSuspectId = suspects.some((s) => s.id === preselectNpcId) ? preselectNpcId : (suspects[0] ? suspects[0].id : null);
     this.accuseEvidenceId = cs.evidence[0] || null;
 
     for (const s of suspects) {
@@ -522,8 +459,7 @@ class JejakHujanApp {
       btn.className = 'pick-btn' + (s.id === this.accuseSuspectId ? ' selected' : '');
       btn.textContent = def ? def.name : s.label;
       btn.addEventListener('click', () => {
-        this.assets.playSfx('click');
-        this.accuseSuspectId = s.id;
+        this.assets.playSfx('click'); this.accuseSuspectId = s.id;
         for (const el of suspectWrap.children) el.classList.remove('selected');
         btn.classList.add('selected');
       });
@@ -531,33 +467,25 @@ class JejakHujanApp {
     }
 
     if (cs.evidence.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'bag-empty';
-      empty.textContent = 'Anda mesti mengutip sekurang-kurangnya 1 bukti dahulu!';
-      evWrap.appendChild(empty);
+      const empty = document.createElement('div'); empty.className = 'bag-empty';
+      empty.textContent = 'Anda mesti mengutip sekurang-kurangnya 1 bukti dahulu!'; evWrap.appendChild(empty);
     } else {
       for (const evId of cs.evidence) {
         const def = this.assets.propsById[evId];
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'pick-btn ev-pick' + (evId === this.accuseEvidenceId ? ' selected' : '');
-        const img = document.createElement('img');
-        img.src = this.evidenceUrls[evId] || '';
-        img.alt = def.name;
-        const lbl = document.createElement('span');
-        lbl.textContent = def.name;
-        btn.appendChild(img);
-        btn.appendChild(lbl);
+        const img = document.createElement('img'); img.src = this.evidenceUrls[evId] || ''; img.alt = def.name;
+        const lbl = document.createElement('span'); lbl.textContent = def.name;
+        btn.appendChild(img); btn.appendChild(lbl);
         btn.addEventListener('click', () => {
-          this.assets.playSfx('click');
-          this.accuseEvidenceId = evId;
+          this.assets.playSfx('click'); this.accuseEvidenceId = evId;
           for (const el of evWrap.children) el.classList.remove('selected');
           btn.classList.add('selected');
         });
         evWrap.appendChild(btn);
       }
     }
-
     document.getElementById('btn-confirm-accuse').disabled = !this.accuseSuspectId || !this.accuseEvidenceId;
     document.getElementById('accuse-modal').classList.remove('hidden');
   }
@@ -566,45 +494,145 @@ class JejakHujanApp {
     const data = this.assets.cases[this.currentCaseId];
     const sol = data.solution;
     const isCorrect = this.accuseSuspectId === sol.killerId && sol.decisiveEvidence.includes(this.accuseEvidenceId);
-
     document.getElementById('accuse-modal').classList.add('hidden');
     this.player.triggerState('accuse', 0.8);
 
     if (isCorrect) {
-      this.assets.playSfx('solved');
       this.dialogue.close();
-      const res = this.storage.completeCase(this.currentCaseId);
-      this.refreshHud();
-
-      document.getElementById('solved-title').textContent = `${data.shortTitle.toUpperCase()} DISELESAIKAN!`;
-      document.getElementById('solved-killer').textContent = `Pelaku Sebenar: ${sol.killerName}`;
-      document.getElementById('solved-confession').textContent = `"${sol.confession}"`;
-      document.getElementById('solved-note').textContent = sol.epilogueNote;
-      document.getElementById('solved-xp').textContent = `+${res.gainedXp} XP ${res.flawless ? '(Bonus Tanpa Bintang Hilang!)' : ''} • Pangkat: ${res.rank}`;
-      document.getElementById('btn-solved-next').textContent = data.isFinalCase ? 'LIHAT EPILOG MATAHARI TERBIT' : `BABAK ${this.currentCaseId + 1} →`;
-      document.getElementById('solved-modal').classList.remove('hidden');
-      this.engine.locked = true;
+      this.startKillerShowdown(data);
     } else {
       this.assets.playSfx('penalty');
       const left = this.storage.loseStar(this.currentCaseId);
       this.refreshHud();
       this.showToast('DAKWAAN SALAH! Kredibiliti -1 Bintang ★');
-      if (left <= 0) this.openFailModal();
+      if (left <= 0) this.openFailModal('Kredibiliti habis! Pembunuh melarikan diri ke dalam kabus 1870.');
       else {
         this.engine.locked = false;
-        this.dialogue.showNarration(
-          'DETEKTIF ARMAND',
-          'PLAYER',
-          'Bukti atau suspek itu tidak menepati fakta sebenar... Semak kembali bilik bangunan dan bukti pemutus!',
-          false,
-          'nervous'
-        );
+        this.dialogue.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Bukti atau suspek itu tidak menepati fakta sebenar... Semak kembali bukti pemutus!', false, 'nervous');
       }
     }
   }
 
-  openFailModal() {
+  // Dramatic Killer Counter-Attack Showdown!
+  startKillerShowdown(caseData) {
+    const sd = caseData.showdown || { weapon: 'Pisau Lipat', rounds: 2, windowSec: 2.2 };
+    this.showdown = { active: true, round: 1, total: sd.rounds, required: 'dodge', timer: sd.windowSec, maxTime: sd.windowSec, rafId: null, lastTs: performance.now() };
     this.engine.locked = true;
+
+    const modal = document.getElementById('showdown-modal');
+    this.assets.drawNpcPortrait(document.getElementById('sd-portrait'), caseData.solution.killerId, 'shocked');
+    document.getElementById('sd-title').textContent = `AWAS! ${caseData.solution.killerName.toUpperCase()} MELAWAN!`;
+    this._renderShowdownRound(caseData, sd);
+    modal.classList.remove('hidden');
+    this.assets.playSfx('alibi_break');
+
+    const loop = (ts) => {
+      if (!this.showdown.active) return;
+      const dt = Math.min(0.1, (ts - this.showdown.lastTs) / 1000);
+      this.showdown.lastTs = ts;
+      this.showdown.timer -= dt;
+      const bar = document.getElementById('sd-timer-fill');
+      if (bar) bar.style.width = `${Math.max(0, (this.showdown.timer / this.showdown.maxTime) * 100)}%`;
+      if (this.showdown.timer <= 0) {
+        this.resolveShowdownInput('timeout');
+        return;
+      }
+      this.showdown.rafId = requestAnimationFrame(loop);
+    };
+    this.showdown.rafId = requestAnimationFrame(loop);
+  }
+
+  _renderShowdownRound(caseData, sd) {
+    this.showdown.required = this.showdown.round % 2 === 1 ? 'dodge' : 'flare';
+    this.showdown.timer = sd.windowSec;
+    this.showdown.maxTime = sd.windowSec;
+    const isDodge = this.showdown.required === 'dodge';
+    document.getElementById('sd-round').textContent = `PUSINGAN ${this.showdown.round} / ${this.showdown.total}`;
+    document.getElementById('sd-prompt').textContent = isDodge
+      ? `Dia menerkam dengan ${sd.weapon}! Tekan [ELAK / SHIFT]!`
+      : `Dia mengacukan ${sd.weapon}! Tekan [SILAU LENTERA / F]!`;
+    document.getElementById('btn-sd-dodge').classList.toggle('req-pulse', isDodge);
+    document.getElementById('btn-sd-flare').classList.toggle('req-pulse', !isDodge);
+  }
+
+  resolveShowdownInput(action) {
+    if (!this.showdown.active) return;
+    const caseData = this.assets.cases[this.currentCaseId];
+    const sd = caseData.showdown || { weapon: 'Pisau Lipat', rounds: 2, windowSec: 2.2 };
+
+    if (action === this.showdown.required) {
+      this.assets.playSfx('alibi_break');
+      this.showToast(action === 'dodge' ? '⚡ Elakan tepat!' : '⚡ Silau lentera membutakan pelaku!');
+      if (this.showdown.round >= this.showdown.total) {
+        this.stopShowdown();
+        this._finishCaseSolved(caseData);
+      } else {
+        this.showdown.round += 1;
+        this._renderShowdownRound(caseData, sd);
+        this.showdown.lastTs = performance.now();
+      }
+    } else {
+      this.flashHurt();
+      this.player.invulnTimer = 0;
+      this.player.takeDamage(1);
+      this.refreshHud();
+      if (this.player.hp <= 0) {
+        this.stopShowdown();
+        this.openFailModal(`${caseData.solution.killerName} berjaya mencederakan Detektif Armand!`);
+      } else {
+        this.showToast('Terkena serangan! (-1 ♥) — Cuba bertindak pantas!');
+        this._renderShowdownRound(caseData, sd);
+        this.showdown.lastTs = performance.now();
+        this.showdown.rafId = requestAnimationFrame((ts) => {
+          if (!this.showdown.active) return;
+          this.showdown.lastTs = ts;
+          this.resolveTick(ts);
+        });
+      }
+    }
+  }
+
+  resolveTick(ts) {
+    if (!this.showdown.active) return;
+    const dt = Math.min(0.1, (ts - this.showdown.lastTs) / 1000);
+    this.showdown.lastTs = ts;
+    this.showdown.timer -= dt;
+    const bar = document.getElementById('sd-timer-fill');
+    if (bar) bar.style.width = `${Math.max(0, (this.showdown.timer / this.showdown.maxTime) * 100)}%`;
+    if (this.showdown.timer <= 0) { this.resolveShowdownInput('timeout'); return; }
+    this.showdown.rafId = requestAnimationFrame((t) => this.resolveTick(t));
+  }
+
+  stopShowdown() {
+    this.showdown.active = false;
+    if (this.showdown.rafId) { cancelAnimationFrame(this.showdown.rafId); this.showdown.rafId = null; }
+    const m = document.getElementById('showdown-modal');
+    if (m) m.classList.add('hidden');
+  }
+
+  _finishCaseSolved(data) {
+    this.assets.playSfx('solved');
+    const res = this.storage.completeCase(this.currentCaseId);
+    this.storage.data.xp += 30; // Bonus menewaskan konfrontasi
+    this.storage.save();
+    this.refreshHud();
+
+    const sol = data.solution;
+    document.getElementById('solved-title').textContent = `${data.shortTitle.toUpperCase()} DISELESAIKAN!`;
+    document.getElementById('solved-killer').textContent = `Pelaku Berjaya Ditangkap: ${sol.killerName}`;
+    document.getElementById('solved-confession').textContent = `"${sol.confession}"`;
+    document.getElementById('solved-note').textContent = sol.epilogueNote;
+    document.getElementById('solved-xp').textContent = `+${res.gainedXp + 30} XP (Termasuk +30 XP Konfrontasi!) • Pangkat: ${this.storage.getRank()}`;
+    document.getElementById('btn-solved-next').textContent = data.isFinalCase ? 'LIHAT EPILOG MATAHARI TERBIT' : `BABAK ${this.currentCaseId + 1} →`;
+    document.getElementById('solved-modal').classList.remove('hidden');
+    this.engine.locked = true;
+  }
+
+  openFailModal(reason = 'Suspek sempat menghilangkan diri ke dalam kabus malam 1870. Ulang babak ini dan semak bukti dengan teliti.') {
+    this.stopShowdown();
+    this.engine.locked = true;
+    const p = document.getElementById('fail-reason');
+    if (p) p.textContent = reason;
     document.getElementById('fail-modal').classList.remove('hidden');
   }
 
@@ -623,7 +651,7 @@ class JejakHujanApp {
     el.textContent = message;
     el.classList.add('visible');
     if (this.toastTimer) clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => el.classList.remove('visible'), 2800);
+    this.toastTimer = setTimeout(() => el.classList.remove('visible'), 3000);
   }
 }
 

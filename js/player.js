@@ -1,4 +1,4 @@
-// js/player.js — Kawalan 8-penjuru isometrik & lampu lentera terarah Detektif Armand
+// js/player.js — Kawalan 8-penjuru, HP detektif, Elak (Dodge), & Silau Lentera (Lantern Flare)
 
 const DIR_FROM_SCREEN = (sx, sy) => {
   if (sx === 0 && sy < 0) return 'N';
@@ -41,9 +41,20 @@ export class PlayerController {
     this.lastStepFrame = -1;
     this.footprints = [];
     this.footprintTimer = 0;
+
+    // Combat & survival state (v3.0)
+    this.maxHp = 5;
+    this.hp = 5;
+    this.invulnTimer = 0;
+    this.dodgeTimer = 0;
+    this.dodgeCooldown = 0;
+    this.dodgeDir = { dc: 0, dr: -1 };
+    this.flareTimer = 0;
+    this.flareCooldown = 0;
+    this.hurtTimer = 0;
   }
 
-  reset(spawn) {
+  reset(spawn, resetHp = false) {
     this.col = spawn.col;
     this.row = spawn.row;
     this.dir = spawn.dir || 'N';
@@ -54,10 +65,55 @@ export class PlayerController {
     this.target = null;
     this.footprints = [];
     this.lastStepFrame = -1;
+    this.dodgeTimer = 0;
+    this.flareTimer = 0;
+    this.hurtTimer = 0;
+    if (resetHp) {
+      this.hp = this.maxHp;
+      this.invulnTimer = 0;
+      this.dodgeCooldown = 0;
+      this.flareCooldown = 0;
+    }
   }
 
   getLanternVector() {
     return SCREEN_VEC_FROM_DIR[this.dir] || SCREEN_VEC_FROM_DIR.S;
+  }
+
+  triggerDodge() {
+    if (this.dodgeCooldown > 0 || this.dodgeTimer > 0) return false;
+    const { sx, sy } = this.getInputScreenVector();
+    if (sx !== 0 || sy !== 0) {
+      this.dodgeDir = this.screenToGridDelta(sx, sy);
+    } else {
+      const lv = this.getLanternVector();
+      this.dodgeDir = this.screenToGridDelta(lv.x, lv.y);
+    }
+    this.dodgeTimer = 0.28;
+    this.dodgeCooldown = 1.05;
+    this.invulnTimer = Math.max(this.invulnTimer, 0.36);
+    this.target = null;
+    this.assets.playSfx('step');
+    return true;
+  }
+
+  triggerFlare(engine) {
+    if (this.flareCooldown > 0) return false;
+    this.flareTimer = 0.42;
+    this.flareCooldown = 2.1;
+    this.triggerState('accuse', 0.38);
+    this.assets.playSfx('clue');
+    if (engine) engine.triggerLanternFlare(this.col, this.row);
+    return true;
+  }
+
+  takeDamage(amount = 1) {
+    if (this.invulnTimer > 0 || this.dodgeTimer > 0) return false;
+    this.hp = Math.max(0, this.hp - amount);
+    this.invulnTimer = 1.25;
+    this.hurtTimer = 0.38;
+    this.assets.playSfx('penalty');
+    return true;
   }
 
   setVirtualDir(x, y) {
@@ -105,9 +161,28 @@ export class PlayerController {
   }
 
   update(dt, engine, locked = false) {
+    if (this.invulnTimer > 0) this.invulnTimer = Math.max(0, this.invulnTimer - dt);
+    if (this.dodgeCooldown > 0) this.dodgeCooldown = Math.max(0, this.dodgeCooldown - dt);
+    if (this.flareCooldown > 0) this.flareCooldown = Math.max(0, this.flareCooldown - dt);
+    if (this.flareTimer > 0) this.flareTimer = Math.max(0, this.flareTimer - dt);
+    if (this.hurtTimer > 0) this.hurtTimer = Math.max(0, this.hurtTimer - dt);
+
     for (let i = this.footprints.length - 1; i >= 0; i--) {
       this.footprints[i].life -= dt;
       if (this.footprints[i].life <= 0) this.footprints.splice(i, 1);
+    }
+
+    // Dodge roll dash
+    if (this.dodgeTimer > 0) {
+      this.dodgeTimer = Math.max(0, this.dodgeTimer - dt);
+      const dash = this.baseSpeed * 2.45 * dt;
+      const nc = this.col + this.dodgeDir.dc * dash;
+      const nr = this.row + this.dodgeDir.dr * dash;
+      if (engine.isWalkable(nc, this.row, this.radius)) this.col = nc;
+      if (engine.isWalkable(this.col, nr, this.radius)) this.row = nr;
+      this.state = 'walk';
+      this._stepAnimation(dt, engine, engine.getTileAt(this.col, this.row));
+      return;
     }
 
     if (this.stateHoldTimer > 0) {
@@ -214,21 +289,15 @@ export class PlayerController {
 
     if (this.animTimer >= anim.frameMs) {
       this.animTimer -= anim.frameMs;
-      if (anim.loop) {
-        this.frameIdx = (this.frameIdx + 1) % anim.cols.length;
-      } else {
-        this.frameIdx = Math.min(this.frameIdx + 1, anim.cols.length - 1);
-      }
+      if (anim.loop) this.frameIdx = (this.frameIdx + 1) % anim.cols.length;
+      else this.frameIdx = Math.min(this.frameIdx + 1, anim.cols.length - 1);
     }
 
     if (this.state === 'walk' && anim.stepFrames && anim.stepFrames.includes(this.frameIdx)) {
       if (this.lastStepFrame !== this.frameIdx) {
         this.lastStepFrame = this.frameIdx;
-        if (currentTile && currentTile.effect === 'metal_step') {
-          this.assets.playSfx('metal_step');
-        } else {
-          this.assets.playSfx('step');
-        }
+        if (currentTile && currentTile.effect === 'metal_step') this.assets.playSfx('metal_step');
+        else this.assets.playSfx('step');
       }
     } else if (this.state === 'walk') {
       this.lastStepFrame = -1;
@@ -241,12 +310,9 @@ export class PlayerController {
     const anim = pSpec.animations[this.state] || pSpec.animations.idle;
     const colIdx = anim.cols[Math.min(this.frameIdx, anim.cols.length - 1)];
     return {
-      rowIdx: dirInfo.row,
-      colIdx,
-      frameW: pSpec.frameW,
-      frameH: pSpec.frameH,
-      anchorX: pSpec.anchorX,
-      anchorY: pSpec.anchorY,
+      rowIdx: dirInfo.row, colIdx,
+      frameW: pSpec.frameW, frameH: pSpec.frameH,
+      anchorX: pSpec.anchorX, anchorY: pSpec.anchorY,
       renderScale: pSpec.renderScale || 1.0
     };
   }

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="description" content="Jejak Hujan: 1870 — Permainan detektif RPG isometrik berlatarkan bandar noir tahun 1870 dengan 5 babak misteri dan 10 ruang dalam bangunan.">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Jejak Hujan: 1870 — Permainan detektif RPG isometrik zaman Victoria 1870 dengan 5 babak misteri, 10 ruang rahsia & konfrontasi penjenayah.">
+  <meta name="theme-color" content="#140f0b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Jejak Hujan">
-  <title>Jejak Hujan: 1870 — Detektif RPG Noir Isometrik</title>
+  <title>Jejak Hujan: 1870 — Detektif RPG Noir Victoria</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
@@ -18,18 +18,21 @@
   <div id="game-shell">
     <!-- Kanvas Isometrik 2:1 -->
     <canvas id="game-canvas" aria-label="Peta isometrik Jejak Hujan 1870"></canvas>
+    <div id="hurt-flash" aria-hidden="true"></div>
 
-    <!-- Bar Atas (HUD Noir) -->
+    <!-- Bar Atas: Plak Mahogany & Tembaga 1870 -->
     <header id="hud-top">
       <div class="hud-left">
         <img src="./assets/icons/icon-192.png" alt="Lencana Detektif Perak" class="hud-badge">
-        <span class="hud-brand">JEJAK HUJAN: 1870</span>
+        <span class="hud-brand">JEJAK HUJAN • 1870</span>
       </div>
-      <div id="hud-case-title" class="hud-center">BABAK 1: LORONG GASLAMP (1870)</div>
+      <div id="hud-case-title" class="hud-center">BABAK I: LORONG GASLAMP (1870)</div>
       <div class="hud-right">
         <button id="btn-exit-room" class="hud-btn exit-room-btn hidden" type="button" title="Keluar ke Jalan">🚪 KELUAR</button>
+        <div class="hud-hp" title="Nyawa Detektif">
+          <span id="hud-hp" class="hearts-wrap"></span>
+        </div>
         <div class="hud-credibility" title="Kredibiliti">
-          <span class="cred-label">KREDIBILITI:</span>
           <span id="hud-stars" class="stars-wrap"></span>
         </div>
         <span id="hud-status" class="status-pill">AKTIF</span>
@@ -39,12 +42,12 @@
           <button id="btn-zoom-out" class="hud-btn icon-btn" type="button" aria-label="Jauhkan kamera">−</button>
           <button id="btn-zoom-in" class="hud-btn icon-btn" type="button" aria-label="Dekatkan kamera">+</button>
         </div>
-        <button id="btn-open-cases" class="hud-btn" type="button" title="Pilih Babak">BABAK</button>
+        <button id="btn-open-cases" class="hud-btn" type="button" title="Pilih Babak">ARKIB</button>
         <button id="btn-toggle-audio" class="hud-btn icon-btn" type="button" title="Bunyi">🔊</button>
       </div>
     </header>
 
-    <!-- Panel Kanan: Beg Bukti -->
+    <!-- Panel Kanan: Beg Kulit Bukti -->
     <aside id="bag-panel" aria-label="Beg Bukti">
       <button id="btn-toggle-bag" class="bag-header" type="button">
         <span>BEG BUKTI</span>
@@ -56,7 +59,7 @@
     <!-- Notifikasi Toast -->
     <div id="toast-banner" role="status" aria-live="polite"></div>
 
-    <!-- Pad Sentuh Maya 8-Penjuru -->
+    <!-- Pad Sentuh Maya 8-Penjuru & Tindakan Pertahanan -->
     <div id="touch-controls">
       <div id="virtual-dpad" class="dpad" aria-label="Kawalan arah 8 penjuru">
         <button type="button" class="dp" data-dx="-1" data-dy="-1" aria-label="Barat Laut">↖</button>
@@ -69,10 +72,14 @@
         <button type="button" class="dp" data-dx="0" data-dy="1" aria-label="Selatan">↓</button>
         <button type="button" class="dp" data-dx="1" data-dy="1" aria-label="Tenggara">↘</button>
       </div>
-      <button id="btn-touch-action" class="touch-action-btn" type="button">SIASAT</button>
+      <div class="action-cluster">
+        <button id="btn-dodge" class="combat-btn" type="button" title="Elak [Shift]">ELAK</button>
+        <button id="btn-flare" class="combat-btn flare" type="button" title="Silau Lentera [F]">SILAU</button>
+        <button id="btn-touch-action" class="touch-action-btn" type="button">SIASAT</button>
+      </div>
     </div>
 
-    <!-- Kotak Bawah: Dialog Gaya Mesin Taip + Potret Ekspresi Besar -->
+    <!-- Kotak Dialog Klasik 1870 (Mahogany + Kertas Lama + Potret Berbingkai Emas) -->
     <section id="dialogue-panel" class="hidden" aria-label="Dialog Siasatan">
       <div class="dialogue-inner">
         <div id="portrait-stage" class="portrait-stage">
@@ -87,9 +94,9 @@
           <p id="dialogue-text" class="dialogue-text"></p>
           <div id="dialogue-chips" class="dialogue-chips"></div>
           <div class="dialogue-actions">
-            <button id="btn-ask" class="noir-btn" type="button">[ TANYA SOALAN ]</button>
-            <button id="btn-show" class="noir-btn amber" type="button">[ TUNJUK BUKTI 🔍 ]</button>
-            <button id="btn-accuse" class="noir-btn danger" type="button">[ TUDUH PEMBUNUH ⚠ ]</button>
+            <button id="btn-ask" class="noir-btn" type="button">TANYA SOALAN</button>
+            <button id="btn-show" class="noir-btn amber" type="button">TUNJUK BUKTI 🔍</button>
+            <button id="btn-accuse" class="noir-btn danger" type="button">TUDUH PEMBUNUH ⚠</button>
           </div>
         </div>
       </div>
@@ -100,7 +107,7 @@
       <div class="dossier-box narrow">
         <img src="./assets/icons/icon-192.png" alt="Jejak Hujan 1870" class="splash-icon">
         <h1>JEJAK HUJAN: 1870</h1>
-        <p id="loading-text">Menyediakan lorong berkabus 1870...</p>
+        <p id="loading-text">Membuka arkib kes 1870...</p>
         <div class="progress-track"><div id="loading-fill"></div></div>
       </div>
     </div>
@@ -112,11 +119,11 @@
       <div class="poster-content">
         <div class="poster-badge-row">
           <img src="./assets/icons/icon-192.png" alt="Lencana Detektif" class="poster-crest-icon">
-          <span class="poster-kicker">MISTERI NOIR ISOMETRIK • 1870</span>
+          <span class="poster-kicker">MISTERI NOIR VICTORIA • 1870</span>
         </div>
-        <h1 class="poster-title">JEJAK HUJAN<span>: 1870</span></h1>
+        <h1 class="poster-title">JEJAK HUJAN<span>— 1870 —</span></h1>
         <p class="poster-tagline">
-          Lima lokasi jenayah, sepuluh ruang rahsia di sebalik pintu bercahaya, dan satu dalang besar di bawah hujan malam.
+          Lima lokasi jenayah, sepuluh ruang rahsia, penyerang hendap sindiket di lorong gelap, dan satu dalang yang mesti ditangkap hidup-hidup.
         </p>
         <div class="poster-meta">
           <span id="title-rank">Penyiasat Baharu • 0 XP</span>
@@ -129,7 +136,7 @@
           <button id="btn-install-pwa" class="poster-btn secondary hidden" type="button">⬇ PASANG APP (PWA)</button>
         </div>
         <div class="poster-hint">
-          <strong>WASD / Anak Panah</strong> Gerak 8-penjuru • <strong>E / Space</strong> Siasat / Masuk Pintu • <strong>Roda Tetikus / ±</strong> Zum Kamera
+          <strong>WASD</strong> Gerak • <strong>E</strong> Siasat/Pintu • <strong>Shift</strong> Elak • <strong>F</strong> Silau Lentera
         </div>
       </div>
     </div>
@@ -141,7 +148,7 @@
         <h2 id="intro-title">KES #01</h2>
         <p id="intro-summary" class="dossier-copy"></p>
         <div class="objective-box">
-          <strong>Objektif:</strong> <span id="intro-objective"></span>
+          <strong>Arahan Siasatan:</strong> <span id="intro-objective"></span>
         </div>
         <button id="btn-intro-begin" class="noir-btn amber lg" type="button">MASUK KE LOKASI</button>
       </div>
@@ -151,7 +158,7 @@
     <div id="case-modal" class="overlay hidden">
       <div class="dossier-box wide">
         <div class="modal-head">
-          <h2>FAIL 5 BABAK SIASATAN</h2>
+          <h2>ARKIB LIMA BABAK 1870</h2>
           <button id="btn-close-cases" class="dialogue-close" type="button">✕</button>
         </div>
         <div id="case-grid" class="case-grid"></div>
@@ -177,16 +184,33 @@
           <h2>⚠ TUDUH PEMBUNUH SEBENAR</h2>
           <button id="btn-close-accuse" class="dialogue-close" type="button">✕</button>
         </div>
-        <p class="dossier-copy small">Pilih suspek dan <strong>1 bukti pemutus</strong>. Tuduhan palsu akan memotong 1 Bintang Kredibiliti.</p>
+        <p class="dossier-copy small">Pilih suspek dan <strong>1 bukti pemutus</strong>. Tuduhan tepat akan memicu konfrontasi tangkapan!</p>
         <div class="pick-section">
-          <div class="pick-label">1. Pilih Suspek</div>
+          <div class="pick-label">I. Pilih Suspek</div>
           <div id="accuse-suspects" class="pick-grid"></div>
         </div>
         <div class="pick-section">
-          <div class="pick-label">2. Pilih Bukti Pemutus</div>
+          <div class="pick-label">II. Pilih Bukti Pemutus</div>
           <div id="accuse-evidence" class="pick-grid"></div>
         </div>
         <button id="btn-confirm-accuse" class="noir-btn danger lg" type="button">SAHKAN DAKWAAN</button>
+      </div>
+    </div>
+
+    <!-- Modal Konfrontasi Pembunuh (Showdown Quick-Defense) -->
+    <div id="showdown-modal" class="overlay showdown-overlay hidden">
+      <div class="dossier-box showdown-box">
+        <div id="sd-round" class="kicker danger">PUSINGAN 1 / 2</div>
+        <h2 id="sd-title">AWAS! SUSPEK MELAWAN!</h2>
+        <div class="sd-portrait-wrap">
+          <canvas id="sd-portrait" width="160" height="160" aria-label="Potret penyerang"></canvas>
+        </div>
+        <p id="sd-prompt" class="sd-prompt"></p>
+        <div class="sd-timer-track"><div id="sd-timer-fill"></div></div>
+        <div class="sd-actions">
+          <button id="btn-sd-dodge" class="noir-btn amber lg" type="button">ELAK! [SHIFT]</button>
+          <button id="btn-sd-flare" class="noir-btn danger lg" type="button">SILAU LENTERA! [F]</button>
+        </div>
       </div>
     </div>
 
@@ -209,9 +233,9 @@
     <!-- Modal Gagal -->
     <div id="fail-modal" class="overlay hidden">
       <div class="dossier-box narrow">
-        <div class="kicker danger">KREDIBILITI HABIS (0 BINTANG)</div>
-        <h2>PEMBUNUH MELARIKAN DIRI</h2>
-        <p class="dossier-copy">Suspek sempat menghilangkan diri ke dalam kabus malam 1870. Ulang babak ini dan semak bukti dengan teliti.</p>
+        <div class="kicker danger">SIASATAN GAGAL</div>
+        <h2>GAGAL MENANGKAP PELAKU</h2>
+        <p id="fail-reason" class="dossier-copy">Suspek sempat menghilangkan diri ke dalam kabus malam 1870. Ulang babak ini dan semak bukti dengan teliti.</p>
         <button id="btn-fail-retry" class="noir-btn danger lg" type="button">ULANG BABAK</button>
       </div>
     </div>
@@ -230,7 +254,7 @@
           <div><span>Pangkat Akhir</span><strong id="epilogue-rank">Penyiasat Baharu</strong></div>
           <div><span>Babak Selesai</span><strong id="epilogue-cases">5 / 5</strong></div>
         </div>
-        <button id="btn-epilogue-replay" class="noir-btn amber lg" type="button">BUKA FAIL BABAK</button>
+        <button id="btn-epilogue-replay" class="noir-btn amber lg" type="button">BUKA ARKIB BABAK</button>
       </div>
     </div>
   </div>

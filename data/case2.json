@@ -1609,5 +1609,48 @@
     ],
     "confession": "Hanya saya yang tahu angka sebenar dalam buku log itu... Dia terlalu sibuk mahu menyiasat!",
     "epilogueNote": "Evelyn Cross digari Inspektor Garret. Pintu Gerbang Kabus di hujung platform kini terbuka menuju Babak 3: Hotel Grand Victoria."
+  },
+  "enemies": [
+    {
+      "id": "E2-1",
+      "type": "ENEMY-THUG",
+      "name": "Penyeludup Dermaga",
+      "col": 14.5,
+      "row": 19.5,
+      "speed": 1.75,
+      "waypoints": [
+        [
+          11.0,
+          19.5
+        ],
+        [
+          17.5,
+          19.5
+        ]
+      ]
+    },
+    {
+      "id": "E2-2",
+      "type": "ENEMY-ASSASSIN",
+      "name": "Pengintip Kabus",
+      "col": 6.0,
+      "row": 9.5,
+      "speed": 1.95,
+      "waypoints": [
+        [
+          4.5,
+          9.5
+        ],
+        [
+          12.5,
+          9.5
+        ]
+      ]
+    }
+  ],
+  "showdown": {
+    "weapon": "Cangkuk Besi Kargo",
+    "rounds": 2,
+    "windowSec": 2.1
   }
 }

@@ -1091,6 +1091,73 @@
           "h": 160
         }
       }
+    },
+    {
+      "id": "ENEMY-THUG",
+      "name": "Samseng Sindiket",
+      "role": "Penyerang",
+      "type": "enemy",
+      "cases": [
+        1,
+        2,
+        4
+      ],
+      "rowIndex": 30,
+      "visual": "Penyerang bertopeng dengan kayu/linggis besi.",
+      "portraits": {
+        "calm": {
+          "x": 480,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 480,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 640,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "ENEMY-ASSASSIN",
+      "name": "Pembunuh Upahan",
+      "role": "Pembunuh",
+      "type": "enemy",
+      "cases": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rowIndex": 31,
+      "visual": "Pembunuh berjubah hitam bertudung dengan pisau belati.",
+      "portraits": {
+        "calm": {
+          "x": 800,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 800,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 960,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        }
+      }
     }
   ],
   "portraitSheet": "./assets/sprites/portraits.png"

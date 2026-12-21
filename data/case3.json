@@ -1549,5 +1549,48 @@
     ],
     "confession": "Saya layan mereka selama dua puluh tahun seperti anjing... Harta itu sepatutnya milik saya!",
     "epilogueNote": "Julian Graves mengaku menggunakan kunci pendua servis untuk mengunci Bilik 304. Laluan ke Babak 4: Kilang Besi & Stim kini terbuka!"
+  },
+  "enemies": [
+    {
+      "id": "E3-1",
+      "type": "ENEMY-ASSASSIN",
+      "name": "Pembunuh Upahan",
+      "col": 6.5,
+      "row": 21.5,
+      "speed": 1.95,
+      "waypoints": [
+        [
+          3.5,
+          21.5
+        ],
+        [
+          10.5,
+          21.5
+        ]
+      ]
+    },
+    {
+      "id": "E3-2",
+      "type": "ENEMY-ASSASSIN",
+      "name": "Pengawal Bayang",
+      "col": 18.5,
+      "row": 13.0,
+      "speed": 1.9,
+      "waypoints": [
+        [
+          16.5,
+          13.0
+        ],
+        [
+          22.5,
+          13.0
+        ]
+      ]
+    }
+  ],
+  "showdown": {
+    "weapon": "Serpihan Botol Wain Beracun",
+    "rounds": 3,
+    "windowSec": 1.95
   }
 }
