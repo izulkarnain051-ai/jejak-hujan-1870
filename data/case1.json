@@ -1,0 +1,272 @@
+{
+  "id": 1,
+  "title": "Babak 1: Lorong Gaslamp (1870)",
+  "shortTitle": "Lorong Gaslamp",
+  "subtitle": "Pembunuhan Tuan Arthur",
+  "difficulty": "MUDAH (TUTORIAL)",
+  "timeLabel": "11:30 Malam",
+  "weather": { "rain": 1.0, "fog": 0.14, "ambient": "rgba(10, 18, 34, 0.56)" },
+  "intro": {
+    "title": "KES #01 — LORONG GASLAMP",
+    "summary": "Hujan lebat membasahi persimpangan Lorong Gaslamp pada jam 11:30 malam. Usahawan berpengaruh, Tuan Arthur Sterling, ditemui mati ditikam berhampiran kereta kuda di bawah tiang lampu gas.",
+    "objective": "Kutip 4 bukti fizikal ke dalam Beg Bukti, soal siasat Sophia Mercer & Kassim Vance, pecahkan alibi pelaku sebenar, dan buat dakwaan."
+  },
+  "mapWidth": 16,
+  "mapHeight": 16,
+  "spawn": { "col": 7.5, "row": 12.5, "dir": "N" },
+  "exitGate": { "col": 14, "row": 7 },
+  "tiles": [
+    ["TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22"],
+    ["TL-22","TL-05","TL-05","TL-05","TL-05","TL-07","TL-01","TL-01","TL-01","TL-07","TL-05","TL-05","TL-05","TL-05","TL-05","TL-22"],
+    ["TL-22","TL-05","TL-05","TL-05","TL-05","TL-07","TL-01","TL-02","TL-01","TL-07","TL-05","TL-05","TL-05","TL-05","TL-05","TL-22"],
+    ["TL-22","TL-05","TL-05","TL-05","TL-05","TL-07","TL-01","TL-01","TL-03","TL-07","TL-05","TL-05","TL-05","TL-05","TL-05","TL-22"],
+    ["TL-22","TL-05","TL-05","TL-05","TL-08","TL-09","TL-01","TL-01","TL-01","TL-09","TL-08","TL-05","TL-05","TL-05","TL-05","TL-22"],
+    ["TL-22","TL-06","TL-06","TL-06","TL-09","TL-01","TL-01","TL-04","TL-01","TL-01","TL-09","TL-06","TL-06","TL-06","TL-06","TL-22"],
+    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-11","TL-04","TL-11","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
+    ["TL-22","TL-10","TL-10","TL-10","TL-10","TL-10","TL-11","TL-01","TL-11","TL-10","TL-10","TL-10","TL-10","TL-10","TL-24","TL-22"],
+    ["TL-22","TL-01","TL-03","TL-01","TL-01","TL-01","TL-11","TL-01","TL-11","TL-01","TL-03","TL-01","TL-01","TL-01","TL-01","TL-22"],
+    ["TL-22","TL-06","TL-06","TL-06","TL-09","TL-01","TL-01","TL-01","TL-01","TL-01","TL-09","TL-06","TL-06","TL-06","TL-06","TL-22"],
+    ["TL-22","TL-05","TL-05","TL-05","TL-08","TL-01","TL-02","TL-01","TL-12","TL-01","TL-08","TL-05","TL-05","TL-05","TL-05","TL-22"],
+    ["TL-22","TL-05","TL-05","TL-05","TL-05","TL-01","TL-01","TL-01","TL-01","TL-01","TL-05","TL-05","TL-05","TL-05","TL-05","TL-22"],
+    ["TL-22","TL-02","TL-02","TL-01","TL-01","TL-01","TL-03","TL-01","TL-01","TL-01","TL-01","TL-02","TL-12","TL-02","TL-02","TL-22"],
+    ["TL-22","TL-02","TL-12","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-02","TL-02","TL-22"],
+    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
+    ["TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22"]
+  ],
+  "props": [
+    { "id": "P-01", "col": 1, "row": 1 },
+    { "id": "P-02", "col": 10, "row": 1 },
+    { "id": "P-20", "col": 13, "row": 1 },
+    { "id": "P-04", "col": 10, "row": 10 },
+    { "id": "P-05", "col": 1, "row": 10 },
+    { "id": "P-13", "col": 2, "row": 4 },
+    { "id": "P-21", "col": 6, "row": 4, "note": "Kereta kuda Tuan Arthur yang berhenti mengejut di bawah lampu gas." },
+    { "id": "P-22", "col": 11, "row": 5 },
+    { "id": "P-28", "col": 13, "row": 3 },
+    { "id": "P-34", "col": 1, "row": 13 },
+    { "id": "P-36", "col": 5, "row": 4 },
+    { "id": "P-36", "col": 9, "row": 4 },
+    { "id": "P-36", "col": 5, "row": 9 },
+    { "id": "P-36", "col": 9, "row": 9 },
+    { "id": "P-36", "col": 2, "row": 8 },
+    { "id": "P-36", "col": 12, "row": 8 },
+    { "id": "P-38", "col": 3, "row": 11 },
+    { "id": "P-39", "col": 12, "row": 9 },
+    { "id": "P-40", "col": 4, "row": 1 },
+    { "id": "P-40", "col": 13, "row": 11 },
+    { "id": "P-43", "col": 4, "row": 9 },
+    { "id": "P-44", "col": 6, "row": 9 },
+    { "id": "P-49", "col": 5, "row": 6 },
+    { "id": "P-49", "col": 8, "row": 6 },
+    { "id": "P-81", "col": 3, "row": 8 },
+    { "id": "P-82", "col": 8, "row": 8 },
+    { "id": "P-84", "col": 12, "row": 10 },
+    { "id": "P-89", "col": 10, "row": 3 },
+    { "id": "P-92", "col": 6, "row": 6 },
+    { "id": "P-93", "col": 8, "row": 10 },
+    { "id": "P-98", "col": 4, "row": 12 }
+  ],
+  "evidence": [
+    {
+      "id": "P-61",
+      "tag": 1,
+      "col": 7,
+      "row": 6,
+      "pickupText": "Jam Poket Perak milik Tuan Arthur retak dan terhenti tepat jam 11:15 malam ketika pergaduhan berlaku!"
+    },
+    {
+      "id": "P-62",
+      "tag": 2,
+      "col": 8,
+      "row": 5,
+      "pickupText": "Pisau Lipat Berdarah ditemui di celah lopakan! Pada hulunya terukir huruf awal \"K\"."
+    },
+    {
+      "id": "P-63",
+      "tag": 3,
+      "col": 11,
+      "row": 4,
+      "pickupText": "Surat Rahsia 1870: Notis ugutan rampasan kedai akibat hutang tertunggak Tuan Arthur terhadap pemilik kedai tempatan."
+    },
+    {
+      "id": "P-64",
+      "tag": 4,
+      "col": 4,
+      "row": 8,
+      "pickupText": "Resit Basah Kereta Kuda bernombor 1870-44: Membuktikan Sophia Mercer diturunkan berhampiran kaki lima kedai tepat jam 11:00 malam."
+    }
+  ],
+  "coins": [
+    { "id": "C1-1", "col": 3, "row": 6 },
+    { "id": "C1-2", "col": 12, "row": 13 }
+  ],
+  "npcs": [
+    {
+      "id": "NPC-08",
+      "col": 7.1,
+      "row": 5.6,
+      "label": "Mayat: Tuan Arthur",
+      "intro": "Tuan Arthur Sterling terbaring kaku berhampiran kereta kuda. Kesan tikaman di dada dan jam poketnya pecah.",
+      "questions": [
+        { "label": "Periksa Luka", "reply": "Kesan tikaman tajam dengan bilah pisau lipat. Serangan berlaku sangat cepat sekitar jam 11:15 malam." }
+      ]
+    },
+    {
+      "id": "NPC-01",
+      "col": 3.5,
+      "row": 5.0,
+      "tag": 5,
+      "label": "Suspek: Sophia",
+      "isSuspect": true,
+      "intro": "Sumpah, Tuan Detektif... Saya berteduh di bawah kaki lima kedai masa hujan lebat tadi. Tak tahu siapa bunuh Tuan Arthur...",
+      "questions": [
+        { "label": "Alibi Malam Kejadian", "reply": "Saya turun kereta kuda jam 11:00 malam dan terus berdiri di bawah bumbung seng ini. Saya tak pernah mendekati kereta kuda mangsa." },
+        { "label": "Hubungan Dengan Mangsa", "reply": "Tuan Arthur pernah menaja persembahan saya, itu sahaja. Saya tiada sebab mahu mencederakannya." },
+        { "label": "Pemerhatian Lokasi", "reply": "Sekitar jam 11:15 malam, saya nampak seorang lelaki berapron tergesa-gesa lari ke arah kedai roti!" }
+      ],
+      "showResponses": {
+        "P-64": { "status": "clear", "reply": "Nah, itulah resit kereta kuda saya! Ia mengesahkan saya tiba di kaki lima ini jam 11:00 malam. Saya memang tak berbohong!" },
+        "P-61": { "status": "neutral", "reply": "Jam 11:15 malam itu waktu saya dengar bunyi teriakan di bawah lampu gas." },
+        "default": { "status": "wrong", "reply": "Tuan Detektif, barang itu langsung tiada kaitan dengan saya! Jangan menuduh sembarangan." }
+      }
+    },
+    {
+      "id": "NPC-02",
+      "col": 10.6,
+      "row": 3.8,
+      "tag": 6,
+      "label": "Suspek: Kassim",
+      "isSuspect": true,
+      "intro": "Apa yang Tuan Detektif mahu? Saya cuma penjaga kedai biasa. Hujan macam ni, elok saya pulang sahaja.",
+      "questions": [
+        { "label": "Alibi Malam Kejadian", "reply": "Saya sudah kunci kedai tepat pukul 10:45 malam dan terus balik ke bilik belakang. Saya tak keluar langsung!" },
+        { "label": "Hubungan Dengan Mangsa", "reply": "Tuan Arthur? Pelanggan kaya saja. Kami... tak ada urusan hutang yang besar pun." },
+        { "label": "Pemerhatian Lokasi", "reply": "Saya tak dengar apa-apa. Bunyi hujan di atas bumbung seng terlalu kuat." }
+      ],
+      "showResponses": {
+        "P-62": { "status": "break", "reply": "Itu... pisau lipat saya?! Huruf \"K\" itu... Tidak! Bagaimana ia ada dekat kereta kuda?! Baik... saya terpaksa bertemu dia malam tadi!" },
+        "P-63": { "status": "break", "reply": "Di mana Tuan dapat surat ugutan hutang itu?! Dia... dia mahu merampas kedai saya esok pagi! Saya tak tahan lagi!" },
+        "P-61": { "status": "neutral", "reply": "11:15 malam? Saya... saya sudah tidur masa itu. Mustahil!" },
+        "default": { "status": "wrong", "reply": "Huh, bukti remeh. Ia tak membuktikan saya ada dekat kereta kuda jam 11:15 malam!" }
+      }
+    },
+    {
+      "id": "NPC-03",
+      "col": 5.4,
+      "row": 6.4,
+      "label": "Konstabel Miller",
+      "intro": "Malam yang gelap, Detektif Armand. Saya sudah memasang pita kuning di sekitar kereta kuda. Periksa semua petunjuk bertanda nombor.",
+      "questions": [
+        { "label": "Laporan Polis", "reply": "Dua suspek utama masih berada di sini: Sophia Mercer di kaki lima kiri, dan Kassim Vance berhampiran kedai roti kanan." }
+      ]
+    },
+    {
+      "id": "NPC-04",
+      "col": 8.6,
+      "row": 6.5,
+      "label": "Dr. Alistair Finch",
+      "intro": "Masa kematian Tuan Arthur sekitar 11:15 malam. Jam poketnya retak akibat hentakan kuat semasa pergelutan.",
+      "questions": [
+        { "label": "Hasil Forensik", "reply": "Luka tikaman datang dari pisau lipat kecil milik seseorang yang berdepan rapat dengan mangsa." }
+      ]
+    },
+    {
+      "id": "NPC-05",
+      "col": 3.0,
+      "row": 11.4,
+      "label": "Haji Malik",
+      "intro": "Saya masih menempa besi waktu hujan turun tadi. Tiba-tiba saya dengar jeritan kuat dari persimpangan lampu gas!",
+      "questions": [
+        { "label": "Siapa Yang Lalu?", "reply": "Seorang lelaki bertubuh sederhana dengan apron coklat berlari melewati parit. Bukan penyanyi perempuan itu." }
+      ]
+    },
+    {
+      "id": "NPC-06",
+      "col": 4.4,
+      "row": 7.6,
+      "label": "Clara Bell",
+      "intro": "Tuan Detektif, saya terjumpa resit kereta kuda basah di tepi parit besi. Ia jelas milik Cik Sophia yang turun jam 11:00 malam.",
+      "questions": [
+        { "label": "Pengesahan Alibi", "reply": "Ya, saya sendiri nampak Sophia berteduh di kaki lima kedai sejak pukul 11:00 malam. Dia tak bersalah." }
+      ]
+    },
+    {
+      "id": "NPC-07",
+      "col": 5.2,
+      "row": 4.8,
+      "label": "Barnaby Thorne",
+      "intro": "Kuda saya terkejut masa Tuan Arthur diserang! Penumpang wanita tadi sudah lama turun di hujung jalan.",
+      "questions": [
+        { "label": "Rekod Penumpang", "reply": "Sophia Mercer turun jam 11:00. Tuan Arthur tunggu seseorang yang membawa surat hutang jam 11:15." }
+      ]
+    },
+    {
+      "id": "NPC-14",
+      "col": 9.4,
+      "row": 11.2,
+      "label": "Penjual Akhbar",
+      "cost": 1,
+      "paidTip": "Dengar sini, Tuan: Kassim Vance hampir muflis minggu ini! Dia bawa pisau lipat berukir huruf \"K\" ke mana-mana.",
+      "intro": "Berita malam! Akhbar \"The Fog\"! Nak maklumat panas tentang suspek Lorong Gaslamp? Hanya 1 Syiling Emas!",
+      "questions": [
+        { "label": "Tanya Gosip", "reply": "Kutip Syiling Emas Victoria di jalanan, kemudian bayar 1 syiling untuk rahsia besar kedai Kassim." }
+      ]
+    },
+    {
+      "id": "NPC-26",
+      "col": 12.6,
+      "row": 8.4,
+      "label": "Pemuzik Biola",
+      "intro": "Malam hujan begini, hanya alunan biola menemani bayang-bayang kota 1870...",
+      "questions": [
+        { "label": "Suasana Malam", "reply": "Hati-hati dengan lelaki bertopi tinggi di sudut kabus sana, Detektif." }
+      ]
+    },
+    {
+      "id": "NPC-27",
+      "col": 2.0,
+      "row": 7.0,
+      "label": "Wanita Berpayung",
+      "transit": true,
+      "intro": "Permisi, Tuan Detektif. Saya cuma ingin pulang sebelum kabus makin tebal."
+    },
+    {
+      "id": "NPC-28",
+      "col": 8.2,
+      "row": 12.0,
+      "label": "Budak Pengilap Kasut",
+      "cost": 1,
+      "paidTip": "Kasut but pelakunya berlumpur tebal dari lorong belakang kedai roti! Saiznya besar — bukan kasut tumit tinggi.",
+      "intro": "Nak kilatkan kasut, Tuan? Untuk 1 Syiling Emas, saya boleh beritahu jenis kasut siapa yang lalu tepi kereta kuda!",
+      "questions": [
+        { "label": "Petunjuk Kasut", "reply": "Berikan 1 Syiling Emas jika mahu rahsia tapak kasut berlumpur malam ini." }
+      ]
+    },
+    {
+      "id": "NPC-29",
+      "col": 12.0,
+      "row": 3.5,
+      "label": "Penjaga Lampu Gas",
+      "intro": "Lampu gas Lorong Gaslamp saya nyalakan sebelum hujan turun. Peliknya, ada bayang tinggi menutup cahaya dekat jam 11:15.",
+      "questions": [
+        { "label": "Menara Jam", "reply": "Menara jam kecil di hujung itu berhenti tepat pukul 11:30 malam — malam penuh petanda buruk." }
+      ]
+    },
+    {
+      "id": "NPC-30",
+      "col": 13.8,
+      "row": 13.2,
+      "label": "Bayang Bertopi Tinggi",
+      "shadowCameo": true,
+      "intro": "Hmph... Cepat juga kau sampai, Detektif Armand. Ini baru permulaan permainan kita di bandar 1870..."
+    }
+  ],
+  "solution": {
+    "killerId": "NPC-02",
+    "killerName": "Kassim Vance",
+    "alibiBreakEvidence": ["P-62", "P-63"],
+    "decisiveEvidence": ["P-62", "P-63"],
+    "confession": "Dia mahu merampas kedai saya esok pagi... Saya tak ada pilihan lain!",
+    "epilogueNote": "Alibi Kassim Vance runtuh sepenuhnya. Konstabel Miller menahan beliau sementara petunjuk rahsia menunjuk ke arah Dermaga Kabus."
+  }
+}

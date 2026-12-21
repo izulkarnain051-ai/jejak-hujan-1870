@@ -1,0 +1,67 @@
+{
+  "player": {
+    "id": "PLAYER",
+    "name": "Detektif Armand",
+    "sheet": "./assets/sprites/armand.png",
+    "frameW": 48,
+    "frameH": 64,
+    "anchorX": 24,
+    "anchorY": 60,
+    "directions": {
+      "N": { "row": 0, "angle": 0, "dx": 0, "dy": -1, "label": "Utara" },
+      "NE": { "row": 1, "angle": 45, "dx": 1, "dy": -1, "label": "Timur Laut" },
+      "E": { "row": 2, "angle": 90, "dx": 1, "dy": 0, "label": "Timur" },
+      "SE": { "row": 3, "angle": 135, "dx": 1, "dy": 1, "label": "Tenggara" },
+      "S": { "row": 4, "angle": 180, "dx": 0, "dy": 1, "label": "Selatan" },
+      "SW": { "row": 5, "angle": 225, "dx": -1, "dy": 1, "label": "Barat Daya" },
+      "W": { "row": 6, "angle": 270, "dx": -1, "dy": 0, "label": "Barat" },
+      "NW": { "row": 7, "angle": 315, "dx": -1, "dy": -1, "label": "Barat Laut" }
+    },
+    "animations": {
+      "idle": { "cols": [0, 1], "frameMs": 650, "loop": true },
+      "walk": { "cols": [2, 3, 4, 5], "frameMs": 100, "loop": true, "stepFrames": [1, 3] },
+      "inspect": { "cols": [6, 7, 8], "frameMs": 180, "loop": false },
+      "accuse": { "cols": [9, 10], "frameMs": 220, "loop": false }
+    }
+  },
+  "npcSheet": {
+    "sheet": "./assets/sprites/npcs.png",
+    "frameW": 48,
+    "frameH": 64,
+    "anchorX": 24,
+    "anchorY": 60,
+    "cols": 4
+  },
+  "npcs": [
+    { "id": "NPC-01", "name": "Sophia Mercer", "role": "Penyanyi / Suspek", "type": "suspect", "cases": [1], "rowIndex": 0, "visual": "Gaun gelap merah hati, selendang bulu, memegang kipas lipat. Berdiri gelisah dekat kaki lima." },
+    { "id": "NPC-02", "name": "Kassim Vance", "role": "Penjaga Kedai / Suspek", "type": "suspect", "cases": [1], "rowIndex": 1, "visual": "Apron kulit coklat, misai tebal, memegang kunci besi. Mengaku mengunci kedai lebih awal." },
+    { "id": "NPC-03", "name": "Konstabel Miller", "role": "Polis Peronda", "type": "witness", "cases": [1, 2, 3, 4, 5], "rowIndex": 2, "visual": "Pakaian seragam biru gelap, topi kaledar tinggi 1870, wisel perak. Mengawal pita jenayah." },
+    { "id": "NPC-04", "name": "Dr. Alistair Finch", "role": "Doktor Forensik", "type": "witness", "cases": [1, 2, 3, 4, 5], "rowIndex": 3, "visual": "Kot hitam panjang, beg kulit perubatan, kaca mata bulat. Memberi masa kematian mangsa." },
+    { "id": "NPC-05", "name": "Haji Malik (Tukang Besi)", "role": "Tukang Logam / Saksi", "type": "witness", "cases": [1], "rowIndex": 4, "visual": "Tubuh tegap, apron arang, memegang penyepit bara. Mendengar jeritan dari arah lorong." },
+    { "id": "NPC-06", "name": "Clara Bell", "role": "Penjual Bunga", "type": "witness", "cases": [1], "rowIndex": 5, "visual": "Topi jerami lusuh, bakul bunga mawar layu. Mengutip resit yang jatuh berhampiran parit." },
+    { "id": "NPC-07", "name": "Barnaby Thorne", "role": "Pemandu Kereta Kuda", "type": "witness", "cases": [1], "rowIndex": 6, "visual": "Kot tebal berbulu, topi tinggi, cemeti kulit. Menyimpan rekod penumpang malam kejadian." },
+    { "id": "NPC-08", "name": "Tuan Arthur Sterling", "role": "Mangsa (Usahawan)", "type": "victim", "cases": [1], "rowIndex": 7, "static": true, "visual": "Terbaring berhampiran kereta kuda, jam poket pecah. (Mayat statik / tiada animasi)." },
+    { "id": "NPC-09", "name": "Kapten Viktor Rask", "role": "Nakhoda Kapal / Suspek", "type": "suspect", "cases": [2], "rowIndex": 8, "patrol": true, "visual": "Jaket tentera laut biru tua, paip tembakau, parut pipi kiri. Berjalan mundar-mandir." },
+    { "id": "NPC-10", "name": "Evelyn Cross", "role": "Kerani Kastam / Suspek", "type": "suspect", "cases": [2], "rowIndex": 9, "visual": "Blaus putih berkolar tinggi, cermin mata nipis, buku log pelabuhan. Amat teliti pada masa." },
+    { "id": "NPC-11", "name": "Jebediah \"Salty\"", "role": "Kuli Dermaga / Suspek", "type": "suspect", "cases": [2], "rowIndex": 10, "visual": "Baju belang kusut, topi kait kelabu, tangan berdaki minyak. Mengangkat kotak kargo." },
+    { "id": "NPC-12", "name": "Mira Lestari", "role": "Pedagang Rempah", "type": "witness", "cases": [2], "rowIndex": 11, "visual": "Selendang batik gelap, timbangan tembaga kecil. Menjadi saksi bau bahan kimia pelik." },
+    { "id": "NPC-13", "name": "Inspektor Garret", "role": "Ketua Pelabuhan", "type": "witness", "cases": [2], "rowIndex": 12, "visual": "Kot hujan berkilat, payung hitam besar. Memberi izin masuk ke gudang berkunci." },
+    { "id": "NPC-14", "name": "Pemuda Penjual Akhbar", "role": "Informan Jalanan", "type": "informant", "cases": [1, 2, 3], "rowIndex": 13, "informantCost": 1, "visual": "Topi flat kecil, seluar paras lutut, beg kanvas. Menjual maklumat gosip dengan syiling." },
+    { "id": "NPC-15", "name": "Lady Beatrice Vane", "role": "Bangsawan / Suspek", "type": "suspect", "cases": [3], "rowIndex": 14, "visual": "Gaun kembang ungu gelap, kalung mutiara, payung renda. Angkuh semasa disoal siasat." },
+    { "id": "NPC-16", "name": "Julian Graves", "role": "Pelayan Hotel / Suspek", "type": "suspect", "cases": [3], "rowIndex": 15, "visual": "Tuksedo hitam rapi, sarung tangan putih, dulang perak. Sentiasa memegang botol wain." },
+    { "id": "NPC-17", "name": "Profesor Edmund Cole", "role": "Ahli Sejarah / Suspek", "type": "suspect", "cases": [3], "rowIndex": 16, "visual": "Kot tweed coklat, tongkat berkepala perak, rambut beruban. Membaca nota di lobi." },
+    { "id": "NPC-18", "name": "Puan Eleanor", "role": "Pengurus Hotel", "type": "witness", "cases": [3], "rowIndex": 17, "visual": "Sanggul kemas, rantai kunci tembaga besar di pinggang. Memberi salinan daftar tetamu." },
+    { "id": "NPC-19", "name": "Silas Rook", "role": "Jurutera Stim / Suspek", "type": "suspect", "cases": [4], "rowIndex": 18, "visual": "Gogal tembaga di dahi, baju kerja kelabu hitam, sepana besi. Berpeluh dekat dandang." },
+    { "id": "NPC-20", "name": "Hana Takahashi", "role": "Ahli Kimia / Suspek", "type": "suspect", "cases": [4], "rowIndex": 19, "visual": "Kot makmal panjang bernoda asid, rambut diikat rapi, botol reagen. Tenang dan dingin." },
+    { "id": "NPC-21", "name": "Lord Oswald Vance", "role": "Pemilik Kilang / Suspek", "type": "suspect", "cases": [4], "rowIndex": 20, "visual": "Topi sutera tinggi, cerut tebal, kot bulu hitam. Marah apabila disoal tentang hutang." },
+    { "id": "NPC-22", "name": "Pengawal Kilang", "role": "Keselamatan Malam", "type": "witness", "cases": [4], "rowIndex": 21, "visual": "Kot tebal kelabu, lampu suluh minyak, kayu belantan. Menjaga pintu pagar utama." },
+    { "id": "NPC-23", "name": "Bapa Thomas", "role": "Paderi / Suspek", "type": "suspect", "cases": [5], "rowIndex": 22, "visual": "Jubah hitam panjang, kolar putih, salib kayu. Berdiri di hadapan pintu gereja berkabus." },
+    { "id": "NPC-24", "name": "Dr. Victor Moreau", "role": "Pakar Bedah / Suspek", "type": "suspect", "cases": [5], "rowIndex": 23, "visual": "Kot kulit gelap, sarung tangan bedah merah tua, topi bowler. Muncul di tepi kripta." },
+    { "id": "NPC-25", "name": "Agnes Hollow", "role": "Penggali Kubur / Saksi", "type": "witness", "cases": [5], "rowIndex": 24, "visual": "Topi lusuh, penyodok besi berlumpur, lentera minyak kecil. Saksi pergerakan tengah malam." },
+    { "id": "NPC-26", "name": "Pemuzik Biola Jalanan", "role": "Warga Bandar", "type": "ambient", "cases": [1, 3], "rowIndex": 25, "visual": "Kot koyak di siku, memainkan biola perlahan untuk membina suasana noir." },
+    { "id": "NPC-27", "name": "Wanita Berpayung Hitam", "role": "Warga Bandar", "type": "ambient", "cases": [1, 5], "rowIndex": 26, "transitEverySec": 20, "visual": "Berjalan perlahan melintasi skrin setiap 20 saat, menambah kedalaman hidup bandar." },
+    { "id": "NPC-28", "name": "Budak Pengilap Kasut", "role": "Informan Kecil", "type": "informant", "cases": [1, 4], "rowIndex": 27, "informantCost": 1, "visual": "Duduk mencangkung dengan kotak kayu & berus. Mengingat jenis kasut suspek." },
+    { "id": "NPC-29", "name": "Penjaga Lampu Gas", "role": "Pekerja Bandar", "type": "ambient", "cases": [1, 2], "rowIndex": 28, "visual": "Membawa galah penyala panjang untuk menghidupkan lampu jalanan ketika senja." },
+    { "id": "NPC-30", "name": "Bayang Bertopi Tinggi", "role": "Antagonis Rahsia", "type": "shadow", "cases": [1, 2, 3, 4, 5], "rowIndex": 29, "shadowCameo": true, "visual": "Siluet gelap yang muncul sekilas di sudut peta sebelum menghilang ke dalam kabus." }
+  ]
+}

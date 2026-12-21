@@ -1,0 +1,1846 @@
+{
+  "sheets": {
+    "buildings": "./assets/props/buildings.png",
+    "props": "./assets/props/props_sheet.png",
+    "evidence": "./assets/props/evidence.png"
+  },
+  "props": [
+    {
+      "id": "P-01",
+      "name": "Rumah Kedai Bata Merah (3 Tingkat)",
+      "category": "building",
+      "gridW": 4,
+      "gridH": 3,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 0,
+        "y": 0,
+        "w": 252,
+        "h": 224
+      },
+      "anchorX": 142,
+      "anchorY": 218,
+      "description": "Tingkap kaca berjeriji, cerobong asap, kanopi berjalur (Babak 1)."
+    },
+    {
+      "id": "P-02",
+      "name": "Kedai Roti & Teh 1870",
+      "category": "building",
+      "gridW": 3,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 254,
+        "y": 0,
+        "w": 188,
+        "h": 160
+      },
+      "anchorX": 110,
+      "anchorY": 154,
+      "description": "Papan tanda kayu gantung, cahaya hangat dari tingkap hadapan."
+    },
+    {
+      "id": "P-03",
+      "name": "Pejabat Telegraf & Pos",
+      "category": "building",
+      "gridW": 3,
+      "gridH": 3,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 444,
+        "y": 0,
+        "w": 220,
+        "h": 176
+      },
+      "anchorX": 110,
+      "anchorY": 170,
+      "description": "Dinding batu kelabu gelap dengan lambang sampul surat tembaga."
+    },
+    {
+      "id": "P-04",
+      "name": "Gerai Kayu Pasar Malam (Kain Oren)",
+      "category": "building",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 666,
+        "y": 0,
+        "w": 156,
+        "h": 144
+      },
+      "anchorX": 78,
+      "anchorY": 138,
+      "description": "Bumbung kain basah berjalur oren, bakul buah dan sayur."
+    },
+    {
+      "id": "P-05",
+      "name": "Gerai Jam & Baiki Kasut",
+      "category": "building",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 824,
+        "y": 0,
+        "w": 156,
+        "h": 144
+      },
+      "anchorX": 78,
+      "anchorY": 138,
+      "description": "Bumbung kain hijau gelap dengan rak kayu kecil."
+    },
+    {
+      "id": "P-06",
+      "name": "Gudang Kayu Pelabuhan",
+      "category": "building",
+      "gridW": 5,
+      "gridH": 3,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 0,
+        "y": 226,
+        "w": 284,
+        "h": 208
+      },
+      "anchorX": 174,
+      "anchorY": 202,
+      "description": "Pintu gelangsar besar, papan tua lembap, takal besi di bumbung."
+    },
+    {
+      "id": "P-07",
+      "name": "Rumah Api Mini Dermaga",
+      "category": "building",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 286,
+        "y": 226,
+        "w": 156,
+        "h": 160
+      },
+      "anchorX": 78,
+      "anchorY": 154,
+      "description": "Menara batu bulat dengan cahaya kuning berputar di puncak.",
+      "light": {
+        "radius": 110,
+        "color": "#ffe066",
+        "flicker": 0.04,
+        "rotating": true,
+        "offsetY": -100
+      }
+    },
+    {
+      "id": "P-08",
+      "name": "Pintu Gerbang Besi Berkarat",
+      "category": "building",
+      "gridW": 3,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 444,
+        "y": 226,
+        "w": 156,
+        "h": 144
+      },
+      "anchorX": 110,
+      "anchorY": 138,
+      "description": "Tiang batu berukir, daun pintu separa terbuka (Babak 5)."
+    },
+    {
+      "id": "P-09",
+      "name": "Fasad Hotel Grand Victoria",
+      "category": "building",
+      "gridW": 6,
+      "gridH": 3,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 602,
+        "y": 226,
+        "w": 316,
+        "h": 256
+      },
+      "anchorX": 206,
+      "anchorY": 250,
+      "description": "Balkoni besi berhias, tangga marmar, lampu kristal di pintu utama."
+    },
+    {
+      "id": "P-10",
+      "name": "Bangunan Kilang Stim Bata Hitam",
+      "category": "building",
+      "gridW": 5,
+      "gridH": 4,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 0,
+        "y": 484,
+        "w": 316,
+        "h": 270
+      },
+      "anchorX": 174,
+      "anchorY": 264,
+      "description": "Cerobong tinggi mengeluarkan asap kelabu, tingkap melengkung besar."
+    },
+    {
+      "id": "P-11",
+      "name": "Kripta Batu Berlumut",
+      "category": "building",
+      "gridW": 3,
+      "gridH": 3,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 318,
+        "y": 484,
+        "w": 220,
+        "h": 192
+      },
+      "anchorX": 110,
+      "anchorY": 186,
+      "description": "Pintu besi berkunci dengan salib batu di atas bumbung."
+    },
+    {
+      "id": "P-12",
+      "name": "Pondok Pengawal Kayu",
+      "category": "building",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 540,
+        "y": 484,
+        "w": 156,
+        "h": 144
+      },
+      "anchorX": 78,
+      "anchorY": 138,
+      "description": "Tingkap kecil dengan meja catatan dan lentera tergantung."
+    },
+    {
+      "id": "P-13",
+      "name": "Kaki Lima Bumbung Seng",
+      "category": "building",
+      "gridW": 3,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 698,
+        "y": 484,
+        "w": 156,
+        "h": 120
+      },
+      "anchorX": 110,
+      "anchorY": 114,
+      "description": "Tempat teduhan hujan untuk suspek berdiri (Babak 1)."
+    },
+    {
+      "id": "P-14",
+      "name": "Tembok Bata Retak",
+      "category": "building",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 856,
+        "y": 484,
+        "w": 124,
+        "h": 104
+      },
+      "anchorX": 78,
+      "anchorY": 98,
+      "description": "Sempadan lorong gelap dengan poster lama terkoyak."
+    },
+    {
+      "id": "P-15",
+      "name": "Pagar Besi Berduri Runcing",
+      "category": "building",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 0,
+        "y": 756,
+        "w": 124,
+        "h": 104
+      },
+      "anchorX": 78,
+      "anchorY": 98,
+      "description": "Pembahagi halaman rumah agam dan tanah perkuburan."
+    },
+    {
+      "id": "P-16",
+      "name": "Tangga Kecemasan Besi",
+      "category": "building",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": false,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 126,
+        "y": 756,
+        "w": 156,
+        "h": 144
+      },
+      "anchorX": 78,
+      "anchorY": 138,
+      "description": "Melekat di dinding luar bangunan rumah kedai."
+    },
+    {
+      "id": "P-17",
+      "name": "Gerbang Lorong Gelap",
+      "category": "building",
+      "gridW": 3,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 284,
+        "y": 756,
+        "w": 156,
+        "h": 144
+      },
+      "anchorX": 110,
+      "anchorY": 138,
+      "description": "Laluan berbumbung melengkung memisahkan dua blok kedai."
+    },
+    {
+      "id": "P-18",
+      "name": "Tiang Kayu Dermaga",
+      "category": "building",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 442,
+        "y": 756,
+        "w": 96,
+        "h": 88
+      },
+      "anchorX": 48,
+      "anchorY": 82,
+      "description": "Tonggak tambatan tali kapal yang dibalut lumut basah."
+    },
+    {
+      "id": "P-19",
+      "name": "Bangsal Kereta Kuda",
+      "category": "building",
+      "gridW": 4,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 540,
+        "y": 756,
+        "w": 220,
+        "h": 176
+      },
+      "anchorX": 142,
+      "anchorY": 170,
+      "description": "Pintu kayu besar dengan timbunan jerami kering di tepi."
+    },
+    {
+      "id": "P-20",
+      "name": "Menara Jam Kota Mini",
+      "category": "building",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "buildings",
+      "spriteRect": {
+        "x": 762,
+        "y": 756,
+        "w": 156,
+        "h": 160
+      },
+      "anchorX": 78,
+      "anchorY": 154,
+      "description": "Berhenti tepat pada pukul 11:30 malam (petunjuk suasana)."
+    },
+    {
+      "id": "P-21",
+      "name": "Kereta Kuda Hansom Cab",
+      "category": "vehicle",
+      "gridW": 3,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 164
+      },
+      "anchorX": 88,
+      "anchorY": 156,
+      "description": "Kereta penumpang hitam berkilat bersama seekor kuda coklat."
+    },
+    {
+      "id": "P-22",
+      "name": "Pedati Kayu Berkanvas",
+      "category": "vehicle",
+      "gridW": 3,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 178,
+        "y": 0,
+        "w": 176,
+        "h": 132
+      },
+      "anchorX": 88,
+      "anchorY": 124,
+      "description": "Roda kayu besar untuk mengangkut kotak barang pasar."
+    },
+    {
+      "id": "P-23",
+      "name": "Gerabak Tolak Kayu (Baja/Batu)",
+      "category": "vehicle",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 356,
+        "y": 0,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Penuh dengan guni kentang dan kayu api."
+    },
+    {
+      "id": "P-24",
+      "name": "Sampan Kayu Pelabuhan",
+      "category": "vehicle",
+      "gridW": 3,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 470,
+        "y": 0,
+        "w": 144,
+        "h": 116
+      },
+      "anchorX": 72,
+      "anchorY": 108,
+      "description": "Terapung perlahan di air hitam tepi dermaga (Babak 2)."
+    },
+    {
+      "id": "P-25",
+      "name": "Kapal Wap Kargo (Tepi)",
+      "category": "vehicle",
+      "gridW": 6,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 616,
+        "y": 0,
+        "w": 272,
+        "h": 212
+      },
+      "anchorX": 136,
+      "anchorY": 204,
+      "description": "Hanya bahagian sisi badan kapal & serombong asap kelihatan."
+    },
+    {
+      "id": "P-26",
+      "name": "Kereta Sorong Besi Kilang",
+      "category": "vehicle",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 890,
+        "y": 0,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Penuh dengan arang batu hitam di Babak 4."
+    },
+    {
+      "id": "P-27",
+      "name": "Gerabak Kereta Api Lama",
+      "category": "vehicle",
+      "gridW": 5,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 0,
+        "y": 214,
+        "w": 240,
+        "h": 196
+      },
+      "anchorX": 120,
+      "anchorY": 188,
+      "description": "Cat merah gelap kusam dengan tingkap bercahaya suram."
+    },
+    {
+      "id": "P-28",
+      "name": "Basikal Tinggi (Penny-Farthing)",
+      "category": "vehicle",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 242,
+        "y": 214,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Tersandar pada tiang lampu gas di luar kedai roti."
+    },
+    {
+      "id": "P-29",
+      "name": "Keranda Beroda (Hearse)",
+      "category": "vehicle",
+      "gridW": 3,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 324,
+        "y": 214,
+        "w": 176,
+        "h": 164
+      },
+      "anchorX": 88,
+      "anchorY": 156,
+      "description": "Kereta kuda hitam berhias kaca di luar gereja (Babak 5)."
+    },
+    {
+      "id": "P-30",
+      "name": "Tong Kayu Beroda (Air)",
+      "category": "vehicle",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 502,
+        "y": 214,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Digunakan untuk membasuh jalanan dan bekalan kilang."
+    },
+    {
+      "id": "P-31",
+      "name": "Troli Kargo Tangan",
+      "category": "vehicle",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 616,
+        "y": 214,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Alat pemindah peti berat di gudang pelabuhan."
+    },
+    {
+      "id": "P-32",
+      "name": "Pelampung Kayu Bulat",
+      "category": "vehicle",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 698,
+        "y": 214,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Tersangkut di pagar besi pelabuhan dengan tali lusuh."
+    },
+    {
+      "id": "P-33",
+      "name": "Pelana Kuda & Kekang",
+      "category": "vehicle",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 780,
+        "y": 214,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Tergantung pada dinding luar bangsal kuda."
+    },
+    {
+      "id": "P-34",
+      "name": "Roda Pedati Patah",
+      "category": "vehicle",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 862,
+        "y": 214,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Tersandar di dinding lorong belakang sebagai halangan kecil."
+    },
+    {
+      "id": "P-35",
+      "name": "Jambatan Papan Kecil",
+      "category": "vehicle",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 0,
+        "y": 412,
+        "w": 144,
+        "h": 116
+      },
+      "anchorX": 72,
+      "anchorY": 108,
+      "description": "Melintasi longkang besar menuju kawasan kilang."
+    },
+    {
+      "id": "P-36",
+      "name": "Tiang Lampu Gas Victoria",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 146,
+        "y": 412,
+        "w": 80,
+        "h": 116
+      },
+      "anchorX": 40,
+      "anchorY": 108,
+      "description": "Besi tempa hitam; memancarkan cahaya kuning bulat radius 90px.",
+      "light": {
+        "radius": 90,
+        "color": "#ffcc66",
+        "flicker": 0.05,
+        "offsetY": -64
+      }
+    },
+    {
+      "id": "P-37",
+      "name": "Lentera Gantung Dinding",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 228,
+        "y": 412,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Dipasang pada tiang pintu kedai dan gudang pelabuhan.",
+      "light": {
+        "radius": 60,
+        "color": "#ffb84d",
+        "flicker": 0.08,
+        "offsetY": -28
+      }
+    },
+    {
+      "id": "P-38",
+      "name": "Tungku Bara Besi",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 310,
+        "y": 412,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Milik tukang besi; memancarkan cahaya oren berkelip.",
+      "light": {
+        "radius": 75,
+        "color": "#ff7733",
+        "flicker": 0.18,
+        "offsetY": -20
+      }
+    },
+    {
+      "id": "P-39",
+      "name": "Bangku Kayu Taman",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 392,
+        "y": 412,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Tempat duduk lembap di tepi lorong dan tanah perkuburan."
+    },
+    {
+      "id": "P-40",
+      "name": "Tong Kayu Wain / Bir",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 506,
+        "y": 412,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Boleh diletakkan berkumpulan 2–3 buah di belakang kedai."
+    },
+    {
+      "id": "P-41",
+      "name": "Peti Kargo Kayu Besar",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 588,
+        "y": 412,
+        "w": 144,
+        "h": 116
+      },
+      "anchorX": 72,
+      "anchorY": 108,
+      "description": "Bertanda 'FRAGILE' atau 'LONDON 1870'."
+    },
+    {
+      "id": "P-42",
+      "name": "Peti Kargo Kayu Kecil",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 734,
+        "y": 412,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Boleh disusun bertingkat di tepi dermaga."
+    },
+    {
+      "id": "P-43",
+      "name": "Peti Surat Merah Besi",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 816,
+        "y": 412,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Tiang pos silinder klasik era Victoria di sudut jalan."
+    },
+    {
+      "id": "P-44",
+      "name": "Papan Tanda Nama Jalan",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 898,
+        "y": 412,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Plat logam gelap tertulis 'LORONG GASLAMP'."
+    },
+    {
+      "id": "P-45",
+      "name": "Batu Nisan Tinggi Berukir",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 0,
+        "y": 530,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Retak, dilitupi lumut malam (Babak 5)."
+    },
+    {
+      "id": "P-46",
+      "name": "Batu Nisan Rendah Condong",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 82,
+        "y": 530,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Memberi variasi siluet di kawasan perkuburan."
+    },
+    {
+      "id": "P-47",
+      "name": "Pokok Mati Tanpa Daun",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 164,
+        "y": 530,
+        "w": 144,
+        "h": 148
+      },
+      "anchorX": 72,
+      "anchorY": 140,
+      "description": "Dahan berpintal mencipta bayang-bayang ngeri."
+    },
+    {
+      "id": "P-48",
+      "name": "Semak Basah Gelap",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 310,
+        "y": 530,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Hiasan tepi tembok dan pagar besi."
+    },
+    {
+      "id": "P-49",
+      "name": "Pita Kuning Lokasi Jenayah",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 392,
+        "y": 530,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Tanda sekatan polis (gaya visual detektif klasik)."
+    },
+    {
+      "id": "P-50",
+      "name": "Kabel & Tali Kapal Bergelung",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 506,
+        "y": 530,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Terletak di lantai dermaga dan berdekatan tiang tambatan."
+    },
+    {
+      "id": "P-51",
+      "name": "Pasu Bunga Batu Retak",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 588,
+        "y": 530,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Hiasan hadapan tangga Hotel Grand Victoria."
+    },
+    {
+      "id": "P-52",
+      "name": "Meja Kopi Bulat Besi",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 670,
+        "y": 530,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Terletak di beranda kedai atau lobi hotel."
+    },
+    {
+      "id": "P-53",
+      "name": "Kerusi Kayu Berkusyen",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 752,
+        "y": 530,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Perabot dalaman pejabat & dewan makan."
+    },
+    {
+      "id": "P-54",
+      "name": "Rak Buku Tinggi Kayu",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 834,
+        "y": 530,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Penuh buku lama berbalut kulit coklat & merah tua."
+    },
+    {
+      "id": "P-55",
+      "name": "Meja Kerja Detektif / Mangsa",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 0,
+        "y": 680,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Penuh kertas, dakwat, dan lampu meja hijau."
+    },
+    {
+      "id": "P-56",
+      "name": "Peti Besi Logam Berat",
+      "category": "furniture",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 114,
+        "y": 680,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Berpintu pusing; sebahagian daripada teka-teki babak."
+    },
+    {
+      "id": "P-57",
+      "name": "Dandang Stim Tembaga",
+      "category": "furniture",
+      "gridW": 3,
+      "gridH": 2,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 196,
+        "y": 680,
+        "w": 176,
+        "h": 164
+      },
+      "anchorX": 88,
+      "anchorY": 156,
+      "description": "Berbunyi mendesis dengan paip wap putih (Babak 4)."
+    },
+    {
+      "id": "P-58",
+      "name": "Meja Makmal Kimia",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 374,
+        "y": 680,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Dipenuhi tabung uji, botol asid, dan penunu minyak."
+    },
+    {
+      "id": "P-59",
+      "name": "Altar Kayu & Lilin",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 488,
+        "y": 680,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Berdiri di bahagian dalam gereja (Babak 5).",
+      "light": {
+        "radius": 65,
+        "color": "#ffcf70",
+        "flicker": 0.12,
+        "offsetY": -30
+      }
+    },
+    {
+      "id": "P-60",
+      "name": "Timbunan Arang Batu",
+      "category": "furniture",
+      "gridW": 2,
+      "gridH": 1,
+      "solid": true,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 602,
+        "y": 680,
+        "w": 112,
+        "h": 100
+      },
+      "anchorX": 56,
+      "anchorY": 92,
+      "description": "Berwarna hitam berkilat di sebelah pintu kilang."
+    },
+    {
+      "id": "P-61",
+      "name": "Jam Poket Perak Pecah",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Terhenti tepat jam 11:15 malam ketika pergaduhan berlaku."
+    },
+    {
+      "id": "P-62",
+      "name": "Pisau Lipat Berdarah",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 48,
+        "y": 0,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Senjata pembunuhan dengan ukiran huruf awal 'K'."
+    },
+    {
+      "id": "P-63",
+      "name": "Surat Rahsia 1870",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 96,
+        "y": 0,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Berisi ugutan hutang antara mangsa dan suspek."
+    },
+    {
+      "id": "P-64",
+      "name": "Resit Basah Kereta Kuda",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 144,
+        "y": 0,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Membuktikan waktu sebenar suspek turun di Lorong Gaslamp."
+    },
+    {
+      "id": "P-65",
+      "name": "Kunci Pendua Gudang",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 192,
+        "y": 0,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Tersorok di bawah peti kargo berhampiran pintu belakang."
+    },
+    {
+      "id": "P-66",
+      "name": "Buku Log Kastam Koyak",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 240,
+        "y": 0,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Menunjukkan muatan barang seludup dipadamkan pada tarikh kes."
+    },
+    {
+      "id": "P-67",
+      "name": "Paip Tembakau Patah",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 0,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Berbau tembakau khas dari pelabuhan timur."
+    },
+    {
+      "id": "P-68",
+      "name": "Saputangan Bersulam \"E\"",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 48,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Terkoyak pada paku besi berhampiran mayat mangsa."
+    },
+    {
+      "id": "P-69",
+      "name": "Botol Wain Beracun",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 96,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Kesan serbuk putih pahit di dasar gelas kristal."
+    },
+    {
+      "id": "P-70",
+      "name": "Kunci Bilik 304",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 144,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Pintu bilik mangsa yang didakwa berkunci dari dalam."
+    },
+    {
+      "id": "P-71",
+      "name": "Nota Wasiat Terpinda",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 192,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Tanda tangan dipalsukan dengan dakwat yang masih baru."
+    },
+    {
+      "id": "P-72",
+      "name": "Sarung Tangan Putih Bernoda",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 240,
+        "y": 48,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Terdapat kesan racun dan habuk rokok mahal."
+    },
+    {
+      "id": "P-73",
+      "name": "Sepana Besi Berlumuran Darah",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 0,
+        "y": 96,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Ditemui di belakang dandang stim yang panas."
+    },
+    {
+      "id": "P-74",
+      "name": "Vial Asid Kosong",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 48,
+        "y": 96,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Label makmal kimia yang cuba dibakar oleh pelaku."
+    },
+    {
+      "id": "P-75",
+      "name": "Kontrak Insurans Kilang",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 96,
+        "y": 96,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Bernilai besar jika rakan kongsi meninggal dunia awal."
+    },
+    {
+      "id": "P-76",
+      "name": "Gogal Tembaga Retak",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 144,
+        "y": 96,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Ditinggalkan tergesa-gesa di tangga bilik enjin."
+    },
+    {
+      "id": "P-77",
+      "name": "Salib Kayu Patah",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 192,
+        "y": 96,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Terdapat calitan tanah liat merah dari kubur baru."
+    },
+    {
+      "id": "P-78",
+      "name": "Pisau Bedah (Scalpel)",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 240,
+        "y": 96,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Tersimpan dalam beg kulit hitam Dr. Moreau."
+    },
+    {
+      "id": "P-79",
+      "name": "Diari Hitam Mangsa",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 0,
+        "y": 144,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Merekodkan eksperimen terlarang yang berlaku di kripta."
+    },
+    {
+      "id": "P-80",
+      "name": "Lilin Setengah Terbakar",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 48,
+        "y": 144,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Menunjukkan ada pertemuan rahsia sekitar jam 1:00 pagi."
+    },
+    {
+      "id": "P-81",
+      "name": "Payung Hitam Rosak",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 716,
+        "y": 680,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Terbaring di tepi lopakan air kaki lima."
+    },
+    {
+      "id": "P-82",
+      "name": "Akhbar Harian \"The Fog\"",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 798,
+        "y": 680,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Terbang ditiup angin di tengah jalan batu."
+    },
+    {
+      "id": "P-83",
+      "name": "Botol Kaca Hijau Pecah",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 880,
+        "y": 680,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Hiasan lorong belakang berhampiran tong sampah."
+    },
+    {
+      "id": "P-84",
+      "name": "Bakul Buah Epal & Pear",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 0,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Di atas gerai pasar kayu malam."
+    },
+    {
+      "id": "P-85",
+      "name": "Tali Kulit & Gari Polis",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 82,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Tersangkut pada tali pinggang Konstabel Miller."
+    },
+    {
+      "id": "P-86",
+      "name": "Lampu Minyak Meja",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 164,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Memberi cahaya kuning lembut pada meja siasatan.",
+      "light": {
+        "radius": 48,
+        "color": "#ffd27f",
+        "flicker": 0.08,
+        "offsetY": -12
+      }
+    },
+    {
+      "id": "P-87",
+      "name": "Jam Dinding Pendulum",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 246,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Hiasan dalam lobi hotel dan kedai jam."
+    },
+    {
+      "id": "P-88",
+      "name": "Peta Bandar 1870",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 328,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Tampalan dinding di pejabat polis atau detektif."
+    },
+    {
+      "id": "P-89",
+      "name": "Cawan Kopi Retak",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 410,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Tumpah di tepi meja atau tangga kedai."
+    },
+    {
+      "id": "P-90",
+      "name": "Cermin Tangan Retak",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 492,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Terjatuh dekat beg suspek wanita."
+    },
+    {
+      "id": "P-91",
+      "name": "Cerut Setengah Hisap",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 574,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Masih berasap nipis di bekas habuk kayu."
+    },
+    {
+      "id": "P-92",
+      "name": "Topi Bowler Terjatuh",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 656,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Kesan pergelutan berhampiran kereta kuda."
+    },
+    {
+      "id": "P-93",
+      "name": "Kasut But Berlumpur",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 738,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Saiz tapak kaki sepadan dengan pelaku sebenar."
+    },
+    {
+      "id": "P-94",
+      "name": "Syiling Emas Victoria",
+      "category": "collectible",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 96,
+        "y": 144,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Boleh dikutip untuk membayar informan jalanan."
+    },
+    {
+      "id": "P-95",
+      "name": "Tuala Kain Basah",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 820,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Dihamparkan pada bangku kayu gerai tukang besi."
+    },
+    {
+      "id": "P-96",
+      "name": "Sapu & Baldi Kayu",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 902,
+        "y": 846,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Hiasan tepi pintu belakang kedai roti & hotel."
+    },
+    {
+      "id": "P-97",
+      "name": "Tangga Kayu Pendek",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 0,
+        "y": 932,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Bersandar di tepi dinding gudang pelabuhan."
+    },
+    {
+      "id": "P-98",
+      "name": "Peti Alat Tukang Besi",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 82,
+        "y": 932,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Berisi tukul, paku, dan penyepit besi."
+    },
+    {
+      "id": "P-99",
+      "name": "Bunga Mawar Layu",
+      "category": "decoration",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "props",
+      "spriteRect": {
+        "x": 164,
+        "y": 932,
+        "w": 80,
+        "h": 84
+      },
+      "anchorX": 40,
+      "anchorY": 76,
+      "description": "Jatuh di atas batu nisan atau tepi mayat mangsa."
+    },
+    {
+      "id": "P-100",
+      "name": "Lencana Detektif Perak",
+      "category": "hud",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "sheet": "evidence",
+      "spriteRect": {
+        "x": 144,
+        "y": 144,
+        "w": 48,
+        "h": 48
+      },
+      "anchorX": 24,
+      "anchorY": 42,
+      "description": "Ikon rasmi permainan di bucu kiri atas skrin."
+    }
+  ]
+}

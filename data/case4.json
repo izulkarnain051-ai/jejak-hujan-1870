@@ -1,0 +1,127 @@
+{
+  "id": 4,
+  "title": "Babak 4: Kilang Besi & Stim (1870)",
+  "shortTitle": "Kilang Besi & Stim",
+  "subtitle": "Dandang Panas",
+  "difficulty": "SUKAR",
+  "timeLabel": "12:15 Pagi",
+  "weather": { "rain": 0.55, "fog": 0.25, "ambient": "rgba(18, 12, 10, 0.58)" },
+  "intro": {
+    "title": "KES #04 — KILANG BESI & STIM",
+    "summary": "Di atas lantai konkrit berminyak dan bunyi desisan dandang stim panas, pengurus kewangan kilang ditemui mati terhentak objek keras berhampiran dandang utama.",
+    "objective": "Siasat 4 bukti industri, bezakan antara dendam hutang pemilik kilang dengan motif sebenar ahli kimia di balik makmal rahsia!"
+  },
+  "mapWidth": 16,
+  "mapHeight": 16,
+  "spawn": { "col": 7.5, "row": 12.5, "dir": "N" },
+  "exitGate": { "col": 14, "row": 7 },
+  "tiles": [
+    ["TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22"],
+    ["TL-22","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-18","TL-18","TL-18","TL-09","TL-18","TL-18","TL-18","TL-18","TL-09","TL-18","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-18","TL-18","TL-18","TL-09","TL-18","TL-04","TL-18","TL-18","TL-09","TL-18","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-18","TL-18","TL-18","TL-09","TL-18","TL-18","TL-18","TL-18","TL-09","TL-18","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-09","TL-09","TL-09","TL-09","TL-18","TL-11","TL-18","TL-11","TL-09","TL-09","TL-09","TL-09","TL-09","TL-24","TL-22"],
+    ["TL-22","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-18","TL-12","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-12","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-18","TL-22"],
+    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
+    ["TL-22","TL-01","TL-01","TL-03","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
+    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
+    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
+    ["TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22"]
+  ],
+  "props": [
+    { "id": "P-10", "col": 1, "row": 1 },
+    { "id": "P-57", "col": 6, "row": 4 },
+    { "id": "P-58", "col": 11, "row": 2 },
+    { "id": "P-60", "col": 2, "row": 8 },
+    { "id": "P-26", "col": 4, "row": 9 },
+    { "id": "P-30", "col": 10, "row": 9 },
+    { "id": "P-35", "col": 5, "row": 10 },
+    { "id": "P-12", "col": 12, "row": 10 },
+    { "id": "P-36", "col": 5, "row": 5 },
+    { "id": "P-36", "col": 9, "row": 5 },
+    { "id": "P-36", "col": 6, "row": 10 },
+    { "id": "P-36", "col": 10, "row": 10 },
+    { "id": "P-38", "col": 8, "row": 3 },
+    { "id": "P-49", "col": 5, "row": 6 },
+    { "id": "P-83", "col": 11, "row": 5 },
+    { "id": "P-85", "col": 12, "row": 11 }
+  ],
+  "evidence": [
+    { "id": "P-73", "tag": 1, "col": 6, "row": 6, "pickupText": "Sepana Besi Berlumuran Darah ditemui di belakang dandang stim yang panas." },
+    { "id": "P-74", "tag": 2, "col": 11, "row": 4, "pickupText": "Vial Asid Kosong! Label makmal kimia yang cuba dibakar pelaku untuk menghakis dakwat kontrak." },
+    { "id": "P-75", "tag": 3, "col": 8, "row": 8, "pickupText": "Kontrak Insurans Kilang yang bernilai besar — dakwatnya terhakis oleh asid makmal!" },
+    { "id": "P-76", "tag": 4, "col": 3, "row": 6, "pickupText": "Gogal Tembaga Retak milik jurutera stim yang tertinggal di tangga bilik enjin." }
+  ],
+  "coins": [
+    { "id": "C4-1", "col": 13, "row": 13 }
+  ],
+  "npcs": [
+    {
+      "id": "NPC-19",
+      "col": 3.8,
+      "row": 5.8,
+      "tag": 5,
+      "label": "Suspek: Silas Rook",
+      "isSuspect": true,
+      "intro": "Dandang ni hampir meletup tadi! Gogal aku retak sebab percikan wap paip, bukan sebab gaduh dengan sesiapa.",
+      "questions": [
+        { "label": "Alibi Malam Kejadian", "reply": "Aku tak ada hutang atau motif kewangan dengan pengurus tu. Kerja aku cuma pastikan stim tak bocor!" }
+      ],
+      "showResponses": {
+        "P-76": { "status": "clear", "reply": "Ha, gogal aku memang retak akibat paip stim pecah sebelum tengah malam. Saksi pengawal pun dengar letupan kecil tu." },
+        "default": { "status": "wrong", "reply": "Aku tukang stim, bukan pembunuh! Cuba tanya ahli kimia kat makmal sana." }
+      }
+    },
+    {
+      "id": "NPC-21",
+      "col": 8.6,
+      "row": 9.0,
+      "tag": 6,
+      "label": "Suspek: Lord Oswald",
+      "isSuspect": true,
+      "intro": "Apa hak kamu menyoal pemilik kilang ini?! Saya berada di rumah agam saya malam tadi!",
+      "questions": [
+        { "label": "Alibi Malam Kejadian", "reply": "Ya, saya mengaku berbohong tentang masa kerana urusan hutang — tapi saya tidak membunuh akauntan saya sendiri!" }
+      ],
+      "showResponses": {
+        "default": { "status": "wrong", "reply": "Hmph! Tuduhan tidak berasas. Urusan hutang saya bukan bermaksud saya membunuh!" }
+      }
+    },
+    {
+      "id": "NPC-20",
+      "col": 11.4,
+      "row": 3.8,
+      "tag": 7,
+      "label": "Suspek: Hana Takahashi",
+      "isSuspect": true,
+      "intro": "Saya tenang dan hanya menjalankan eksperimen di makmal tingkat atas. Saya tidak menyentuh dandang stim.",
+      "questions": [
+        { "label": "Alibi Malam Kejadian", "reply": "Pengurus kewangan itu hanya manusia tamak yang mahu menutup makmal penyelidikan rahsia saya." },
+        { "label": "Kesan Asid", "reply": "Vial asid? Itu cuma sisa makmal biasa. Anda tidak boleh sabitkan saya." }
+      ],
+      "showResponses": {
+        "P-74": { "status": "break", "reply": "Vial asid kosong itu... Ia belum terbakar habis?! Baik... ia memang digunakan untuk menghakis dakwat kontrak!" },
+        "P-75": { "status": "break", "reply": "Kontrak insurans yang terhakis asid! Dia mahu serahkan formula rahsia saya kepada pihak berkuasa!" },
+        "default": { "status": "wrong", "reply": "Kesimpulan yang tidak saintifik, Detektif." }
+      }
+    },
+    { "id": "NPC-22", "col": 12.0, "row": 11.6, "label": "Pengawal Kilang", "intro": "Saya dengar paip wap Silas pecah lebih awal. Tapi sekitar jam 12:15 pagi, bau asid kuat turun dari makmal!" },
+    { "id": "NPC-03", "col": 5.2, "row": 7.0, "label": "Konstabel Miller", "intro": "Dandang masih panas berdesis. Berhati-hati dengan bukti yang cuba dilupuskan." },
+    { "id": "NPC-04", "col": 7.4, "row": 6.4, "label": "Dr. Alistair Finch", "intro": "Di sebalik hentakan sepana, saya kesan sisa asid makmal pada lengan baju mangsa." },
+    { "id": "NPC-28", "col": 4.4, "row": 12.2, "label": "Budak Pengilap Kasut", "cost": 1, "paidTip": "Tapak kasut pembunuh berlubang kecil kena titisan asid dari makmal tingkat atas!", "intro": "Ada 1 Syiling Emas? Saya perasan kesan asid pada kasut seorang suspek!" },
+    { "id": "NPC-30", "col": 14.0, "row": 13.0, "label": "Bayang Bertopi Tinggi", "shadowCameo": true, "intro": "Hanya tinggal Kripta Kabus Utara, Detektif. Mari tamatkan kisah 1870 ini..." }
+  ],
+  "solution": {
+    "killerId": "NPC-20",
+    "killerName": "Hana Takahashi",
+    "alibiBreakEvidence": ["P-74", "P-75"],
+    "decisiveEvidence": ["P-74", "P-75"],
+    "confession": "Kajian saya jauh lebih bernilai daripada nyawa seorang akauntan yang tamak!",
+    "epilogueNote": "Formula rahsia Hana Takahashi dirampas polis. Kini hanya tinggal babak klimaks: Kripta Kabus Utara."
+  }
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Jejak Hujan: 1870 — Permainan detektif RPG isometrik pixel-art berlatarkan bandar noir tahun 1870 dengan 5 babak misteri luar talian.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Jejak Hujan">
+  <title>Jejak Hujan: 1870 — Detektif RPG Noir Isometrik</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/noir-ui.css">
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Kanvas Isometrik 2:1 -->
+    <canvas id="game-canvas" aria-label="Peta isometrik Jejak Hujan 1870"></canvas>
+
+    <!-- Bar Atas (HUD Noir) -->
+    <header id="hud-top">
+      <div class="hud-left">
+        <img src="./assets/icons/icon-192.png" alt="Lencana Detektif Perak" class="hud-badge">
+        <span class="hud-brand">JEJAK HUJAN: 1870</span>
+      </div>
+      <div id="hud-case-title" class="hud-center">BABAK 1: LORONG GASLAMP (1870)</div>
+      <div class="hud-right">
+        <div class="hud-credibility" title="Kredibiliti">
+          <span class="cred-label">KREDIBILITI:</span>
+          <span id="hud-stars" class="stars-wrap"></span>
+        </div>
+        <span id="hud-status" class="status-pill">AKTIF</span>
+        <span class="stat-pill" title="Syiling Emas Victoria">🪙 <span id="hud-coins">0</span></span>
+        <span class="stat-pill hide-sm" title="XP & Pangkat"><span id="hud-xp">0 XP</span> • <span id="hud-rank">Penyiasat Baharu</span></span>
+        <button id="btn-open-cases" class="hud-btn" type="button" title="Pilih Babak">BABAK</button>
+        <button id="btn-toggle-audio" class="hud-btn icon-btn" type="button" title="Bunyi">🔊</button>
+      </div>
+    </header>
+
+    <!-- Panel Kanan: Beg Bukti -->
+    <aside id="bag-panel" aria-label="Beg Bukti">
+      <button id="btn-toggle-bag" class="bag-header" type="button">
+        <span>BEG BUKTI</span>
+        <span id="bag-count" class="bag-count">0/4</span>
+      </button>
+      <div id="bag-list" class="bag-list"></div>
+    </aside>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast-banner" role="status" aria-live="polite"></div>
+
+    <!-- Pad Sentuh Maya 8-Penjuru (Telefon / Tablet) -->
+    <div id="touch-controls">
+      <div id="virtual-dpad" class="dpad" aria-label="Kawalan arah 8 penjuru">
+        <button type="button" class="dp" data-dx="-1" data-dy="-1" aria-label="Barat Laut">↖</button>
+        <button type="button" class="dp" data-dx="0" data-dy="-1" aria-label="Utara">↑</button>
+        <button type="button" class="dp" data-dx="1" data-dy="-1" aria-label="Timur Laut">↗</button>
+        <button type="button" class="dp" data-dx="-1" data-dy="0" aria-label="Barat">←</button>
+        <button type="button" class="dp dp-center" data-dx="0" data-dy="0" aria-label="Henti">•</button>
+        <button type="button" class="dp" data-dx="1" data-dy="0" aria-label="Timur">→</button>
+        <button type="button" class="dp" data-dx="-1" data-dy="1" aria-label="Barat Daya">↙</button>
+        <button type="button" class="dp" data-dx="0" data-dy="1" aria-label="Selatan">↓</button>
+        <button type="button" class="dp" data-dx="1" data-dy="1" aria-label="Tenggara">↘</button>
+      </div>
+      <button id="btn-touch-action" class="touch-action-btn" type="button">SIASAT</button>
+    </div>
+
+    <!-- Kotak Bawah: Dialog Gaya Mesin Taip -->
+    <section id="dialogue-panel" class="hidden" aria-label="Dialog Siasatan">
+      <div class="dialogue-inner">
+        <canvas id="dialogue-portrait" width="64" height="64" aria-label="Potret watak"></canvas>
+        <div class="dialogue-content">
+          <div class="dialogue-head">
+            <span id="dialogue-speaker">DETEKTIF ARMAND</span>
+            <button id="btn-dialogue-close" class="dialogue-close" type="button" aria-label="Tutup dialog">✕</button>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div id="dialogue-chips" class="dialogue-chips"></div>
+          <div class="dialogue-actions">
+            <button id="btn-ask" class="noir-btn" type="button">[ TANYA SOALAN ]</button>
+            <button id="btn-show" class="noir-btn amber" type="button">[ TUNJUK BUKTI 🔍 ]</button>
+            <button id="btn-accuse" class="noir-btn danger" type="button">[ TUDUH PEMBUNUH ⚠ ]</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skrin Muatan -->
+    <div id="loading-overlay" class="overlay">
+      <div class="dossier-box narrow">
+        <img src="./assets/icons/icon-192.png" alt="Jejak Hujan 1870" class="splash-icon">
+        <h1>JEJAK HUJAN: 1870</h1>
+        <p id="loading-text">Menyediakan lorong berkabus 1870...</p>
+        <div class="progress-track"><div id="loading-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Skrin Utama -->
+    <div id="title-screen" class="overlay hidden">
+      <div class="dossier-box title-box">
+        <div class="title-crest">
+          <img src="./assets/icons/icon-192.png" alt="Lencana Detektif" class="splash-icon">
+          <div>
+            <div class="kicker">MISTERI NOIR ISOMETRIK • 1870</div>
+            <h1>JEJAK HUJAN: 1870</h1>
+          </div>
+        </div>
+        <p class="title-sub">
+          Lima lokasi jenayah tertutup di bawah hujan malam dan cahaya lampu gas. Kumpul bukti, pecahkan alibi suspek, dan bongkar dalang sebenar sindiket 1870.
+        </p>
+        <div class="title-stats">
+          <span id="title-rank">Penyiasat Baharu • 0 XP</span>
+          <span class="sep">•</span>
+          <span id="title-progress">0 / 5 Babak Selesai</span>
+        </div>
+        <div class="title-buttons">
+          <button id="btn-start-game" class="noir-btn amber lg" type="button">MULAKAN SIASATAN</button>
+          <button id="btn-title-cases" class="noir-btn lg" type="button">PILIH BABAK (1–5)</button>
+          <button id="btn-install-pwa" class="noir-btn hidden" type="button">⬇ PASANG APP (PWA)</button>
+        </div>
+        <div class="title-controls-hint">
+          Desktop: <strong>WASD / Anak Panah</strong> (Gerak 8-penjuru) • <strong>E / Space</strong> (Siasat) • <strong>Klik Peta</strong> (Jalan &amp; Interaksi)
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Pengenalan Babak -->
+    <div id="intro-modal" class="overlay hidden">
+      <div class="dossier-box">
+        <div id="intro-kicker" class="kicker">KES</div>
+        <h2 id="intro-title">KES #01</h2>
+        <p id="intro-summary" class="dossier-copy"></p>
+        <div class="objective-box">
+          <strong>Objektif:</strong> <span id="intro-objective"></span>
+        </div>
+        <button id="btn-intro-begin" class="noir-btn amber lg" type="button">MASUK KE LOKASI</button>
+      </div>
+    </div>
+
+    <!-- Modal Pemilihan 5 Babak -->
+    <div id="case-modal" class="overlay hidden">
+      <div class="dossier-box wide">
+        <div class="modal-head">
+          <h2>FAIL 5 BABAK SIASATAN</h2>
+          <button id="btn-close-cases" class="dialogue-close" type="button">✕</button>
+        </div>
+        <div id="case-grid" class="case-grid"></div>
+      </div>
+    </div>
+
+    <!-- Modal Perincian Bukti -->
+    <div id="evidence-modal" class="overlay hidden">
+      <div class="dossier-box narrow">
+        <div class="modal-head">
+          <h3 id="ev-detail-title">BUKTI</h3>
+          <button id="btn-close-evidence" class="dialogue-close" type="button">✕</button>
+        </div>
+        <img id="ev-detail-img" class="ev-detail-img" alt="Ikon bukti">
+        <p id="ev-detail-desc" class="dossier-copy"></p>
+      </div>
+    </div>
+
+    <!-- Modal Tuduh Pembunuh -->
+    <div id="accuse-modal" class="overlay hidden">
+      <div class="dossier-box">
+        <div class="modal-head">
+          <h2>⚠ TUDUH PEMBUNUH SEBENAR</h2>
+          <button id="btn-close-accuse" class="dialogue-close" type="button">✕</button>
+        </div>
+        <p class="dossier-copy small">Pilih suspek dan <strong>1 bukti pemutus</strong>. Tuduhan palsu akan memotong 1 Bintang Kredibiliti.</p>
+        <div class="pick-section">
+          <div class="pick-label">1. Pilih Suspek</div>
+          <div id="accuse-suspects" class="pick-grid"></div>
+        </div>
+        <div class="pick-section">
+          <div class="pick-label">2. Pilih Bukti Pemutus</div>
+          <div id="accuse-evidence" class="pick-grid"></div>
+        </div>
+        <button id="btn-confirm-accuse" class="noir-btn danger lg" type="button">SAHKAN DAKWAAN</button>
+      </div>
+    </div>
+
+    <!-- Modal Kes Selesai + Pengakuan Akhir -->
+    <div id="solved-modal" class="overlay hidden">
+      <div class="dossier-box">
+        <div class="kicker gold">✓ KES BERJAYA DISELESAIKAN</div>
+        <h2 id="solved-title">BABAK DISELESAIKAN</h2>
+        <div id="solved-killer" class="solved-killer"></div>
+        <blockquote id="solved-confession" class="confession-quote"></blockquote>
+        <p id="solved-note" class="dossier-copy"></p>
+        <div id="solved-xp" class="xp-banner"></div>
+        <div class="modal-actions">
+          <button id="btn-solved-continue" class="noir-btn" type="button">TEROKAI LOKASI</button>
+          <button id="btn-solved-next" class="noir-btn amber" type="button">BABAK SETERUSNYA →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Gagal (0 Bintang) -->
+    <div id="fail-modal" class="overlay hidden">
+      <div class="dossier-box narrow">
+        <div class="kicker danger">KREDIBILITI HABIS (0 BINTANG)</div>
+        <h2>PEMBUNUH MELARIKAN DIRI</h2>
+        <p class="dossier-copy">Suspek sempat menghilangkan diri ke dalam kabus malam 1870. Ulang babak ini dan semak bukti dengan teliti.</p>
+        <button id="btn-fail-retry" class="noir-btn danger lg" type="button">ULANG BABAK</button>
+      </div>
+    </div>
+
+    <!-- Modal Epilog Matahari Terbit 1870 -->
+    <div id="epilogue-modal" class="overlay sunrise-overlay hidden">
+      <div class="dossier-box epilogue-box">
+        <div class="sunrise-disc" aria-hidden="true"></div>
+        <div class="kicker gold">EPILOG • FAJAR PERTAMA 1870</div>
+        <h2>MATAHARI TERBIT DI ATAS HUJAN</h2>
+        <p class="dossier-copy">
+          Dengan tumbangnya Dr. Victor Moreau, bayang-bayang sindiket rahsia 1870 akhirnya terburai. Buat kali pertama sejak bertahun-tahun, cahaya matahari pagi menembusi awan hujan di bandar pelabuhan ini.
+        </p>
+        <div class="epilogue-stats">
+          <div><span>Jumlah XP</span><strong id="epilogue-xp">0 XP</strong></div>
+          <div><span>Pangkat Akhir</span><strong id="epilogue-rank">Penyiasat Baharu</strong></div>
+          <div><span>Babak Selesai</span><strong id="epilogue-cases">5 / 5</strong></div>
+        </div>
+        <button id="btn-epilogue-replay" class="noir-btn amber lg" type="button">BUKA FAIL BABAK</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
