@@ -1,4 +1,10 @@
-// js/dialogue.js — Sistem dialog mesin taip, Tunjuk Bukti, Soal Siasat & Tuduh Pembunuh
+// js/dialogue.js — Sistem dialog mesin taip dengan potret ekspresi wajah (Tenang / Gelisah / Terkejut)
+
+const EMOTION_LABELS = {
+  calm: 'TENANG',
+  nervous: 'GELISAH',
+  shocked: 'TERKEJUT'
+};
 
 export class DialogueSystem {
   constructor(assets, storage, player, uiCallbacks) {
@@ -9,13 +15,16 @@ export class DialogueSystem {
 
     this.activeCase = null;
     this.activeNpc = null;
-    this.mode = 'idle'; // idle | npc | evidence_pick
+    this.mode = 'idle';
+    this.emotion = 'calm';
     this.typeTimer = null;
     this.fullText = '';
     this.charIdx = 0;
 
     this.elBox = document.getElementById('dialogue-panel');
     this.elPortrait = document.getElementById('dialogue-portrait');
+    this.elPortraitWrap = document.getElementById('portrait-stage');
+    this.elEmotion = document.getElementById('portrait-emotion');
     this.elSpeaker = document.getElementById('dialogue-speaker');
     this.elText = document.getElementById('dialogue-text');
     this.elChips = document.getElementById('dialogue-chips');
@@ -37,7 +46,7 @@ export class DialogueSystem {
     this.btnAsk.addEventListener('click', () => {
       this.assets.playSfx('click');
       if (!this.activeNpc) {
-        this.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Hampiri suspek atau saksi dan tekan [SIASAT] untuk memulakan soal siasat.');
+        this.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Hampiri suspek atau saksi dan tekan [SIASAT] untuk memulakan soal siasat.', false, 'calm');
         return;
       }
       this._renderQuestionChips();
@@ -46,7 +55,7 @@ export class DialogueSystem {
     this.btnShow.addEventListener('click', () => {
       this.assets.playSfx('click');
       if (!this.activeNpc) {
-        this.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Pilih suspek terlebih dahulu sebelum menunjukkan bukti.');
+        this.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Pilih suspek terlebih dahulu sebelum menunjukkan bukti.', false, 'calm');
         return;
       }
       this._enterEvidencePick();
@@ -56,6 +65,21 @@ export class DialogueSystem {
       this.assets.playSfx('click');
       if (this.ui.onOpenAccuse) this.ui.onOpenAccuse(this.activeNpc);
     });
+  }
+
+  _setPortrait(npcId, emotion = 'calm') {
+    this.emotion = emotion;
+    this.assets.drawNpcPortrait(this.elPortrait, npcId, emotion);
+    if (this.elEmotion) {
+      this.elEmotion.textContent = EMOTION_LABELS[emotion] || 'TENANG';
+      this.elEmotion.className = `emotion-badge emo-${emotion}`;
+    }
+    if (this.elPortraitWrap) {
+      this.elPortraitWrap.classList.remove('pulse-shock', 'pulse-nervous');
+      void this.elPortraitWrap.offsetWidth;
+      if (emotion === 'shocked') this.elPortraitWrap.classList.add('pulse-shock');
+      else if (emotion === 'nervous') this.elPortraitWrap.classList.add('pulse-nervous');
+    }
   }
 
   setCase(caseData) {
@@ -72,26 +96,28 @@ export class DialogueSystem {
     const meta = this.assets.npcsById[npc.id];
     const roleTag = npc.isSuspect ? ' (Suspek)' : (npc.cost ? ' (Informan)' : '');
     this.elSpeaker.textContent = `${meta ? meta.name : npc.label}${roleTag}`;
-    this.assets.drawNpcPortrait(this.elPortrait, npc.id);
+    this._setPortrait(npc.id, npc.isSuspect ? 'nervous' : 'calm');
 
     this.btnAsk.disabled = false;
     this.btnShow.disabled = !npc.isSuspect && !npc.showResponses;
     this.typeText(npc.intro || '...');
     this._renderQuestionChips();
 
+    if (this.ui.onTalkingNpcChange) this.ui.onTalkingNpcChange(npc.id);
     if (this.ui.onLockChange) this.ui.onLockChange(true);
   }
 
-  showNarration(speakerName, portraitId, text, autoButtons = false) {
+  showNarration(speakerName, portraitId, text, autoButtons = false, emotion = 'calm') {
     this.activeNpc = null;
     this.mode = 'narration';
     this.elBox.classList.remove('hidden');
     this.elSpeaker.textContent = speakerName;
-    this.assets.drawNpcPortrait(this.elPortrait, portraitId || 'PLAYER');
+    this._setPortrait(portraitId || 'PLAYER', emotion);
     this.elChips.innerHTML = '';
     this.btnAsk.disabled = !autoButtons;
     this.btnShow.disabled = true;
     this.typeText(text);
+    if (this.ui.onTalkingNpcChange) this.ui.onTalkingNpcChange(null);
     if (this.ui.onLockChange) this.ui.onLockChange(false);
   }
 
@@ -101,6 +127,7 @@ export class DialogueSystem {
     this.mode = 'idle';
     this.elBox.classList.add('hidden');
     this.elChips.innerHTML = '';
+    if (this.ui.onTalkingNpcChange) this.ui.onTalkingNpcChange(null);
     if (this.ui.onLockChange) this.ui.onLockChange(false);
   }
 
@@ -120,13 +147,9 @@ export class DialogueSystem {
     this.typeTimer = setInterval(() => {
       this.charIdx += 1;
       this.elText.textContent = this.fullText.slice(0, this.charIdx);
-      if (this.charIdx % 4 === 0) {
-        this.assets.playSfx('typewriter');
-      }
-      if (this.charIdx >= this.fullText.length) {
-        this._stopTyping();
-      }
-    }, 18);
+      if (this.charIdx % 4 === 0) this.assets.playSfx('typewriter');
+      if (this.charIdx >= this.fullText.length) this._stopTyping();
+    }, 17);
   }
 
   finishTyping() {
@@ -150,33 +173,35 @@ export class DialogueSystem {
       btn.textContent = q.label;
       btn.addEventListener('click', () => {
         this.assets.playSfx('click');
+        const tense = this.activeNpc.isSuspect && /alibi|hutang|asid|sindiket|rekod/i.test(q.label);
+        this._setPortrait(this.activeNpc.id, tense ? 'nervous' : 'calm');
         this.typeText(q.reply);
       });
       this.elChips.appendChild(btn);
     }
 
-    // Paid street informant option (NPC-14, NPC-28)
     if (this.activeNpc.cost) {
       const alreadyPaid = cs.paidInformants.includes(this.activeNpc.id);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip-btn gold-chip';
-      btn.textContent = alreadyPaid
-        ? 'Baca Semula Rahsia'
-        : `Bayar ${this.activeNpc.cost} Syiling (Rahsia)`;
+      btn.textContent = alreadyPaid ? 'Baca Semula Rahsia' : `Bayar ${this.activeNpc.cost} Syiling (Rahsia)`;
       btn.addEventListener('click', () => {
         this.assets.playSfx('click');
         if (alreadyPaid) {
+          this._setPortrait(this.activeNpc.id, 'calm');
           this.typeText(this.activeNpc.paidTip);
         } else if (this.storage.spendCoin()) {
           this.storage.markInformantPaid(this.activeCase.id, this.activeNpc.id);
           this.assets.playSfx('clue');
+          this._setPortrait(this.activeNpc.id, 'nervous');
           this.typeText(this.activeNpc.paidTip);
           if (this.ui.onHudRefresh) this.ui.onHudRefresh();
           this._renderQuestionChips();
         } else {
           this.assets.playSfx('penalty');
-          this.typeText('Syiling Emas Victoria tidak mencukupi! Kutip syiling berkilau di atas jalanan dahulu.');
+          this._setPortrait(this.activeNpc.id, 'shocked');
+          this.typeText('Syiling Emas Victoria tidak mencukupi! Kutip syiling berkilau di atas jalanan atau dalam bangunan dahulu.');
         }
       });
       this.elChips.appendChild(btn);
@@ -188,10 +213,11 @@ export class DialogueSystem {
     this.elChips.innerHTML = '';
 
     if (cs.evidence.length === 0) {
-      this.typeText('Beg Bukti anda masih kosong! Kutip petunjuk fizikal bertanda nombor di lokasi dahulu.');
+      this.typeText('Beg Bukti anda masih kosong! Kutip petunjuk berkilau di luar atau di dalam bangunan dahulu.');
       return;
     }
 
+    this._setPortrait(this.activeNpc.id, 'nervous');
     this.typeText('Pilih satu bukti daripada Beg Bukti untuk ditunjukkan kepada suspek ini:');
     for (const evId of cs.evidence) {
       const def = this.assets.propsById[evId];
@@ -200,16 +226,14 @@ export class DialogueSystem {
       btn.type = 'button';
       btn.className = 'chip-btn clue-chip';
       btn.textContent = def.name;
-      btn.addEventListener('click', () => {
-        this.presentEvidenceToNpc(evId);
-      });
+      btn.addEventListener('click', () => this.presentEvidenceToNpc(evId));
       this.elChips.appendChild(btn);
     }
   }
 
   presentEvidenceToNpc(evId) {
     if (!this.activeNpc) return;
-    this.player.triggerState('accuse', 0.6);
+    this.player.triggerState('accuse', 0.65);
 
     const map = this.activeNpc.showResponses || {};
     const resp = map[evId] || map.default || { status: 'neutral', reply: 'Menarik, tetapi saya tidak pasti kaitan bukti itu.' };
@@ -217,22 +241,24 @@ export class DialogueSystem {
     if (resp.status === 'break') {
       this.assets.playSfx('alibi_break');
       this.storage.markAlibiBroken(this.activeCase.id);
-      this.typeText(`⚡ ALIBI RUNTUH! "${resp.reply}" — Sekarang tekan [TUDUH PEMBUNUH] untuk menangkap pelaku sebenar!`);
+      this._setPortrait(this.activeNpc.id, 'shocked');
+      this.typeText(`⚡ ALIBI RUNTUH! "${resp.reply}" — Tekan [TUDUH PEMBUNUH] untuk menangkap pelaku sebenar!`);
       if (this.ui.onToast) this.ui.onToast('ALIBI SUSPEK BERJAYA DIPECAHKAN!');
     } else if (resp.status === 'clear') {
       this.assets.playSfx('clue');
+      this._setPortrait(this.activeNpc.id, 'calm');
       this.typeText(`✓ ALIBI DISAHKAN: "${resp.reply}"`);
     } else if (resp.status === 'wrong') {
       this.assets.playSfx('penalty');
       const left = this.storage.loseStar(this.activeCase.id);
+      this._setPortrait(this.activeNpc.id, 'shocked');
       this.typeText(`✗ BUKTI TIDAK RELEVAN (-1 ★): "${resp.reply}"`);
       if (this.ui.onHudRefresh) this.ui.onHudRefresh();
       if (this.ui.onToast) this.ui.onToast('Kredibiliti dipotong 1 Bintang!');
-      if (left <= 0 && this.ui.onCaseFail) {
-        setTimeout(() => this.ui.onCaseFail(), 900);
-      }
+      if (left <= 0 && this.ui.onCaseFail) setTimeout(() => this.ui.onCaseFail(), 950);
     } else {
       this.assets.playSfx('click');
+      this._setPortrait(this.activeNpc.id, 'nervous');
       this.typeText(resp.reply);
     }
 

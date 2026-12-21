@@ -1,4 +1,4 @@
-// js/player.js — Kawalan 8-penjuru isometrik, animasi sprite & interaksi Detektif Armand
+// js/player.js — Kawalan 8-penjuru isometrik & lampu lentera terarah Detektif Armand
 
 const DIR_FROM_SCREEN = (sx, sy) => {
   if (sx === 0 && sy < 0) return 'N';
@@ -12,19 +12,30 @@ const DIR_FROM_SCREEN = (sx, sy) => {
   return null;
 };
 
+const SCREEN_VEC_FROM_DIR = {
+  N: { x: 0, y: -1 },
+  NE: { x: 0.707, y: -0.707 },
+  E: { x: 1, y: 0 },
+  SE: { x: 0.707, y: 0.707 },
+  S: { x: 0, y: 1 },
+  SW: { x: -0.707, y: 0.707 },
+  W: { x: -1, y: 0 },
+  NW: { x: -0.707, y: -0.707 }
+};
+
 export class PlayerController {
   constructor(assets) {
     this.assets = assets;
-    this.col = 7.5;
-    this.row = 12.5;
+    this.col = 12.5;
+    this.row = 16.5;
     this.dir = 'N';
     this.state = 'idle'; // idle | walk | inspect | accuse
     this.frameIdx = 0;
     this.animTimer = 0;
     this.stateHoldTimer = 0;
-    this.baseSpeed = 3.25; // grid tiles per second
+    this.baseSpeed = 3.55;
     this.radius = 0.24;
-    this.target = null; // { col, row, onArrive }
+    this.target = null;
     this.keys = new Set();
     this.virtualDir = { x: 0, y: 0 };
     this.lastStepFrame = -1;
@@ -45,12 +56,14 @@ export class PlayerController {
     this.lastStepFrame = -1;
   }
 
+  getLanternVector() {
+    return SCREEN_VEC_FROM_DIR[this.dir] || SCREEN_VEC_FROM_DIR.S;
+  }
+
   setVirtualDir(x, y) {
     this.virtualDir.x = x;
     this.virtualDir.y = y;
-    if (x !== 0 || y !== 0) {
-      this.target = null;
-    }
+    if (x !== 0 || y !== 0) this.target = null;
   }
 
   setWalkTarget(col, row, onArrive = null) {
@@ -84,10 +97,7 @@ export class PlayerController {
     return { sx, sy };
   }
 
-  // Convert screen-space vector to isometric grid delta
   screenToGridDelta(sx, sy) {
-    // gridToIso: isoX = (dc - dr)*32, isoY = (dc + dr)*16
-    // inverse:   dc = isoX/64 + isoY/32, dr = isoY/32 - isoX/64
     const dc = sx + sy;
     const dr = sy - sx;
     const len = Math.hypot(dc, dr) || 1;
@@ -95,7 +105,6 @@ export class PlayerController {
   }
 
   update(dt, engine, locked = false) {
-    // Fade old mud footprints
     for (let i = this.footprints.length - 1; i >= 0; i--) {
       this.footprints[i].life -= dt;
       if (this.footprints[i].life <= 0) this.footprints.splice(i, 1);
@@ -130,14 +139,13 @@ export class PlayerController {
         const dx = this.target.col - this.col;
         const dy = this.target.row - this.row;
         const dist = Math.hypot(dx, dy);
-        if (dist < 0.22) {
+        if (dist < 0.25) {
           const cb = this.target.onArrive;
           this.target = null;
           if (cb) cb();
         } else {
           dc = dx / dist;
           dr = dy / dist;
-          // Screen projection for compass facing
           const isoX = dc - dr;
           const isoY = dc + dr;
           const rx = Math.abs(isoX) > 0.35 ? Math.sign(isoX) : 0;
@@ -168,9 +176,8 @@ export class PlayerController {
         moved = true;
       }
       if (!moved && this.target) {
-        // Blocked by obstacle during click-to-walk — arrive if close enough to interaction target
         const dist = Math.hypot(this.target.col - this.col, this.target.row - this.row);
-        if (dist < 1.65 && this.target.onArrive) {
+        if (dist < 1.85 && this.target.onArrive) {
           const cb = this.target.onArrive;
           this.target = null;
           cb();
@@ -233,6 +240,14 @@ export class PlayerController {
     const dirInfo = pSpec.directions[this.dir] || pSpec.directions.S;
     const anim = pSpec.animations[this.state] || pSpec.animations.idle;
     const colIdx = anim.cols[Math.min(this.frameIdx, anim.cols.length - 1)];
-    return { rowIdx: dirInfo.row, colIdx, frameW: pSpec.frameW, frameH: pSpec.frameH, anchorX: pSpec.anchorX, anchorY: pSpec.anchorY };
+    return {
+      rowIdx: dirInfo.row,
+      colIdx,
+      frameW: pSpec.frameW,
+      frameH: pSpec.frameH,
+      anchorX: pSpec.anchorX,
+      anchorY: pSpec.anchorY,
+      renderScale: pSpec.renderScale || 1.0
+    };
   }
 }

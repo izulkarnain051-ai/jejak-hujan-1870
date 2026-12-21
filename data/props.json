@@ -12,16 +12,17 @@
       "gridW": 4,
       "gridH": 3,
       "solid": true,
+      "description": "Tingkap kaca berjeriji, cerobong asap, kanopi berjalur (Babak 1).",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
         "y": 0,
-        "w": 252,
-        "h": 224
+        "w": 512,
+        "h": 460
       },
-      "anchorX": 142,
-      "anchorY": 218,
-      "description": "Tingkap kaca berjeriji, cerobong asap, kanopi berjalur (Babak 1)."
+      "anchorX": 288,
+      "anchorY": 446
     },
     {
       "id": "P-02",
@@ -30,16 +31,17 @@
       "gridW": 3,
       "gridH": 2,
       "solid": true,
+      "description": "Papan tanda kayu gantung, cahaya hangat dari tingkap hadapan.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 254,
+        "x": 516,
         "y": 0,
-        "w": 188,
-        "h": 160
+        "w": 384,
+        "h": 325
       },
-      "anchorX": 110,
-      "anchorY": 154,
-      "description": "Papan tanda kayu gantung, cahaya hangat dari tingkap hadapan."
+      "anchorX": 224,
+      "anchorY": 311
     },
     {
       "id": "P-03",
@@ -48,16 +50,17 @@
       "gridW": 3,
       "gridH": 3,
       "solid": true,
+      "description": "Dinding batu kelabu gelap dengan lambang sampul surat tembaga.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 444,
+        "x": 904,
         "y": 0,
-        "w": 220,
-        "h": 176
+        "w": 448,
+        "h": 357
       },
-      "anchorX": 110,
-      "anchorY": 170,
-      "description": "Dinding batu kelabu gelap dengan lambang sampul surat tembaga."
+      "anchorX": 224,
+      "anchorY": 343
     },
     {
       "id": "P-04",
@@ -66,16 +69,17 @@
       "gridW": 2,
       "gridH": 2,
       "solid": true,
+      "description": "Bumbung kain basah berjalur oren, bakul buah dan sayur.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 666,
+        "x": 1356,
         "y": 0,
-        "w": 156,
-        "h": 144
+        "w": 320,
+        "h": 293
       },
-      "anchorX": 78,
-      "anchorY": 138,
-      "description": "Bumbung kain basah berjalur oren, bakul buah dan sayur."
+      "anchorX": 160,
+      "anchorY": 279
     },
     {
       "id": "P-05",
@@ -84,16 +88,17 @@
       "gridW": 2,
       "gridH": 2,
       "solid": true,
+      "description": "Bumbung kain hijau gelap dengan rak kayu kecil.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 824,
+        "x": 1680,
         "y": 0,
-        "w": 156,
-        "h": 144
+        "w": 320,
+        "h": 293
       },
-      "anchorX": 78,
-      "anchorY": 138,
-      "description": "Bumbung kain hijau gelap dengan rak kayu kecil."
+      "anchorX": 160,
+      "anchorY": 279
     },
     {
       "id": "P-06",
@@ -102,16 +107,17 @@
       "gridW": 5,
       "gridH": 3,
       "solid": true,
+      "description": "Pintu gelangsar besar, papan tua lembap, takal besi di bumbung.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 226,
-        "w": 284,
-        "h": 208
+        "y": 464,
+        "w": 576,
+        "h": 421
       },
-      "anchorX": 174,
-      "anchorY": 202,
-      "description": "Pintu gelangsar besar, papan tua lembap, takal besi di bumbung."
+      "anchorX": 352,
+      "anchorY": 407
     },
     {
       "id": "P-07",
@@ -120,15 +126,6 @@
       "gridW": 2,
       "gridH": 2,
       "solid": true,
-      "sheet": "buildings",
-      "spriteRect": {
-        "x": 286,
-        "y": 226,
-        "w": 156,
-        "h": 160
-      },
-      "anchorX": 78,
-      "anchorY": 154,
       "description": "Menara batu bulat dengan cahaya kuning berputar di puncak.",
       "light": {
         "radius": 110,
@@ -136,7 +133,17 @@
         "flicker": 0.04,
         "rotating": true,
         "offsetY": -100
-      }
+      },
+      "sheet": "buildings",
+      "renderScale": 0.5,
+      "spriteRect": {
+        "x": 580,
+        "y": 464,
+        "w": 320,
+        "h": 338
+      },
+      "anchorX": 160,
+      "anchorY": 324
     },
     {
       "id": "P-08",
@@ -145,16 +152,17 @@
       "gridW": 3,
       "gridH": 1,
       "solid": true,
+      "description": "Tiang batu berukir, daun pintu separa terbuka (Babak 5).",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 444,
-        "y": 226,
-        "w": 156,
-        "h": 144
+        "x": 904,
+        "y": 464,
+        "w": 320,
+        "h": 293
       },
-      "anchorX": 110,
-      "anchorY": 138,
-      "description": "Tiang batu berukir, daun pintu separa terbuka (Babak 5)."
+      "anchorX": 224,
+      "anchorY": 279
     },
     {
       "id": "P-09",
@@ -163,16 +171,17 @@
       "gridW": 6,
       "gridH": 3,
       "solid": true,
+      "description": "Balkoni besi berhias, tangga marmar, lampu kristal di pintu utama.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 602,
-        "y": 226,
-        "w": 316,
-        "h": 256
+        "x": 1228,
+        "y": 464,
+        "w": 640,
+        "h": 524
       },
-      "anchorX": 206,
-      "anchorY": 250,
-      "description": "Balkoni besi berhias, tangga marmar, lampu kristal di pintu utama."
+      "anchorX": 416,
+      "anchorY": 510
     },
     {
       "id": "P-10",
@@ -181,16 +190,17 @@
       "gridW": 5,
       "gridH": 4,
       "solid": true,
+      "description": "Cerobong tinggi mengeluarkan asap kelabu, tingkap melengkung besar.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 484,
-        "w": 316,
-        "h": 270
+        "y": 992,
+        "w": 640,
+        "h": 558
       },
-      "anchorX": 174,
-      "anchorY": 264,
-      "description": "Cerobong tinggi mengeluarkan asap kelabu, tingkap melengkung besar."
+      "anchorX": 352,
+      "anchorY": 544
     },
     {
       "id": "P-11",
@@ -199,16 +209,17 @@
       "gridW": 3,
       "gridH": 3,
       "solid": true,
+      "description": "Pintu besi berkunci dengan salib batu di atas bumbung.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 318,
-        "y": 484,
-        "w": 220,
-        "h": 192
+        "x": 644,
+        "y": 992,
+        "w": 448,
+        "h": 402
       },
-      "anchorX": 110,
-      "anchorY": 186,
-      "description": "Pintu besi berkunci dengan salib batu di atas bumbung."
+      "anchorX": 224,
+      "anchorY": 388
     },
     {
       "id": "P-12",
@@ -217,16 +228,17 @@
       "gridW": 2,
       "gridH": 2,
       "solid": true,
+      "description": "Tingkap kecil dengan meja catatan dan lentera tergantung.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 540,
-        "y": 484,
-        "w": 156,
-        "h": 144
+        "x": 1096,
+        "y": 992,
+        "w": 320,
+        "h": 293
       },
-      "anchorX": 78,
-      "anchorY": 138,
-      "description": "Tingkap kecil dengan meja catatan dan lentera tergantung."
+      "anchorX": 160,
+      "anchorY": 279
     },
     {
       "id": "P-13",
@@ -235,16 +247,17 @@
       "gridW": 3,
       "gridH": 1,
       "solid": false,
+      "description": "Tempat teduhan hujan untuk suspek berdiri (Babak 1).",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 698,
-        "y": 484,
-        "w": 156,
-        "h": 120
+        "x": 1420,
+        "y": 992,
+        "w": 320,
+        "h": 293
       },
-      "anchorX": 110,
-      "anchorY": 114,
-      "description": "Tempat teduhan hujan untuk suspek berdiri (Babak 1)."
+      "anchorX": 224,
+      "anchorY": 279
     },
     {
       "id": "P-14",
@@ -253,16 +266,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Sempadan lorong gelap dengan poster lama terkoyak.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 856,
-        "y": 484,
-        "w": 124,
-        "h": 104
+        "x": 1744,
+        "y": 992,
+        "w": 256,
+        "h": 261
       },
-      "anchorX": 78,
-      "anchorY": 98,
-      "description": "Sempadan lorong gelap dengan poster lama terkoyak."
+      "anchorX": 160,
+      "anchorY": 247
     },
     {
       "id": "P-15",
@@ -271,16 +285,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Pembahagi halaman rumah agam dan tanah perkuburan.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 756,
-        "w": 124,
-        "h": 104
+        "y": 1554,
+        "w": 256,
+        "h": 261
       },
-      "anchorX": 78,
-      "anchorY": 98,
-      "description": "Pembahagi halaman rumah agam dan tanah perkuburan."
+      "anchorX": 160,
+      "anchorY": 247
     },
     {
       "id": "P-16",
@@ -289,16 +304,17 @@
       "gridW": 2,
       "gridH": 2,
       "solid": false,
+      "description": "Melekat di dinding luar bangunan rumah kedai.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 126,
-        "y": 756,
-        "w": 156,
-        "h": 144
+        "x": 260,
+        "y": 1554,
+        "w": 320,
+        "h": 293
       },
-      "anchorX": 78,
-      "anchorY": 138,
-      "description": "Melekat di dinding luar bangunan rumah kedai."
+      "anchorX": 160,
+      "anchorY": 279
     },
     {
       "id": "P-17",
@@ -307,16 +323,17 @@
       "gridW": 3,
       "gridH": 1,
       "solid": false,
+      "description": "Laluan berbumbung melengkung memisahkan dua blok kedai.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 284,
-        "y": 756,
-        "w": 156,
-        "h": 144
+        "x": 584,
+        "y": 1554,
+        "w": 320,
+        "h": 293
       },
-      "anchorX": 110,
-      "anchorY": 138,
-      "description": "Laluan berbumbung melengkung memisahkan dua blok kedai."
+      "anchorX": 224,
+      "anchorY": 279
     },
     {
       "id": "P-18",
@@ -325,16 +342,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Tonggak tambatan tali kapal yang dibalut lumut basah.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 442,
-        "y": 756,
-        "w": 96,
-        "h": 88
+        "x": 908,
+        "y": 1554,
+        "w": 200,
+        "h": 229
       },
-      "anchorX": 48,
-      "anchorY": 82,
-      "description": "Tonggak tambatan tali kapal yang dibalut lumut basah."
+      "anchorX": 100,
+      "anchorY": 215
     },
     {
       "id": "P-19",
@@ -343,16 +361,17 @@
       "gridW": 4,
       "gridH": 2,
       "solid": true,
+      "description": "Pintu kayu besar dengan timbunan jerami kering di tepi.",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 540,
-        "y": 756,
-        "w": 220,
-        "h": 176
+        "x": 1112,
+        "y": 1554,
+        "w": 448,
+        "h": 357
       },
-      "anchorX": 142,
-      "anchorY": 170,
-      "description": "Pintu kayu besar dengan timbunan jerami kering di tepi."
+      "anchorX": 288,
+      "anchorY": 343
     },
     {
       "id": "P-20",
@@ -361,16 +380,17 @@
       "gridW": 2,
       "gridH": 2,
       "solid": true,
+      "description": "Berhenti tepat pada pukul 11:30 malam (petunjuk suasana).",
       "sheet": "buildings",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 762,
-        "y": 756,
-        "w": 156,
-        "h": 160
+        "x": 1564,
+        "y": 1554,
+        "w": 320,
+        "h": 338
       },
-      "anchorX": 78,
-      "anchorY": 154,
-      "description": "Berhenti tepat pada pukul 11:30 malam (petunjuk suasana)."
+      "anchorX": 160,
+      "anchorY": 324
     },
     {
       "id": "P-21",
@@ -379,16 +399,17 @@
       "gridW": 3,
       "gridH": 2,
       "solid": true,
+      "description": "Kereta penumpang hitam berkilat bersama seekor kuda coklat.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
         "y": 0,
-        "w": 176,
-        "h": 164
+        "w": 312,
+        "h": 304
       },
-      "anchorX": 88,
-      "anchorY": 156,
-      "description": "Kereta penumpang hitam berkilat bersama seekor kuda coklat."
+      "anchorX": 156,
+      "anchorY": 290
     },
     {
       "id": "P-22",
@@ -397,16 +418,17 @@
       "gridW": 3,
       "gridH": 2,
       "solid": true,
+      "description": "Roda kayu besar untuk mengangkut kotak barang pasar.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 178,
+        "x": 316,
         "y": 0,
-        "w": 176,
-        "h": 132
+        "w": 312,
+        "h": 244
       },
-      "anchorX": 88,
-      "anchorY": 124,
-      "description": "Roda kayu besar untuk mengangkut kotak barang pasar."
+      "anchorX": 156,
+      "anchorY": 230
     },
     {
       "id": "P-23",
@@ -415,16 +437,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Penuh dengan guni kentang dan kayu api.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 356,
+        "x": 632,
         "y": 0,
-        "w": 112,
-        "h": 100
+        "w": 200,
+        "h": 188
       },
-      "anchorX": 56,
-      "anchorY": 92,
-      "description": "Penuh dengan guni kentang dan kayu api."
+      "anchorX": 100,
+      "anchorY": 174
     },
     {
       "id": "P-24",
@@ -433,16 +456,17 @@
       "gridW": 3,
       "gridH": 1,
       "solid": true,
+      "description": "Terapung perlahan di air hitam tepi dermaga (Babak 2).",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 470,
+        "x": 836,
         "y": 0,
-        "w": 144,
-        "h": 116
+        "w": 256,
+        "h": 216
       },
-      "anchorX": 72,
-      "anchorY": 108,
-      "description": "Terapung perlahan di air hitam tepi dermaga (Babak 2)."
+      "anchorX": 128,
+      "anchorY": 202
     },
     {
       "id": "P-25",
@@ -451,16 +475,17 @@
       "gridW": 6,
       "gridH": 2,
       "solid": true,
+      "description": "Hanya bahagian sisi badan kapal & serombong asap kelihatan.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 616,
+        "x": 1096,
         "y": 0,
-        "w": 272,
-        "h": 212
+        "w": 480,
+        "h": 388
       },
-      "anchorX": 136,
-      "anchorY": 204,
-      "description": "Hanya bahagian sisi badan kapal & serombong asap kelihatan."
+      "anchorX": 240,
+      "anchorY": 374
     },
     {
       "id": "P-26",
@@ -469,16 +494,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Penuh dengan arang batu hitam di Babak 4.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 890,
+        "x": 1580,
         "y": 0,
-        "w": 80,
-        "h": 84
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Penuh dengan arang batu hitam di Babak 4."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-27",
@@ -487,16 +513,17 @@
       "gridW": 5,
       "gridH": 2,
       "solid": true,
+      "description": "Cat merah gelap kusam dengan tingkap bercahaya suram.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 214,
-        "w": 240,
-        "h": 196
+        "y": 392,
+        "w": 424,
+        "h": 360
       },
-      "anchorX": 120,
-      "anchorY": 188,
-      "description": "Cat merah gelap kusam dengan tingkap bercahaya suram."
+      "anchorX": 212,
+      "anchorY": 346
     },
     {
       "id": "P-28",
@@ -505,16 +532,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tersandar pada tiang lampu gas di luar kedai roti.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 242,
-        "y": 214,
-        "w": 80,
-        "h": 84
+        "x": 428,
+        "y": 392,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Tersandar pada tiang lampu gas di luar kedai roti."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-29",
@@ -523,16 +551,17 @@
       "gridW": 3,
       "gridH": 2,
       "solid": true,
+      "description": "Kereta kuda hitam berhias kaca di luar gereja (Babak 5).",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 324,
-        "y": 214,
-        "w": 176,
-        "h": 164
+        "x": 576,
+        "y": 392,
+        "w": 312,
+        "h": 304
       },
-      "anchorX": 88,
-      "anchorY": 156,
-      "description": "Kereta kuda hitam berhias kaca di luar gereja (Babak 5)."
+      "anchorX": 156,
+      "anchorY": 290
     },
     {
       "id": "P-30",
@@ -541,16 +570,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Digunakan untuk membasuh jalanan dan bekalan kilang.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 502,
-        "y": 214,
-        "w": 112,
-        "h": 100
+        "x": 892,
+        "y": 392,
+        "w": 200,
+        "h": 188
       },
-      "anchorX": 56,
-      "anchorY": 92,
-      "description": "Digunakan untuk membasuh jalanan dan bekalan kilang."
+      "anchorX": 100,
+      "anchorY": 174
     },
     {
       "id": "P-31",
@@ -559,16 +589,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Alat pemindah peti berat di gudang pelabuhan.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 616,
-        "y": 214,
-        "w": 80,
-        "h": 84
+        "x": 1096,
+        "y": 392,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Alat pemindah peti berat di gudang pelabuhan."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-32",
@@ -577,16 +608,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tersangkut di pagar besi pelabuhan dengan tali lusuh.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 698,
-        "y": 214,
-        "w": 80,
-        "h": 84
+        "x": 1244,
+        "y": 392,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Tersangkut di pagar besi pelabuhan dengan tali lusuh."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-33",
@@ -595,16 +627,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tergantung pada dinding luar bangsal kuda.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 780,
-        "y": 214,
-        "w": 80,
-        "h": 84
+        "x": 1392,
+        "y": 392,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Tergantung pada dinding luar bangsal kuda."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-34",
@@ -613,16 +646,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tersandar di dinding lorong belakang sebagai halangan kecil.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 862,
-        "y": 214,
-        "w": 80,
-        "h": 84
+        "x": 1540,
+        "y": 392,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Tersandar di dinding lorong belakang sebagai halangan kecil."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-35",
@@ -631,16 +665,17 @@
       "gridW": 2,
       "gridH": 2,
       "solid": false,
+      "description": "Melintasi longkang besar menuju kawasan kilang.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 412,
-        "w": 144,
-        "h": 116
+        "x": 1688,
+        "y": 392,
+        "w": 256,
+        "h": 216
       },
-      "anchorX": 72,
-      "anchorY": 108,
-      "description": "Melintasi longkang besar menuju kawasan kilang."
+      "anchorX": 128,
+      "anchorY": 202
     },
     {
       "id": "P-36",
@@ -649,22 +684,23 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
-      "sheet": "props",
-      "spriteRect": {
-        "x": 146,
-        "y": 412,
-        "w": 80,
-        "h": 116
-      },
-      "anchorX": 40,
-      "anchorY": 108,
       "description": "Besi tempa hitam; memancarkan cahaya kuning bulat radius 90px.",
       "light": {
         "radius": 90,
         "color": "#ffcc66",
         "flicker": 0.05,
         "offsetY": -64
-      }
+      },
+      "sheet": "props",
+      "renderScale": 0.5,
+      "spriteRect": {
+        "x": 0,
+        "y": 756,
+        "w": 144,
+        "h": 220
+      },
+      "anchorX": 72,
+      "anchorY": 206
     },
     {
       "id": "P-37",
@@ -673,22 +709,23 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
-      "sheet": "props",
-      "spriteRect": {
-        "x": 228,
-        "y": 412,
-        "w": 80,
-        "h": 84
-      },
-      "anchorX": 40,
-      "anchorY": 76,
       "description": "Dipasang pada tiang pintu kedai dan gudang pelabuhan.",
       "light": {
         "radius": 60,
         "color": "#ffb84d",
         "flicker": 0.08,
         "offsetY": -28
-      }
+      },
+      "sheet": "props",
+      "renderScale": 0.5,
+      "spriteRect": {
+        "x": 148,
+        "y": 756,
+        "w": 144,
+        "h": 160
+      },
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-38",
@@ -697,22 +734,23 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
-      "sheet": "props",
-      "spriteRect": {
-        "x": 310,
-        "y": 412,
-        "w": 80,
-        "h": 84
-      },
-      "anchorX": 40,
-      "anchorY": 76,
       "description": "Milik tukang besi; memancarkan cahaya oren berkelip.",
       "light": {
         "radius": 75,
         "color": "#ff7733",
         "flicker": 0.18,
         "offsetY": -20
-      }
+      },
+      "sheet": "props",
+      "renderScale": 0.5,
+      "spriteRect": {
+        "x": 296,
+        "y": 756,
+        "w": 144,
+        "h": 160
+      },
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-39",
@@ -721,16 +759,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Tempat duduk lembap di tepi lorong dan tanah perkuburan.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 392,
-        "y": 412,
-        "w": 112,
-        "h": 100
+        "x": 444,
+        "y": 756,
+        "w": 200,
+        "h": 188
       },
-      "anchorX": 56,
-      "anchorY": 92,
-      "description": "Tempat duduk lembap di tepi lorong dan tanah perkuburan."
+      "anchorX": 100,
+      "anchorY": 174
     },
     {
       "id": "P-40",
@@ -739,16 +778,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Boleh diletakkan berkumpulan 2–3 buah di belakang kedai.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 506,
-        "y": 412,
-        "w": 80,
-        "h": 84
+        "x": 648,
+        "y": 756,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Boleh diletakkan berkumpulan 2–3 buah di belakang kedai."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-41",
@@ -757,16 +797,17 @@
       "gridW": 2,
       "gridH": 2,
       "solid": true,
+      "description": "Bertanda 'FRAGILE' atau 'LONDON 1870'.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 588,
-        "y": 412,
-        "w": 144,
-        "h": 116
+        "x": 796,
+        "y": 756,
+        "w": 256,
+        "h": 216
       },
-      "anchorX": 72,
-      "anchorY": 108,
-      "description": "Bertanda 'FRAGILE' atau 'LONDON 1870'."
+      "anchorX": 128,
+      "anchorY": 202
     },
     {
       "id": "P-42",
@@ -775,16 +816,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Boleh disusun bertingkat di tepi dermaga.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 734,
-        "y": 412,
-        "w": 80,
-        "h": 84
+        "x": 1056,
+        "y": 756,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Boleh disusun bertingkat di tepi dermaga."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-43",
@@ -793,16 +835,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Tiang pos silinder klasik era Victoria di sudut jalan.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 816,
-        "y": 412,
-        "w": 80,
-        "h": 84
+        "x": 1204,
+        "y": 756,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Tiang pos silinder klasik era Victoria di sudut jalan."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-44",
@@ -811,16 +854,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Plat logam gelap tertulis 'LORONG GASLAMP'.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 898,
-        "y": 412,
-        "w": 80,
-        "h": 84
+        "x": 1352,
+        "y": 756,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Plat logam gelap tertulis 'LORONG GASLAMP'."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-45",
@@ -829,16 +873,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Retak, dilitupi lumut malam (Babak 5).",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 530,
-        "w": 80,
-        "h": 84
+        "x": 1500,
+        "y": 756,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Retak, dilitupi lumut malam (Babak 5)."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-46",
@@ -847,16 +892,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Memberi variasi siluet di kawasan perkuburan.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 82,
-        "y": 530,
-        "w": 80,
-        "h": 84
+        "x": 1648,
+        "y": 756,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Memberi variasi siluet di kawasan perkuburan."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-47",
@@ -865,16 +911,17 @@
       "gridW": 2,
       "gridH": 2,
       "solid": true,
+      "description": "Dahan berpintal mencipta bayang-bayang ngeri.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 164,
-        "y": 530,
-        "w": 144,
-        "h": 148
+        "x": 0,
+        "y": 980,
+        "w": 256,
+        "h": 276
       },
-      "anchorX": 72,
-      "anchorY": 140,
-      "description": "Dahan berpintal mencipta bayang-bayang ngeri."
+      "anchorX": 128,
+      "anchorY": 262
     },
     {
       "id": "P-48",
@@ -883,16 +930,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Hiasan tepi tembok dan pagar besi.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 310,
-        "y": 530,
-        "w": 80,
-        "h": 84
+        "x": 260,
+        "y": 980,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Hiasan tepi tembok dan pagar besi."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-49",
@@ -901,16 +949,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": false,
+      "description": "Tanda sekatan polis (gaya visual detektif klasik).",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 392,
-        "y": 530,
-        "w": 112,
-        "h": 100
+        "x": 408,
+        "y": 980,
+        "w": 200,
+        "h": 188
       },
-      "anchorX": 56,
-      "anchorY": 92,
-      "description": "Tanda sekatan polis (gaya visual detektif klasik)."
+      "anchorX": 100,
+      "anchorY": 174
     },
     {
       "id": "P-50",
@@ -919,16 +968,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Terletak di lantai dermaga dan berdekatan tiang tambatan.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 506,
-        "y": 530,
-        "w": 80,
-        "h": 84
+        "x": 612,
+        "y": 980,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Terletak di lantai dermaga dan berdekatan tiang tambatan."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-51",
@@ -937,16 +987,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Hiasan hadapan tangga Hotel Grand Victoria.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 588,
-        "y": 530,
-        "w": 80,
-        "h": 84
+        "x": 760,
+        "y": 980,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Hiasan hadapan tangga Hotel Grand Victoria."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-52",
@@ -955,16 +1006,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Terletak di beranda kedai atau lobi hotel.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 670,
-        "y": 530,
-        "w": 80,
-        "h": 84
+        "x": 908,
+        "y": 980,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Terletak di beranda kedai atau lobi hotel."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-53",
@@ -973,16 +1025,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Perabot dalaman pejabat & dewan makan.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 752,
-        "y": 530,
-        "w": 80,
-        "h": 84
+        "x": 1056,
+        "y": 980,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Perabot dalaman pejabat & dewan makan."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-54",
@@ -991,16 +1044,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Penuh buku lama berbalut kulit coklat & merah tua.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 834,
-        "y": 530,
-        "w": 112,
-        "h": 100
+        "x": 1204,
+        "y": 980,
+        "w": 200,
+        "h": 248
       },
-      "anchorX": 56,
-      "anchorY": 92,
-      "description": "Penuh buku lama berbalut kulit coklat & merah tua."
+      "anchorX": 100,
+      "anchorY": 234
     },
     {
       "id": "P-55",
@@ -1009,16 +1063,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Penuh kertas, dakwat, dan lampu meja hijau.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 680,
-        "w": 112,
-        "h": 100
+        "x": 1408,
+        "y": 980,
+        "w": 200,
+        "h": 188
       },
-      "anchorX": 56,
-      "anchorY": 92,
-      "description": "Penuh kertas, dakwat, dan lampu meja hijau."
+      "anchorX": 100,
+      "anchorY": 174
     },
     {
       "id": "P-56",
@@ -1027,16 +1082,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": true,
+      "description": "Berpintu pusing; sebahagian daripada teka-teki babak.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 114,
-        "y": 680,
-        "w": 80,
-        "h": 84
+        "x": 1612,
+        "y": 980,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Berpintu pusing; sebahagian daripada teka-teki babak."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-57",
@@ -1045,16 +1101,17 @@
       "gridW": 3,
       "gridH": 2,
       "solid": true,
+      "description": "Berbunyi mendesis dengan paip wap putih (Babak 4).",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 196,
-        "y": 680,
-        "w": 176,
-        "h": 164
+        "x": 0,
+        "y": 1260,
+        "w": 312,
+        "h": 304
       },
-      "anchorX": 88,
-      "anchorY": 156,
-      "description": "Berbunyi mendesis dengan paip wap putih (Babak 4)."
+      "anchorX": 156,
+      "anchorY": 290
     },
     {
       "id": "P-58",
@@ -1063,16 +1120,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Dipenuhi tabung uji, botol asid, dan penunu minyak.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 374,
-        "y": 680,
-        "w": 112,
-        "h": 100
+        "x": 316,
+        "y": 1260,
+        "w": 200,
+        "h": 188
       },
-      "anchorX": 56,
-      "anchorY": 92,
-      "description": "Dipenuhi tabung uji, botol asid, dan penunu minyak."
+      "anchorX": 100,
+      "anchorY": 174
     },
     {
       "id": "P-59",
@@ -1081,22 +1139,23 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
-      "sheet": "props",
-      "spriteRect": {
-        "x": 488,
-        "y": 680,
-        "w": 112,
-        "h": 100
-      },
-      "anchorX": 56,
-      "anchorY": 92,
       "description": "Berdiri di bahagian dalam gereja (Babak 5).",
       "light": {
         "radius": 65,
         "color": "#ffcf70",
         "flicker": 0.12,
         "offsetY": -30
-      }
+      },
+      "sheet": "props",
+      "renderScale": 0.5,
+      "spriteRect": {
+        "x": 520,
+        "y": 1260,
+        "w": 200,
+        "h": 188
+      },
+      "anchorX": 100,
+      "anchorY": 174
     },
     {
       "id": "P-60",
@@ -1105,16 +1164,17 @@
       "gridW": 2,
       "gridH": 1,
       "solid": true,
+      "description": "Berwarna hitam berkilat di sebelah pintu kilang.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 602,
-        "y": 680,
-        "w": 112,
-        "h": 100
+        "x": 724,
+        "y": 1260,
+        "w": 200,
+        "h": 188
       },
-      "anchorX": 56,
-      "anchorY": 92,
-      "description": "Berwarna hitam berkilat di sebelah pintu kilang."
+      "anchorX": 100,
+      "anchorY": 174
     },
     {
       "id": "P-61",
@@ -1123,16 +1183,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Terhenti tepat jam 11:15 malam ketika pergaduhan berlaku.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
         "y": 0,
-        "w": 48,
-        "h": 48
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Terhenti tepat jam 11:15 malam ketika pergaduhan berlaku."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-62",
@@ -1141,16 +1202,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Senjata pembunuhan dengan ukiran huruf awal 'K'.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 48,
+        "x": 96,
         "y": 0,
-        "w": 48,
-        "h": 48
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Senjata pembunuhan dengan ukiran huruf awal 'K'."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-63",
@@ -1159,16 +1221,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Berisi ugutan hutang antara mangsa dan suspek.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 96,
+        "x": 192,
         "y": 0,
-        "w": 48,
-        "h": 48
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Berisi ugutan hutang antara mangsa dan suspek."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-64",
@@ -1177,16 +1240,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Membuktikan waktu sebenar suspek turun di Lorong Gaslamp.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 144,
+        "x": 288,
         "y": 0,
-        "w": 48,
-        "h": 48
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Membuktikan waktu sebenar suspek turun di Lorong Gaslamp."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-65",
@@ -1195,16 +1259,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tersorok di bawah peti kargo berhampiran pintu belakang.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 192,
+        "x": 384,
         "y": 0,
-        "w": 48,
-        "h": 48
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Tersorok di bawah peti kargo berhampiran pintu belakang."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-66",
@@ -1213,16 +1278,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Menunjukkan muatan barang seludup dipadamkan pada tarikh kes.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 240,
+        "x": 480,
         "y": 0,
-        "w": 48,
-        "h": 48
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Menunjukkan muatan barang seludup dipadamkan pada tarikh kes."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-67",
@@ -1231,16 +1297,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Berbau tembakau khas dari pelabuhan timur.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 48,
-        "w": 48,
-        "h": 48
+        "y": 96,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Berbau tembakau khas dari pelabuhan timur."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-68",
@@ -1249,16 +1316,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Terkoyak pada paku besi berhampiran mayat mangsa.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 48,
-        "y": 48,
-        "w": 48,
-        "h": 48
+        "x": 96,
+        "y": 96,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Terkoyak pada paku besi berhampiran mayat mangsa."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-69",
@@ -1267,16 +1335,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Kesan serbuk putih pahit di dasar gelas kristal.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 96,
-        "y": 48,
-        "w": 48,
-        "h": 48
+        "x": 192,
+        "y": 96,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Kesan serbuk putih pahit di dasar gelas kristal."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-70",
@@ -1285,16 +1354,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Pintu bilik mangsa yang didakwa berkunci dari dalam.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 144,
-        "y": 48,
-        "w": 48,
-        "h": 48
+        "x": 288,
+        "y": 96,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Pintu bilik mangsa yang didakwa berkunci dari dalam."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-71",
@@ -1303,16 +1373,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tanda tangan dipalsukan dengan dakwat yang masih baru.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 192,
-        "y": 48,
-        "w": 48,
-        "h": 48
+        "x": 384,
+        "y": 96,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Tanda tangan dipalsukan dengan dakwat yang masih baru."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-72",
@@ -1321,16 +1392,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Terdapat kesan racun dan habuk rokok mahal.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 240,
-        "y": 48,
-        "w": 48,
-        "h": 48
+        "x": 480,
+        "y": 96,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Terdapat kesan racun dan habuk rokok mahal."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-73",
@@ -1339,16 +1411,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Ditemui di belakang dandang stim yang panas.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 96,
-        "w": 48,
-        "h": 48
+        "y": 192,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Ditemui di belakang dandang stim yang panas."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-74",
@@ -1357,16 +1430,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Label makmal kimia yang cuba dibakar oleh pelaku.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 48,
-        "y": 96,
-        "w": 48,
-        "h": 48
+        "x": 96,
+        "y": 192,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Label makmal kimia yang cuba dibakar oleh pelaku."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-75",
@@ -1375,16 +1449,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Bernilai besar jika rakan kongsi meninggal dunia awal.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 96,
-        "y": 96,
-        "w": 48,
-        "h": 48
+        "x": 192,
+        "y": 192,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Bernilai besar jika rakan kongsi meninggal dunia awal."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-76",
@@ -1393,16 +1468,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Ditinggalkan tergesa-gesa di tangga bilik enjin.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 144,
-        "y": 96,
-        "w": 48,
-        "h": 48
+        "x": 288,
+        "y": 192,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Ditinggalkan tergesa-gesa di tangga bilik enjin."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-77",
@@ -1411,16 +1487,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Terdapat calitan tanah liat merah dari kubur baru.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 192,
-        "y": 96,
-        "w": 48,
-        "h": 48
+        "x": 384,
+        "y": 192,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Terdapat calitan tanah liat merah dari kubur baru."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-78",
@@ -1429,16 +1506,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tersimpan dalam beg kulit hitam Dr. Moreau.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 240,
-        "y": 96,
-        "w": 48,
-        "h": 48
+        "x": 480,
+        "y": 192,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Tersimpan dalam beg kulit hitam Dr. Moreau."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-79",
@@ -1447,16 +1525,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Merekodkan eksperimen terlarang yang berlaku di kripta.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 144,
-        "w": 48,
-        "h": 48
+        "y": 288,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Merekodkan eksperimen terlarang yang berlaku di kripta."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-80",
@@ -1465,16 +1544,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Menunjukkan ada pertemuan rahsia sekitar jam 1:00 pagi.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 48,
-        "y": 144,
-        "w": 48,
-        "h": 48
+        "x": 96,
+        "y": 288,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Menunjukkan ada pertemuan rahsia sekitar jam 1:00 pagi."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-81",
@@ -1483,16 +1563,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Terbaring di tepi lopakan air kaki lima.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 716,
-        "y": 680,
-        "w": 80,
-        "h": 84
+        "x": 928,
+        "y": 1260,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Terbaring di tepi lopakan air kaki lima."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-82",
@@ -1501,16 +1582,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Terbang ditiup angin di tengah jalan batu.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 798,
-        "y": 680,
-        "w": 80,
-        "h": 84
+        "x": 1076,
+        "y": 1260,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Terbang ditiup angin di tengah jalan batu."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-83",
@@ -1519,16 +1601,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Hiasan lorong belakang berhampiran tong sampah.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 880,
-        "y": 680,
-        "w": 80,
-        "h": 84
+        "x": 1224,
+        "y": 1260,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Hiasan lorong belakang berhampiran tong sampah."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-84",
@@ -1537,16 +1620,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Di atas gerai pasar kayu malam.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 1372,
+        "y": 1260,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Di atas gerai pasar kayu malam."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-85",
@@ -1555,16 +1639,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tersangkut pada tali pinggang Konstabel Miller.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 82,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 1520,
+        "y": 1260,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Tersangkut pada tali pinggang Konstabel Miller."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-86",
@@ -1573,22 +1658,23 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
-      "sheet": "props",
-      "spriteRect": {
-        "x": 164,
-        "y": 846,
-        "w": 80,
-        "h": 84
-      },
-      "anchorX": 40,
-      "anchorY": 76,
       "description": "Memberi cahaya kuning lembut pada meja siasatan.",
       "light": {
         "radius": 48,
         "color": "#ffd27f",
         "flicker": 0.08,
         "offsetY": -12
-      }
+      },
+      "sheet": "props",
+      "renderScale": 0.5,
+      "spriteRect": {
+        "x": 1668,
+        "y": 1260,
+        "w": 144,
+        "h": 160
+      },
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-87",
@@ -1597,16 +1683,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Hiasan dalam lobi hotel dan kedai jam.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 246,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 1816,
+        "y": 1260,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Hiasan dalam lobi hotel dan kedai jam."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-88",
@@ -1615,16 +1702,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tampalan dinding di pejabat polis atau detektif.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 328,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 0,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Tampalan dinding di pejabat polis atau detektif."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-89",
@@ -1633,16 +1721,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Tumpah di tepi meja atau tangga kedai.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 410,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 148,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Tumpah di tepi meja atau tangga kedai."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-90",
@@ -1651,16 +1740,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Terjatuh dekat beg suspek wanita.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 492,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 296,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Terjatuh dekat beg suspek wanita."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-91",
@@ -1669,16 +1759,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Masih berasap nipis di bekas habuk kayu.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 574,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 444,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Masih berasap nipis di bekas habuk kayu."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-92",
@@ -1687,16 +1778,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Kesan pergelutan berhampiran kereta kuda.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 656,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 592,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Kesan pergelutan berhampiran kereta kuda."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-93",
@@ -1705,16 +1797,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Saiz tapak kaki sepadan dengan pelaku sebenar.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 738,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 740,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Saiz tapak kaki sepadan dengan pelaku sebenar."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-94",
@@ -1723,16 +1816,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Boleh dikutip untuk membayar informan jalanan.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 96,
-        "y": 144,
-        "w": 48,
-        "h": 48
+        "x": 192,
+        "y": 288,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Boleh dikutip untuk membayar informan jalanan."
+      "anchorX": 48,
+      "anchorY": 84
     },
     {
       "id": "P-95",
@@ -1741,16 +1835,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Dihamparkan pada bangku kayu gerai tukang besi.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 820,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 888,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Dihamparkan pada bangku kayu gerai tukang besi."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-96",
@@ -1759,16 +1854,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Hiasan tepi pintu belakang kedai roti & hotel.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 902,
-        "y": 846,
-        "w": 80,
-        "h": 84
+        "x": 1036,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Hiasan tepi pintu belakang kedai roti & hotel."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-97",
@@ -1777,16 +1873,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Bersandar di tepi dinding gudang pelabuhan.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 932,
-        "w": 80,
-        "h": 84
+        "x": 1184,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Bersandar di tepi dinding gudang pelabuhan."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-98",
@@ -1795,16 +1892,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Berisi tukul, paku, dan penyepit besi.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 82,
-        "y": 932,
-        "w": 80,
-        "h": 84
+        "x": 1332,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Berisi tukul, paku, dan penyepit besi."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-99",
@@ -1813,16 +1911,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Jatuh di atas batu nisan atau tepi mayat mangsa.",
       "sheet": "props",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 164,
-        "y": 932,
-        "w": 80,
-        "h": 84
+        "x": 1480,
+        "y": 1568,
+        "w": 144,
+        "h": 160
       },
-      "anchorX": 40,
-      "anchorY": 76,
-      "description": "Jatuh di atas batu nisan atau tepi mayat mangsa."
+      "anchorX": 72,
+      "anchorY": 146
     },
     {
       "id": "P-100",
@@ -1831,16 +1930,17 @@
       "gridW": 1,
       "gridH": 1,
       "solid": false,
+      "description": "Ikon rasmi permainan di bucu kiri atas skrin.",
       "sheet": "evidence",
+      "renderScale": 0.5,
       "spriteRect": {
-        "x": 144,
-        "y": 144,
-        "w": 48,
-        "h": 48
+        "x": 288,
+        "y": 288,
+        "w": 96,
+        "h": 96
       },
-      "anchorX": 24,
-      "anchorY": 42,
-      "description": "Ikon rasmi permainan di bucu kiri atas skrin."
+      "anchorX": 48,
+      "anchorY": 84
     }
   ]
 }

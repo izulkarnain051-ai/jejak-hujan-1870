@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="description" content="Jejak Hujan: 1870 — Permainan detektif RPG isometrik pixel-art berlatarkan bandar noir tahun 1870 dengan 5 babak misteri luar talian.">
+  <meta name="description" content="Jejak Hujan: 1870 — Permainan detektif RPG isometrik berlatarkan bandar noir tahun 1870 dengan 5 babak misteri dan 10 ruang dalam bangunan.">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,6 +27,7 @@
       </div>
       <div id="hud-case-title" class="hud-center">BABAK 1: LORONG GASLAMP (1870)</div>
       <div class="hud-right">
+        <button id="btn-exit-room" class="hud-btn exit-room-btn hidden" type="button" title="Keluar ke Jalan">🚪 KELUAR</button>
         <div class="hud-credibility" title="Kredibiliti">
           <span class="cred-label">KREDIBILITI:</span>
           <span id="hud-stars" class="stars-wrap"></span>
@@ -34,6 +35,10 @@
         <span id="hud-status" class="status-pill">AKTIF</span>
         <span class="stat-pill" title="Syiling Emas Victoria">🪙 <span id="hud-coins">0</span></span>
         <span class="stat-pill hide-sm" title="XP & Pangkat"><span id="hud-xp">0 XP</span> • <span id="hud-rank">Penyiasat Baharu</span></span>
+        <div class="zoom-group" title="Zum Kamera">
+          <button id="btn-zoom-out" class="hud-btn icon-btn" type="button" aria-label="Jauhkan kamera">−</button>
+          <button id="btn-zoom-in" class="hud-btn icon-btn" type="button" aria-label="Dekatkan kamera">+</button>
+        </div>
         <button id="btn-open-cases" class="hud-btn" type="button" title="Pilih Babak">BABAK</button>
         <button id="btn-toggle-audio" class="hud-btn icon-btn" type="button" title="Bunyi">🔊</button>
       </div>
@@ -51,7 +56,7 @@
     <!-- Notifikasi Toast -->
     <div id="toast-banner" role="status" aria-live="polite"></div>
 
-    <!-- Pad Sentuh Maya 8-Penjuru (Telefon / Tablet) -->
+    <!-- Pad Sentuh Maya 8-Penjuru -->
     <div id="touch-controls">
       <div id="virtual-dpad" class="dpad" aria-label="Kawalan arah 8 penjuru">
         <button type="button" class="dp" data-dx="-1" data-dy="-1" aria-label="Barat Laut">↖</button>
@@ -67,10 +72,13 @@
       <button id="btn-touch-action" class="touch-action-btn" type="button">SIASAT</button>
     </div>
 
-    <!-- Kotak Bawah: Dialog Gaya Mesin Taip -->
+    <!-- Kotak Bawah: Dialog Gaya Mesin Taip + Potret Ekspresi Besar -->
     <section id="dialogue-panel" class="hidden" aria-label="Dialog Siasatan">
       <div class="dialogue-inner">
-        <canvas id="dialogue-portrait" width="64" height="64" aria-label="Potret watak"></canvas>
+        <div id="portrait-stage" class="portrait-stage">
+          <canvas id="dialogue-portrait" width="160" height="160" aria-label="Potret reaksi watak"></canvas>
+          <span id="portrait-emotion" class="emotion-badge emo-calm">TENANG</span>
+        </div>
         <div class="dialogue-content">
           <div class="dialogue-head">
             <span id="dialogue-speaker">DETEKTIF ARMAND</span>
@@ -97,31 +105,31 @@
       </div>
     </div>
 
-    <!-- Skrin Utama -->
-    <div id="title-screen" class="overlay hidden">
-      <div class="dossier-box title-box">
-        <div class="title-crest">
-          <img src="./assets/icons/icon-192.png" alt="Lencana Detektif" class="splash-icon">
-          <div>
-            <div class="kicker">MISTERI NOIR ISOMETRIK • 1870</div>
-            <h1>JEJAK HUJAN: 1870</h1>
-          </div>
+    <!-- Skrin Utama Poster Sinematik -->
+    <div id="title-screen" class="poster-screen hidden">
+      <div class="poster-rain" aria-hidden="true"></div>
+      <div class="poster-vignette" aria-hidden="true"></div>
+      <div class="poster-content">
+        <div class="poster-badge-row">
+          <img src="./assets/icons/icon-192.png" alt="Lencana Detektif" class="poster-crest-icon">
+          <span class="poster-kicker">MISTERI NOIR ISOMETRIK • 1870</span>
         </div>
-        <p class="title-sub">
-          Lima lokasi jenayah tertutup di bawah hujan malam dan cahaya lampu gas. Kumpul bukti, pecahkan alibi suspek, dan bongkar dalang sebenar sindiket 1870.
+        <h1 class="poster-title">JEJAK HUJAN<span>: 1870</span></h1>
+        <p class="poster-tagline">
+          Lima lokasi jenayah, sepuluh ruang rahsia di sebalik pintu bercahaya, dan satu dalang besar di bawah hujan malam.
         </p>
-        <div class="title-stats">
+        <div class="poster-meta">
           <span id="title-rank">Penyiasat Baharu • 0 XP</span>
           <span class="sep">•</span>
           <span id="title-progress">0 / 5 Babak Selesai</span>
         </div>
-        <div class="title-buttons">
-          <button id="btn-start-game" class="noir-btn amber lg" type="button">MULAKAN SIASATAN</button>
-          <button id="btn-title-cases" class="noir-btn lg" type="button">PILIH BABAK (1–5)</button>
-          <button id="btn-install-pwa" class="noir-btn hidden" type="button">⬇ PASANG APP (PWA)</button>
+        <div class="poster-actions">
+          <button id="btn-start-game" class="poster-btn primary" type="button">▶ MULAKAN SIASATAN</button>
+          <button id="btn-title-cases" class="poster-btn secondary" type="button">ARKIB 5 BABAK</button>
+          <button id="btn-install-pwa" class="poster-btn secondary hidden" type="button">⬇ PASANG APP (PWA)</button>
         </div>
-        <div class="title-controls-hint">
-          Desktop: <strong>WASD / Anak Panah</strong> (Gerak 8-penjuru) • <strong>E / Space</strong> (Siasat) • <strong>Klik Peta</strong> (Jalan &amp; Interaksi)
+        <div class="poster-hint">
+          <strong>WASD / Anak Panah</strong> Gerak 8-penjuru • <strong>E / Space</strong> Siasat / Masuk Pintu • <strong>Roda Tetikus / ±</strong> Zum Kamera
         </div>
       </div>
     </div>
@@ -182,7 +190,7 @@
       </div>
     </div>
 
-    <!-- Modal Kes Selesai + Pengakuan Akhir -->
+    <!-- Modal Kes Selesai -->
     <div id="solved-modal" class="overlay hidden">
       <div class="dossier-box">
         <div class="kicker gold">✓ KES BERJAYA DISELESAIKAN</div>
@@ -198,7 +206,7 @@
       </div>
     </div>
 
-    <!-- Modal Gagal (0 Bintang) -->
+    <!-- Modal Gagal -->
     <div id="fail-modal" class="overlay hidden">
       <div class="dossier-box narrow">
         <div class="kicker danger">KREDIBILITI HABIS (0 BINTANG)</div>
@@ -208,7 +216,7 @@
       </div>
     </div>
 
-    <!-- Modal Epilog Matahari Terbit 1870 -->
+    <!-- Modal Epilog Matahari Terbit -->
     <div id="epilogue-modal" class="overlay sunrise-overlay hidden">
       <div class="dossier-box epilogue-box">
         <div class="sunrise-disc" aria-hidden="true"></div>

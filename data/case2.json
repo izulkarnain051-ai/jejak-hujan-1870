@@ -5,150 +5,1608 @@
   "subtitle": "Misteri Gudang Pelabuhan",
   "difficulty": "SEDERHANA",
   "timeLabel": "12:45 Pagi",
-  "weather": { "rain": 0.65, "fog": 0.34, "ambient": "rgba(9, 17, 29, 0.62)" },
+  "background": "bg_city_harbour",
+  "weather": {
+    "rain": 0.65,
+    "fog": 0.32,
+    "ambient": "rgba(6, 12, 22, 0.72)"
+  },
   "intro": {
     "title": "KES #02 — DERMAGA KABUS",
     "summary": "Kawasan dermaga kayu berkabus tebal pada jam 12:45 pagi. Seorang pegawai pemeriksaan kastam ditemui mati lemas berhampiran gudang kargo berkunci.",
     "objective": "Cari 4 bukti pelabuhan, soal siasat Kapten Viktor Rask, Jebediah \"Salty\", dan Evelyn Cross, lalu bongkar siapa yang memadam rekod penyeludupan."
   },
-  "mapWidth": 16,
-  "mapHeight": 16,
-  "spawn": { "col": 7.5, "row": 11.5, "dir": "N" },
-  "exitGate": { "col": 14, "row": 7 },
+  "mapWidth": 26,
+  "mapHeight": 26,
+  "spawn": {
+    "col": 12.5,
+    "row": 15.5,
+    "dir": "N"
+  },
+  "exitGate": {
+    "col": 24,
+    "row": 12
+  },
   "tiles": [
-    ["TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22"],
-    ["TL-22","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-22"],
-    ["TL-22","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-21","TL-22"],
-    ["TL-22","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-14","TL-13","TL-13","TL-13","TL-13","TL-13","TL-21","TL-21","TL-22"],
-    ["TL-22","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-13","TL-22"],
-    ["TL-22","TL-13","TL-13","TL-03","TL-13","TL-13","TL-04","TL-13","TL-13","TL-13","TL-03","TL-13","TL-13","TL-13","TL-13","TL-22"],
-    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-11","TL-01","TL-11","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
-    ["TL-22","TL-23","TL-23","TL-23","TL-23","TL-23","TL-23","TL-23","TL-23","TL-23","TL-23","TL-23","TL-23","TL-23","TL-24","TL-22"],
-    ["TL-22","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-10","TL-22"],
-    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-03","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
-    ["TL-22","TL-01","TL-02","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-02","TL-01","TL-01","TL-22"],
-    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
-    ["TL-22","TL-01","TL-02","TL-12","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-12","TL-02","TL-01","TL-01","TL-01","TL-22"],
-    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
-    ["TL-22","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-01","TL-22"],
-    ["TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22","TL-22"]
+    [
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-21",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-14",
+      "TL-14",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-14",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-03",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-04",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-13",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-23",
+      "TL-24",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-03",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22"
+    ]
   ],
   "props": [
-    { "id": "P-25", "col": 2, "row": 1 },
-    { "id": "P-24", "col": 10, "row": 1 },
-    { "id": "P-06", "col": 1, "row": 9 },
-    { "id": "P-07", "col": 13, "row": 3 },
-    { "id": "P-12", "col": 11, "row": 10 },
-    { "id": "P-18", "col": 4, "row": 3 },
-    { "id": "P-18", "col": 9, "row": 3 },
-    { "id": "P-23", "col": 8, "row": 11 },
-    { "id": "P-27", "col": 1, "row": 7 },
-    { "id": "P-31", "col": 7, "row": 10 },
-    { "id": "P-32", "col": 6, "row": 3 },
-    { "id": "P-36", "col": 5, "row": 5 },
-    { "id": "P-36", "col": 10, "row": 5 },
-    { "id": "P-36", "col": 6, "row": 9 },
-    { "id": "P-36", "col": 10, "row": 9 },
-    { "id": "P-37", "col": 5, "row": 11 },
-    { "id": "P-41", "col": 8, "row": 4 },
-    { "id": "P-42", "col": 2, "row": 4 },
-    { "id": "P-49", "col": 5, "row": 4 },
-    { "id": "P-50", "col": 3, "row": 3 },
-    { "id": "P-97", "col": 6, "row": 12 }
+    {
+      "id": "P-25",
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "P-24",
+      "col": 15,
+      "row": 2
+    },
+    {
+      "id": "P-06",
+      "col": 3,
+      "row": 15
+    },
+    {
+      "id": "P-07",
+      "col": 21,
+      "row": 5
+    },
+    {
+      "id": "P-12",
+      "col": 18,
+      "row": 15
+    },
+    {
+      "id": "P-18",
+      "col": 5,
+      "row": 5
+    },
+    {
+      "id": "P-18",
+      "col": 15,
+      "row": 5
+    },
+    {
+      "id": "P-27",
+      "col": 2,
+      "row": 11
+    },
+    {
+      "id": "P-23",
+      "col": 14,
+      "row": 18
+    },
+    {
+      "id": "P-31",
+      "col": 9,
+      "row": 16
+    },
+    {
+      "id": "P-32",
+      "col": 11,
+      "row": 5
+    },
+    {
+      "id": "P-41",
+      "col": 13,
+      "row": 6
+    },
+    {
+      "id": "P-42",
+      "col": 6,
+      "row": 7
+    },
+    {
+      "id": "P-49",
+      "col": 9,
+      "row": 7
+    },
+    {
+      "id": "P-50",
+      "col": 4,
+      "row": 6
+    },
+    {
+      "id": "P-36",
+      "col": 8,
+      "row": 8
+    },
+    {
+      "id": "P-36",
+      "col": 15,
+      "row": 8
+    },
+    {
+      "id": "P-36",
+      "col": 8,
+      "row": 14
+    },
+    {
+      "id": "P-36",
+      "col": 16,
+      "row": 14
+    },
+    {
+      "id": "P-36",
+      "col": 12,
+      "row": 20
+    },
+    {
+      "id": "P-97",
+      "col": 9,
+      "row": 21
+    }
+  ],
+  "doors": [
+    {
+      "id": "D2-GUDANG",
+      "col": 5,
+      "row": 19,
+      "interiorId": "harbour_warehouse",
+      "label": "Gudang Pelabuhan"
+    },
+    {
+      "id": "D2-KASTAM",
+      "col": 19,
+      "row": 18,
+      "interiorId": "customs_cabin",
+      "label": "Pejabat Kastam"
+    }
   ],
   "evidence": [
-    { "id": "P-65", "tag": 1, "col": 8, "row": 5, "pickupText": "Kunci Pendua Gudang ditemui tersorok di bawah peti kargo berhampiran pintu belakang." },
-    { "id": "P-66", "tag": 2, "col": 11, "row": 9, "pickupText": "Buku Log Kastam Koyak! Muatan barang seludup dipadamkan pada tarikh kejadian malam ini." },
-    { "id": "P-67", "tag": 3, "col": 3, "row": 5, "pickupText": "Paip Tembakau Patah berbau tembakau khas pelabuhan timur. Dikatakan hilang sejak pagi semalam." },
-    { "id": "P-68", "tag": 4, "col": 6, "row": 5, "pickupText": "Saputangan Bersulam huruf \"E\" terkoyak pada paku pintu gudang berhampiran mayat mangsa!" }
+    {
+      "id": "P-67",
+      "tag": 3,
+      "col": 7,
+      "row": 8,
+      "pickupText": "Paip Tembakau Patah berbau tembakau khas pelabuhan timur. Dikatakan hilang sejak pagi semalam."
+    },
+    {
+      "id": "P-68",
+      "tag": 4,
+      "col": 11,
+      "row": 8,
+      "pickupText": "Saputangan Bersulam huruf \"E\" terkoyak pada paku pintu gudang berhampiran mayat mangsa!"
+    }
   ],
   "coins": [
-    { "id": "C2-1", "col": 13, "row": 13 }
+    {
+      "id": "C2-1",
+      "col": 22,
+      "row": 21
+    },
+    {
+      "id": "C2-2",
+      "col": 2,
+      "row": 9
+    }
   ],
   "npcs": [
     {
       "id": "NPC-09",
-      "col": 4.2,
-      "row": 4.8,
+      "col": 6.2,
+      "row": 6.2,
       "tag": 5,
       "label": "Suspek: Kapten Rask",
       "isSuspect": true,
       "intro": "Ha! Apa lagi polis mahu? Aku berada di atas kapal wap sepanjang malam kabus ini.",
       "questions": [
-        { "label": "Alibi Malam Kejadian", "reply": "Aku di dek kapal sejak pukul 9 malam bersama kelasi. Kalau ada orang nampak paip aku di dermaga, ia hilang pagi semalam!" },
-        { "label": "Hubungan Dengan Mangsa", "reply": "Pegawai kastam itu cerewet, tapi muatan kapal aku sah." }
+        {
+          "label": "Alibi Malam Kejadian",
+          "reply": "Aku di dek kapal sejak pukul 9 malam bersama kelasi. Kalau ada orang nampak paip aku di dermaga, ia hilang pagi semalam!"
+        },
+        {
+          "label": "Hubungan Dengan Mangsa",
+          "reply": "Pegawai kastam itu cerewet, tapi muatan kapal aku sah."
+        }
       ],
       "showResponses": {
-        "P-67": { "status": "clear", "reply": "Hah, paip lama aku yang hilang pagi semalam! Itu bukan bukti aku turun ke dermaga malam ini." },
-        "default": { "status": "wrong", "reply": "Bukan urusan aku, Detektif! Cuba semak pejabat kastam sana." }
-      }
-    },
-    {
-      "id": "NPC-11",
-      "col": 7.4,
-      "row": 9.4,
-      "tag": 6,
-      "label": "Suspek: Salty",
-      "isSuspect": true,
-      "intro": "Penat badan angkat kotak kargo, Tuan... Saya tertidur dalam pondok sejak jam 10 malam.",
-      "questions": [
-        { "label": "Alibi Malam Kejadian", "reply": "Sumpah saya tidur lena dekat peti kargo. Tak tahu macam mana kunci pendua boleh ada dekat bawah peti tu." },
-        { "label": "Pemerhatian Lokasi", "reply": "Saya cuma dengar tapak kasut tumit kecil menghala ke pintu gudang sekitar jam 12:30 pagi." }
-      ],
-      "showResponses": {
-        "P-65": { "status": "neutral", "reply": "Kunci itu milik pejabat kerani kastam, bukan kuli macam saya!" },
-        "default": { "status": "wrong", "reply": "Saya tak faham benda macam tu, Tuan Detektif..." }
-      }
-    },
-    {
-      "id": "NPC-10",
-      "col": 10.6,
-      "row": 9.6,
-      "tag": 7,
-      "label": "Suspek: Evelyn Cross",
-      "isSuspect": true,
-      "intro": "Rekod saya sentiasa tepat, Detektif. Saya meninggalkan pejabat kastam tepat pukul 10:00 malam dan tidak memegang kunci gudang.",
-      "questions": [
-        { "label": "Alibi Malam Kejadian", "reply": "Saya sudah pulang awal. Hanya orang tidak teliti yang membiarkan buku log koyak atau kehilangan saputangan." },
-        { "label": "Rekod Penyeludupan", "reply": "Tidak ada penyeludupan dalam daftar saya! Anda tidak punya bukti." }
-      ],
-      "showResponses": {
-        "P-68": { "status": "break", "reply": "Saputangan bersulam \"E\" saya?! Mana mungkin ia tersangkut di paku pintu gudang... Tidak!" },
-        "P-66": { "status": "break", "reply": "Halaman yang dikoyakkan itu... Berani kamu selongkar buku log kastam?! Dia mahu dedahkan semuanya!" },
-        "default": { "status": "wrong", "reply": "Tidak relevan. Masa saya berharga, Detektif." }
-      }
+        "P-67": {
+          "status": "clear",
+          "reply": "Hah, paip lama aku yang hilang pagi semalam! Itu bukan bukti aku turun ke dermaga malam ini."
+        },
+        "default": {
+          "status": "wrong",
+          "reply": "Bukan urusan aku, Detektif! Cuba semak pejabat kastam sana."
+        }
+      },
+      "waypoints": [
+        [
+          6.2,
+          6.2
+        ],
+        [
+          9.5,
+          6.2
+        ],
+        [
+          9.5,
+          9.0
+        ]
+      ]
     },
     {
       "id": "NPC-12",
-      "col": 3.5,
-      "row": 9.5,
+      "col": 14.5,
+      "row": 16.5,
       "label": "Mira Lestari",
       "intro": "Saya terhidu bau kimia pelik bercampur dakwat basah dari pintu gudang tengah malam tadi.",
       "questions": [
-        { "label": "Siapa Yang Dilihat?", "reply": "Seseorang berkaca mata nipis membawa buku besar berwarna coklat gelap." }
+        {
+          "label": "Siapa Yang Dilihat?",
+          "reply": "Seseorang berkaca mata nipis membawa buku besar berwarna coklat gelap."
+        }
+      ],
+      "waypoints": [
+        [
+          14.5,
+          16.5
+        ],
+        [
+          12.0,
+          18.0
+        ]
       ]
     },
     {
       "id": "NPC-13",
-      "col": 9.4,
-      "row": 5.4,
+      "col": 13.5,
+      "row": 8.8,
       "label": "Inspektor Garret",
       "intro": "Kabus semakin menebal, Armand. Saya beri izin penuh untuk kamu memeriksa kawasan gudang berkunci ini.",
       "questions": [
-        { "label": "Status Gudang", "reply": "Hanya seorang kerani kastam yang mengetahui selok-belok nombor kargo di buku log itu." }
+        {
+          "label": "Status Gudang",
+          "reply": "Hanya seorang kerani kastam yang mengetahui selok-belok nombor kargo di buku log itu."
+        }
       ]
     },
-    { "id": "NPC-03", "col": 5.0, "row": 6.4, "label": "Konstabel Miller", "intro": "Papan reput di hujung dermaga berbahaya — jangan melangkah ke atas air hitam!" },
-    { "id": "NPC-04", "col": 7.0, "row": 5.2, "label": "Dr. Alistair Finch", "intro": "Mangsa ditolak ke laut ketika masih sedar sekitar jam 12:45 pagi." },
-    { "id": "NPC-14", "col": 12.6, "row": 11.4, "label": "Penjual Akhbar", "cost": 1, "paidTip": "Kapten Rask kehilangan paip tembakaunya pagi semalam. Perhatikan siapa yang ada saputangan sulam huruf \"E\"!", "intro": "Gosip pelabuhan! 1 Syiling Emas sahaja, Detektif!" },
-    { "id": "NPC-29", "col": 13.4, "row": 5.8, "label": "Penjaga Lampu Gas", "intro": "Cahaya rumah api mini itu satu-satunya panduan di tengah kabus pelabuhan." },
-    { "id": "NPC-30", "col": 14.0, "row": 13.0, "label": "Bayang Bertopi Tinggi", "shadowCameo": true, "intro": "Jejak yang bagus, Armand... Tapi ada tangan lebih besar menggerakkan semua ini di Hotel Grand Victoria." }
+    {
+      "id": "NPC-03",
+      "col": 10.5,
+      "row": 10.2,
+      "label": "Konstabel Miller",
+      "intro": "Papan reput di hujung dermaga berbahaya — jangan melangkah ke atas air hitam!",
+      "waypoints": [
+        [
+          10.5,
+          10.2
+        ],
+        [
+          14.0,
+          10.2
+        ]
+      ]
+    },
+    {
+      "id": "NPC-04",
+      "col": 11.2,
+      "row": 7.6,
+      "label": "Dr. Alistair Finch",
+      "intro": "Mangsa ditolak ke laut ketika masih sedar sekitar jam 12:45 pagi."
+    },
+    {
+      "id": "NPC-14",
+      "col": 16.5,
+      "row": 20.0,
+      "label": "Penjual Akhbar",
+      "cost": 1,
+      "paidTip": "Kapten Rask kehilangan paip tembakaunya pagi semalam. Perhatikan siapa yang ada saputangan sulam huruf \"E\"!",
+      "intro": "Gosip pelabuhan! 1 Syiling Emas sahaja, Detektif!",
+      "waypoints": [
+        [
+          16.5,
+          20.0
+        ],
+        [
+          19.5,
+          20.0
+        ]
+      ]
+    },
+    {
+      "id": "NPC-29",
+      "col": 20.0,
+      "row": 9.5,
+      "label": "Penjaga Lampu Gas",
+      "intro": "Cahaya rumah api mini itu satu-satunya panduan di tengah kabus pelabuhan.",
+      "waypoints": [
+        [
+          20.0,
+          9.5
+        ],
+        [
+          17.0,
+          9.5
+        ]
+      ]
+    },
+    {
+      "id": "NPC-30",
+      "col": 23.0,
+      "row": 22.8,
+      "label": "Bayang Bertopi Tinggi",
+      "shadowCameo": true,
+      "intro": "Jejak yang bagus, Armand... Tapi ada tangan lebih besar menggerakkan semua ini di Hotel Grand Victoria."
+    }
+  ],
+  "interiors": [
+    {
+      "id": "harbour_warehouse",
+      "name": "Dalam Gudang Kayu Pelabuhan",
+      "ambient": "rgba(10, 14, 22, 0.56)",
+      "mapWidth": 12,
+      "mapHeight": 12,
+      "tiles": [
+        [
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-13",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22"
+        ]
+      ],
+      "spawn": {
+        "col": 5.5,
+        "row": 9.2,
+        "dir": "N"
+      },
+      "exitDoor": {
+        "col": 5,
+        "row": 10,
+        "returnCol": 5.5,
+        "returnRow": 20.2
+      },
+      "props": [
+        {
+          "id": "P-41",
+          "col": 2,
+          "row": 2
+        },
+        {
+          "id": "P-41",
+          "col": 8,
+          "row": 2
+        },
+        {
+          "id": "P-42",
+          "col": 3,
+          "row": 5
+        },
+        {
+          "id": "P-40",
+          "col": 9,
+          "row": 5
+        },
+        {
+          "id": "P-50",
+          "col": 2,
+          "row": 8
+        },
+        {
+          "id": "P-86",
+          "col": 6,
+          "row": 4
+        }
+      ],
+      "evidence": [
+        {
+          "id": "P-65",
+          "tag": 1,
+          "col": 8,
+          "row": 6,
+          "pickupText": "Kunci Pendua Gudang ditemui tersorok di bawah peti kargo berhampiran pintu belakang."
+        },
+        {
+          "id": "P-66",
+          "tag": 2,
+          "col": 4,
+          "row": 3,
+          "pickupText": "Buku Log Kastam Koyak! Muatan barang seludup dipadamkan pada tarikh kejadian malam ini."
+        }
+      ],
+      "coins": [
+        {
+          "id": "C2-IN1",
+          "col": 9,
+          "row": 8
+        }
+      ],
+      "npcs": [
+        {
+          "id": "NPC-11",
+          "col": 6.2,
+          "row": 5.2,
+          "tag": 6,
+          "label": "Suspek: Salty",
+          "isSuspect": true,
+          "intro": "Penat badan angkat kotak kargo, Tuan... Saya tertidur dalam pondok sejak jam 10 malam.",
+          "questions": [
+            {
+              "label": "Alibi Malam Kejadian",
+              "reply": "Sumpah saya tidur lena dekat peti kargo. Tak tahu macam mana kunci pendua boleh ada dekat bawah peti tu."
+            },
+            {
+              "label": "Pemerhatian Lokasi",
+              "reply": "Saya cuma dengar tapak kasut tumit kecil menghala ke pintu gudang sekitar jam 12:30 pagi."
+            }
+          ],
+          "showResponses": {
+            "P-65": {
+              "status": "neutral",
+              "reply": "Kunci itu milik pejabat kerani kastam, bukan kuli macam saya!"
+            },
+            "default": {
+              "status": "wrong",
+              "reply": "Saya tak faham benda macam tu, Tuan Detektif..."
+            }
+          },
+          "waypoints": [
+            [
+              6.2,
+              5.2
+            ],
+            [
+              7.6,
+              6.8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customs_cabin",
+      "name": "Pejabat Kastam Dermaga",
+      "ambient": "rgba(14, 16, 26, 0.44)",
+      "mapWidth": 12,
+      "mapHeight": 12,
+      "tiles": [
+        [
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22",
+          "TL-22"
+        ]
+      ],
+      "spawn": {
+        "col": 5.5,
+        "row": 9.2,
+        "dir": "N"
+      },
+      "exitDoor": {
+        "col": 5,
+        "row": 10,
+        "returnCol": 19.5,
+        "returnRow": 19.2
+      },
+      "props": [
+        {
+          "id": "P-55",
+          "col": 5,
+          "row": 2
+        },
+        {
+          "id": "P-54",
+          "col": 8,
+          "row": 1
+        },
+        {
+          "id": "P-88",
+          "col": 2,
+          "row": 2
+        },
+        {
+          "id": "P-86",
+          "col": 6,
+          "row": 3
+        }
+      ],
+      "evidence": [],
+      "coins": [
+        {
+          "id": "C2-IN2",
+          "col": 3,
+          "row": 7
+        }
+      ],
+      "npcs": [
+        {
+          "id": "NPC-10",
+          "col": 6.0,
+          "row": 4.8,
+          "tag": 7,
+          "label": "Suspek: Evelyn Cross",
+          "isSuspect": true,
+          "intro": "Rekod saya sentiasa tepat, Detektif. Saya meninggalkan pejabat kastam tepat pukul 10:00 malam dan tidak memegang kunci gudang.",
+          "questions": [
+            {
+              "label": "Alibi Malam Kejadian",
+              "reply": "Saya sudah pulang awal. Hanya orang tidak teliti yang membiarkan buku log koyak atau kehilangan saputangan."
+            },
+            {
+              "label": "Rekod Penyeludupan",
+              "reply": "Tidak ada penyeludupan dalam daftar saya! Anda tidak punya bukti."
+            }
+          ],
+          "showResponses": {
+            "P-68": {
+              "status": "break",
+              "reply": "Saputangan bersulam \"E\" saya?! Mana mungkin ia tersangkut di paku pintu gudang... Tidak!"
+            },
+            "P-66": {
+              "status": "break",
+              "reply": "Halaman yang dikoyakkan itu... Berani kamu selongkar buku log kastam?! Dia mahu dedahkan semuanya!"
+            },
+            "default": {
+              "status": "wrong",
+              "reply": "Tidak relevan. Masa saya berharga, Detektif."
+            }
+          }
+        }
+      ]
+    }
   ],
   "solution": {
     "killerId": "NPC-10",
     "killerName": "Evelyn Cross",
-    "alibiBreakEvidence": ["P-68", "P-66"],
-    "decisiveEvidence": ["P-68", "P-66"],
+    "alibiBreakEvidence": [
+      "P-68",
+      "P-66"
+    ],
+    "decisiveEvidence": [
+      "P-68",
+      "P-66"
+    ],
     "confession": "Hanya saya yang tahu angka sebenar dalam buku log itu... Dia terlalu sibuk mahu menyiasat!",
     "epilogueNote": "Evelyn Cross digari Inspektor Garret. Pintu Gerbang Kabus di hujung platform kini terbuka menuju Babak 3: Hotel Grand Victoria."
   }

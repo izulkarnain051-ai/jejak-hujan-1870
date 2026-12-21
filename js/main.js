@@ -1,4 +1,4 @@
-// js/main.js — Pengawal utama Jejak Hujan: 1870 (PWA)
+// js/main.js — Pengawal utama Jejak Hujan: 1870 v2.0 (Poster Home, Ruang Dalaman, Zum Kamera & Potret Ekspresi)
 
 import { AssetManager } from './assets.js';
 import { StorageManager } from './storage.js';
@@ -30,7 +30,7 @@ class JejakHujanApp {
     try {
       await this.assets.loadAll((p) => {
         if (loadBar) loadBar.style.width = `${Math.round(p * 100)}%`;
-        if (loadText) loadText.textContent = `Memuatkan aset 1870... ${Math.round(p * 100)}%`;
+        if (loadText) loadText.textContent = `Memuatkan dunia 1870... ${Math.round(p * 100)}%`;
       });
     } catch (err) {
       if (loadText) loadText.textContent = `Ralat memuatkan aset: ${err.message}`;
@@ -39,7 +39,6 @@ class JejakHujanApp {
 
     this.assets.setSfxEnabled(this.storage.data.sfxEnabled);
 
-    // Pre-cache evidence icons for fast Inventory / Accuse modal rendering
     for (let n = 61; n <= 80; n++) {
       const id = `P-${n}`;
       this.evidenceUrls[id] = this.assets.getEvidenceDataUrl(id);
@@ -49,6 +48,9 @@ class JejakHujanApp {
     this.dialogue = new DialogueSystem(this.assets, this.storage, this.player, {
       onLockChange: (locked) => {
         if (this.engine) this.engine.locked = locked;
+      },
+      onTalkingNpcChange: (npcId) => {
+        if (this.engine) this.engine.talkingNpcId = npcId;
       },
       onHudRefresh: () => this.refreshHud(),
       onToast: (msg) => this.showToast(msg),
@@ -61,6 +63,7 @@ class JejakHujanApp {
       onCoinPickup: (coin) => this.handleCoinPickup(coin),
       onNpcInteract: (npc) => this.dialogue.openNpc(npc),
       onExitGate: () => this.handleExitGate(),
+      onSceneChange: (room) => this.handleSceneChange(room),
       onNearestChange: (item) => this.updateActionPrompt(item)
     });
 
@@ -73,6 +76,28 @@ class JejakHujanApp {
 
     document.getElementById('loading-overlay').classList.add('hidden');
     this.showTitleScreen();
+  }
+
+  _getAllCaseEvidenceCount(caseData) {
+    let n = (caseData.evidence || []).length;
+    for (const r of caseData.interiors || []) n += (r.evidence || []).length;
+    return n;
+  }
+
+  _getAllCaseSuspects(caseData) {
+    const out = [];
+    const seen = new Set();
+    const addFrom = (arr) => {
+      for (const npc of arr || []) {
+        if (npc.isSuspect && !seen.has(npc.id)) {
+          seen.add(npc.id);
+          out.push(npc);
+        }
+      }
+    };
+    addFrom(caseData.npcs);
+    for (const r of caseData.interiors || []) addFrom(r.npcs);
+    return out;
   }
 
   _bindPwaInstall() {
@@ -153,7 +178,7 @@ class JejakHujanApp {
       actionBtn.addEventListener('click', () => {
         this.assets.unlockAudio();
         if (!this.engine.interactNearest()) {
-          this.showToast('Tiada objek atau suspek di hadapan.');
+          this.showToast('Hampiri bukti, pintu bercahaya, atau watak.');
         }
       });
     }
@@ -177,6 +202,21 @@ class JejakHujanApp {
     document.getElementById('btn-open-cases').addEventListener('click', () => {
       this.assets.playSfx('click');
       this.openCaseSelector();
+    });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      this.assets.playSfx('click');
+      this.engine.adjustZoom(0.25);
+    });
+
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      this.assets.playSfx('click');
+      this.engine.adjustZoom(-0.25);
+    });
+
+    document.getElementById('btn-exit-room').addEventListener('click', () => {
+      this.assets.playSfx('click');
+      this.engine.exitInterior();
     });
 
     document.getElementById('btn-toggle-audio').addEventListener('click', () => {
@@ -225,22 +265,18 @@ class JejakHujanApp {
       this.assets.playSfx('click');
       document.getElementById('solved-modal').classList.add('hidden');
       const caseData = this.assets.cases[this.currentCaseId];
-      if (caseData.isFinalCase) {
-        this.openEpilogue();
-      } else {
+      if (caseData.isFinalCase) this.openEpilogue();
+      else {
         this.engine.locked = false;
-        this.showToast('Berjalan ke Pintu Gerbang Kabus (TL-24) atau pilih babak seterusnya.');
+        this.showToast('Terokai Pintu Gerbang Kabus atau pilih babak seterusnya.');
       }
     });
 
     document.getElementById('btn-solved-next').addEventListener('click', () => {
       this.assets.playSfx('click');
       document.getElementById('solved-modal').classList.add('hidden');
-      if (this.currentCaseId < 5) {
-        this.loadCase(this.currentCaseId + 1, true);
-      } else {
-        this.openEpilogue();
-      }
+      if (this.currentCaseId < 5) this.loadCase(this.currentCaseId + 1, true);
+      else this.openEpilogue();
     });
 
     document.getElementById('btn-fail-retry').addEventListener('click', () => {
@@ -258,6 +294,19 @@ class JejakHujanApp {
     });
   }
 
+  handleSceneChange(room) {
+    this.dialogue.close();
+    const exitBtn = document.getElementById('btn-exit-room');
+    if (room) {
+      exitBtn.classList.remove('hidden');
+      this.showToast(`Memasuki: ${room.name}`);
+    } else {
+      exitBtn.classList.add('hidden');
+      this.showToast('Kembali ke kawasan luar');
+    }
+    this.refreshHud();
+  }
+
   showTitleScreen() {
     document.getElementById('title-screen').classList.remove('hidden');
     document.getElementById('title-rank').textContent = `${this.storage.getRank()} • ${this.storage.data.xp} XP`;
@@ -265,8 +314,7 @@ class JejakHujanApp {
   }
 
   closeAllModals() {
-    const ids = ['intro-modal', 'case-modal', 'evidence-modal', 'accuse-modal'];
-    for (const id of ids) {
+    for (const id of ['intro-modal', 'case-modal', 'evidence-modal', 'accuse-modal']) {
       document.getElementById(id).classList.add('hidden');
     }
   }
@@ -278,10 +326,9 @@ class JejakHujanApp {
     this.storage.setCurrentCase(caseId);
     this.engine.loadCase(data);
     this.dialogue.setCase(data);
+    document.getElementById('btn-exit-room').classList.add('hidden');
     this.refreshHud();
-    if (showIntro) {
-      this.openIntroBanner();
-    }
+    if (showIntro) this.openIntroBanner();
   }
 
   openIntroBanner() {
@@ -298,8 +345,12 @@ class JejakHujanApp {
   refreshHud() {
     const data = this.assets.cases[this.currentCaseId];
     const cs = this.storage.getCaseState(this.currentCaseId);
+    const room = this.engine ? this.engine.activeInterior : null;
 
-    document.getElementById('hud-case-title').textContent = data ? data.title.toUpperCase() : 'JEJAK HUJAN: 1870';
+    document.getElementById('hud-case-title').textContent = room
+      ? `${data.shortTitle.toUpperCase()} — ${room.name.toUpperCase()}`
+      : (data ? data.title.toUpperCase() : 'JEJAK HUJAN: 1870');
+
     const starsEl = document.getElementById('hud-stars');
     starsEl.innerHTML = '';
     for (let i = 0; i < 3; i++) {
@@ -318,16 +369,16 @@ class JejakHujanApp {
     document.getElementById('hud-rank').textContent = this.storage.getRank();
     document.getElementById('btn-toggle-audio').textContent = this.storage.data.sfxEnabled ? '🔊' : '🔇';
 
-    // Update Beg Bukti
     const bagList = document.getElementById('bag-list');
     const bagCount = document.getElementById('bag-count');
+    const totalEv = this._getAllCaseEvidenceCount(data);
     bagList.innerHTML = '';
-    bagCount.textContent = `${cs.evidence.length}/${data.evidence.length}`;
+    bagCount.textContent = `${cs.evidence.length}/${totalEv}`;
 
     if (cs.evidence.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'bag-empty';
-      empty.textContent = 'Belum ada bukti dikutip. Cari penanda [1]–[4] di lokasi.';
+      empty.textContent = 'Cari kilauan emas di jalanan & dalam bangunan.';
       bagList.appendChild(empty);
     } else {
       for (const evId of cs.evidence) {
@@ -364,6 +415,12 @@ class JejakHujanApp {
     } else if (item.type === 'coin') {
       btn.textContent = 'SYILING';
       btn.classList.add('highlight');
+    } else if (item.type === 'door') {
+      btn.textContent = 'MASUK';
+      btn.classList.add('highlight');
+    } else if (item.type === 'exit_room') {
+      btn.textContent = 'KELUAR';
+      btn.classList.add('highlight');
     } else if (item.type === 'exit') {
       btn.textContent = 'TERUS';
       btn.classList.add('highlight');
@@ -380,24 +437,21 @@ class JejakHujanApp {
     this.refreshHud();
     const def = this.assets.propsById[ev.id];
     this.showToast(`Bukti ditemui: ${def ? def.name : ev.id}`);
-    this.dialogue.showNarration(`BUKTI #${ev.tag}: ${def ? def.name : ev.id}`, 'PLAYER', ev.pickupText, false);
+    this.dialogue.showNarration(`BUKTI: ${def ? def.name : ev.id}`, 'PLAYER', ev.pickupText, false, 'calm');
   }
 
   handleCoinPickup(coin) {
     if (this.storage.addCoin(this.currentCaseId, coin.id)) {
       this.assets.playSfx('coin');
       this.refreshHud();
-      this.showToast('+1 Syiling Emas Victoria (P-94) dikutip!');
+      this.showToast('+1 Syiling Emas Victoria!');
     }
   }
 
   handleExitGate() {
     const caseData = this.assets.cases[this.currentCaseId];
-    if (caseData.isFinalCase) {
-      this.openEpilogue();
-    } else {
-      this.loadCase(this.currentCaseId + 1, true);
-    }
+    if (caseData.isFinalCase) this.openEpilogue();
+    else this.loadCase(this.currentCaseId + 1, true);
   }
 
   openEvidenceDetail(evId) {
@@ -405,7 +459,7 @@ class JejakHujanApp {
     if (!def) return;
     this.engine.locked = true;
     document.getElementById('ev-detail-img').src = this.evidenceUrls[evId] || '';
-    document.getElementById('ev-detail-title').textContent = `[${def.id}] ${def.name}`;
+    document.getElementById('ev-detail-title').textContent = def.name;
     document.getElementById('ev-detail-desc').textContent = def.description;
     document.getElementById('evidence-modal').classList.remove('hidden');
   }
@@ -418,6 +472,7 @@ class JejakHujanApp {
     for (let i = 1; i <= 5; i++) {
       const c = this.assets.cases[i];
       const cs = this.storage.getCaseState(i);
+      const totalEv = this._getAllCaseEvidenceCount(c);
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'case-card' + (i === this.currentCaseId ? ' active' : '') + (cs.solved ? ' solved' : '');
@@ -429,7 +484,7 @@ class JejakHujanApp {
         <div class="case-card-title">${c.shortTitle}</div>
         <div class="case-card-sub">${c.subtitle}</div>
         <div class="case-card-meta">
-          <span>${cs.solved ? '✓ SELESAI' : `${cs.evidence.length}/${c.evidence.length} Bukti`}</span>
+          <span>${cs.solved ? '✓ SELESAI' : `${cs.evidence.length}/${totalEv} Bukti`}</span>
           <span class="case-stars">${'★'.repeat(cs.stars)}${'☆'.repeat(3 - cs.stars)}</span>
         </div>
       `;
@@ -454,7 +509,7 @@ class JejakHujanApp {
     suspectWrap.innerHTML = '';
     evWrap.innerHTML = '';
 
-    const suspects = data.npcs.filter((n) => n.isSuspect);
+    const suspects = this._getAllCaseSuspects(data);
     this.accuseSuspectId = suspects.some((s) => s.id === preselectNpcId)
       ? preselectNpcId
       : (suspects[0] ? suspects[0].id : null);
@@ -534,14 +589,15 @@ class JejakHujanApp {
       const left = this.storage.loseStar(this.currentCaseId);
       this.refreshHud();
       this.showToast('DAKWAAN SALAH! Kredibiliti -1 Bintang ★');
-      if (left <= 0) {
-        this.openFailModal();
-      } else {
+      if (left <= 0) this.openFailModal();
+      else {
         this.engine.locked = false;
         this.dialogue.showNarration(
           'DETEKTIF ARMAND',
           'PLAYER',
-          'Bukti atau suspek itu tidak menepati fakta sebenar... Semak kembali alibi dan bukti pemutus sebelum membuat dakwaan lagi!'
+          'Bukti atau suspek itu tidak menepati fakta sebenar... Semak kembali bilik bangunan dan bukti pemutus!',
+          false,
+          'nervous'
         );
       }
     }
@@ -567,9 +623,7 @@ class JejakHujanApp {
     el.textContent = message;
     el.classList.add('visible');
     if (this.toastTimer) clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => {
-      el.classList.remove('visible');
-    }, 2800);
+    this.toastTimer = setTimeout(() => el.classList.remove('visible'), 2800);
   }
 }
 

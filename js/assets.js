@@ -1,4 +1,4 @@
-// js/assets.js — Pemuat aset JSON, PNG & WAV dengan procedural fallback & Web Audio API
+// js/assets.js — Pemuat aset JSON, PNG 2x, potret ekspresi & latar panorama 1870
 
 export class AssetManager {
   constructor() {
@@ -33,10 +33,14 @@ export class AssetManager {
     const imgTasks = [
       ['armand', './assets/sprites/armand.png'],
       ['npcs', './assets/sprites/npcs.png'],
+      ['portraits', './assets/sprites/portraits.png'],
       ['tileset', './assets/props/tileset.png'],
       ['buildings', './assets/props/buildings.png'],
       ['props', './assets/props/props_sheet.png'],
-      ['evidence', './assets/props/evidence.png']
+      ['evidence', './assets/props/evidence.png'],
+      ['bg_city_harbour', './assets/backgrounds/bg_city_harbour.jpg'],
+      ['bg_hotel_factory', './assets/backgrounds/bg_hotel_factory.jpg'],
+      ['bg_crypt_sunrise', './assets/backgrounds/bg_crypt_sunrise.jpg']
     ];
 
     const total = jsonTasks.length + imgTasks.length;
@@ -123,7 +127,7 @@ export class AssetManager {
       await this._loadAudioFiles();
       this._startRainLoop();
     } catch {
-      // Audio optional if browser blocks autoplay
+      // Optional audio
     }
   }
 
@@ -142,7 +146,7 @@ export class AssetManager {
           const arr = await res.arrayBuffer();
           this.audioBuffers[key] = await this.audioCtx.decodeAudioData(arr);
         } catch {
-          // Will fall back to Web Audio synth tones
+          // Synthesized fallback
         }
       })
     );
@@ -201,14 +205,14 @@ export class AssetManager {
 
     switch (name) {
       case 'step':
-        if (!playBuf('step', 0.25, 0.92 + Math.random() * 0.16)) {
-          tone(140, 80, 0.07, 'triangle', 0.05);
-        }
+        if (!playBuf('step', 0.25, 0.92 + Math.random() * 0.16)) tone(140, 80, 0.07, 'triangle', 0.05);
         break;
       case 'metal_step':
-        if (!playBuf('step', 0.28, 1.48 + Math.random() * 0.1)) {
-          tone(520, 320, 0.08, 'sine', 0.05);
-        }
+        if (!playBuf('step', 0.28, 1.48 + Math.random() * 0.1)) tone(520, 320, 0.08, 'sine', 0.05);
+        break;
+      case 'door':
+        tone(190, 95, 0.18, 'triangle', 0.09, 0);
+        tone(130, 80, 0.16, 'sine', 0.07, 0.08);
         break;
       case 'clue':
         if (!playBuf('clue', 0.45, 1.0)) {
@@ -221,9 +225,7 @@ export class AssetManager {
         tone(1175, 1568, 0.18, 'sine', 0.06, 0.07);
         break;
       case 'click':
-        if (!playBuf('click', 0.2, 0.95 + Math.random() * 0.1)) {
-          tone(860, 500, 0.03, 'square', 0.03);
-        }
+        if (!playBuf('click', 0.2, 0.95 + Math.random() * 0.1)) tone(860, 500, 0.03, 'square', 0.03);
         break;
       case 'typewriter':
         playBuf('click', 0.06, 0.9 + Math.random() * 0.25);
@@ -257,51 +259,37 @@ export class AssetManager {
     c.width = r.w;
     c.height = r.h;
     const ctx = c.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
     ctx.drawImage(sheet, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
     return c.toDataURL();
   }
 
-  drawNpcPortrait(canvas, npcId) {
+  drawNpcPortrait(canvas, npcId, emotion = 'calm') {
     const ctx = canvas.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle noir backdrop
-    const grad = ctx.createRadialGradient(
-      canvas.width * 0.5, canvas.height * 0.4, 4,
-      canvas.width * 0.5, canvas.height * 0.5, canvas.width * 0.7
-    );
+    const sheet = this.images.portraits;
+    let map = null;
+    if (npcId === 'PLAYER') {
+      map = this.spritesCatalog && this.spritesCatalog.player.portraits;
+    } else if (this.npcsById[npcId]) {
+      map = this.npcsById[npcId].portraits;
+    }
+
+    if (sheet && map) {
+      const rect = map[emotion] || map.calm;
+      if (rect) {
+        ctx.drawImage(sheet, rect.x, rect.y, rect.w, rect.h, 0, 0, canvas.width, canvas.height);
+        return;
+      }
+    }
+
+    // Fallback backdrop if portrait missing
+    const grad = ctx.createRadialGradient(canvas.width * 0.5, canvas.height * 0.4, 6, canvas.width * 0.5, canvas.height * 0.5, canvas.width * 0.7);
     grad.addColorStop(0, '#334155');
-    grad.addColorStop(1, '#0b1120');
+    grad.addColorStop(1, '#090d16');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    if (npcId === 'PLAYER' && this.images.armand) {
-      ctx.drawImage(this.images.armand, 0, 4 * 64, 48, 48, 0, 2, canvas.width, canvas.height);
-      return;
-    }
-    const npc = this.npcsById[npcId];
-    if (npc && this.images.npcs) {
-      if (npc.static) {
-        ctx.drawImage(
-          this.images.npcs,
-          0, npc.rowIndex * 64 + 22, 48, 42,
-          0, 6, canvas.width, Math.round(canvas.height * 0.88)
-        );
-      } else {
-        ctx.drawImage(
-          this.images.npcs,
-          0, npc.rowIndex * 64, 48, 48,
-          0, 2, canvas.width, canvas.height
-        );
-      }
-      return;
-    }
-    // Procedural fallback emblem
-    ctx.fillStyle = '#d4a853';
-    ctx.beginPath();
-    ctx.arc(canvas.width / 2, canvas.height / 2, canvas.width * 0.25, 0, Math.PI * 2);
-    ctx.fill();
   }
 }
