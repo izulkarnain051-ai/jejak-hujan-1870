@@ -889,7 +889,7 @@
     {
       "id": "D5-CRYPT",
       "col": 12,
-      "row": 6,
+      "row": 5,
       "interiorId": "secret_crypt",
       "label": "Kripta Rahsia"
     },
@@ -1184,7 +1184,7 @@
         "col": 5,
         "row": 10,
         "returnCol": 12.5,
-        "returnRow": 7.4
+        "returnRow": 5
       },
       "props": [
         {
@@ -1528,7 +1528,7 @@
       "name": "Pengikut Kripta",
       "col": 7.5,
       "row": 15.5,
-      "speed": 2.1,
+      "speed": 1.05,
       "waypoints": [
         [
           5.5,
@@ -1538,7 +1538,8 @@
           11.5,
           15.5
         ]
-      ]
+      ],
+      "passive": true
     },
     {
       "id": "E5-2",
@@ -1546,7 +1547,7 @@
       "name": "Bayang Pembunuh",
       "col": 16.5,
       "row": 15.5,
-      "speed": 2.15,
+      "speed": 1.05,
       "waypoints": [
         [
           14.5,
@@ -1556,7 +1557,8 @@
           20.5,
           15.5
         ]
-      ]
+      ],
+      "passive": true
     },
     {
       "id": "E5-3",
@@ -1564,7 +1566,7 @@
       "name": "Pelindung Dalang",
       "col": 12.5,
       "row": 11.5,
-      "speed": 2.25,
+      "speed": 1.05,
       "waypoints": [
         [
           9.5,
@@ -1574,7 +1576,8 @@
           15.5,
           11.5
         ]
-      ]
+      ],
+      "passive": true
     }
   ],
   "showdown": {

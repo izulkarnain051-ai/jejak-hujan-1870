@@ -245,6 +245,37 @@ export class AssetManager {
         tone(587.33, 587.33, 0.24, 'triangle', 0.1, 0.28);
         tone(783.99, 783.99, 0.65, 'sine', 0.12, 0.42);
         break;
+      case 'whistle': {
+        // 1870 Victorian brass police pea-whistle trill
+        const osc1 = this.audioCtx.createOscillator();
+        const osc2 = this.audioCtx.createOscillator();
+        const lfo = this.audioCtx.createOscillator();
+        const lfoGain = this.audioCtx.createGain();
+        const master = this.audioCtx.createGain();
+        osc1.type = 'sine'; osc1.frequency.setValueAtTime(2650, now);
+        osc2.type = 'triangle'; osc2.frequency.setValueAtTime(2920, now);
+        lfo.type = 'sine'; lfo.frequency.setValueAtTime(28, now);
+        lfoGain.gain.setValueAtTime(110, now);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc1.frequency);
+        lfoGain.connect(osc2.frequency);
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.linearRampToValueAtTime(0.085, now + 0.03);
+        master.gain.setValueAtTime(0.08, now + 0.52);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+        osc1.connect(master); osc2.connect(master); master.connect(this.audioCtx.destination);
+        osc1.start(now); osc2.start(now); lfo.start(now);
+        osc1.stop(now + 0.72); osc2.stop(now + 0.72); lfo.stop(now + 0.72);
+        break;
+      }
+      case 'arrest':
+        // Metallic handcuff snap + brass authority chord
+        tone(1480, 420, 0.06, 'square', 0.07, 0);
+        tone(1120, 320, 0.07, 'square', 0.07, 0.08);
+        tone(293.66, 293.66, 0.28, 'triangle', 0.09, 0.16);
+        tone(440, 440, 0.35, 'triangle', 0.09, 0.22);
+        tone(587.33, 587.33, 0.48, 'sine', 0.1, 0.28);
+        break;
       default:
         break;
     }
@@ -278,7 +309,7 @@ export class AssetManager {
     }
 
     if (sheet && map) {
-      const rect = map[emotion] || map.calm;
+      const rect = map[emotion] || ((emotion === 'police' || emotion === 'evil') ? map.shocked : null) || map.calm;
       if (rect) {
         ctx.drawImage(sheet, rect.x, rect.y, rect.w, rect.h, 0, 0, canvas.width, canvas.height);
         return;

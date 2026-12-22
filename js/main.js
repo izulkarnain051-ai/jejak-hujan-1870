@@ -62,7 +62,9 @@ class JejakHujanApp {
       onSceneChange: (room) => this.handleSceneChange(room),
       onNearestChange: (item) => this.updateActionPrompt(item),
       onPlayerHurt: (hpLeft, attackerName) => this.handlePlayerHurt(hpLeft, attackerName),
-      onEnemyStun: (count) => this.showToast(`⚡ ${count} penyerang dipengsankan dengan Silau Lentera!`)
+      onEnemyStun: (count) => this.showToast(`⚡ ${count} penjenayah dipengsankan dengan Silau Lentera!`),
+      onPoliceCapture: (killer) => this.handlePoliceCapture(killer),
+      onKillerArrested: (caseData) => this.handleKillerArrested(caseData)
     });
 
     this._bindKeyboard();
@@ -154,6 +156,8 @@ class JejakHujanApp {
         if (!this.engine.locked) { this.assets.unlockAudio(); this.player.triggerDodge(); }
       } else if (e.code === 'KeyF') {
         if (!this.engine.locked) { this.assets.unlockAudio(); this.player.triggerFlare(this.engine); }
+      } else if (e.code === 'KeyP') {
+        if (!this.engine.locked) { this.assets.unlockAudio(); this.handleCallPolice(); }
       } else if (e.code === 'Escape') {
         this.closeAllModals();
         this.dialogue.close();
@@ -182,6 +186,8 @@ class JejakHujanApp {
         if (!this.engine.interactNearest()) this.showToast('Hampiri bukti, pintu bercahaya, atau watak.');
       });
     }
+    const pBtn = document.getElementById('btn-call-police');
+    if (pBtn) pBtn.addEventListener('click', () => { this.assets.unlockAudio(); if (!this.engine.locked) this.handleCallPolice(); });
     const dBtn = document.getElementById('btn-dodge');
     if (dBtn) dBtn.addEventListener('click', () => { this.assets.unlockAudio(); if (!this.engine.locked) this.player.triggerDodge(); });
     const fBtn = document.getElementById('btn-flare');
@@ -298,6 +304,10 @@ class JejakHujanApp {
     this.engine.loadCase(data);
     this.dialogue.setCase(data);
     document.getElementById('btn-exit-room').classList.add('hidden');
+    const cb = document.getElementById('chase-banner');
+    if (cb) { cb.classList.add('hidden'); cb.classList.remove('police-enroute'); }
+    const pb = document.getElementById('btn-call-police');
+    if (pb) pb.classList.remove('police-ready');
     this.refreshHud();
     if (showIntro) this.openIntroBanner();
   }
@@ -499,7 +509,26 @@ class JejakHujanApp {
 
     if (isCorrect) {
       this.dialogue.close();
-      this.startKillerShowdown(data);
+      this.engine.locked = false;
+      this.engine.exposeKiller(data);
+      this.assets.playSfx('alibi_break');
+      const cb = document.getElementById('chase-banner');
+      if (cb) {
+        cb.innerHTML = `⚠ ${sol.killerName.toUpperCase()} TERBONGKAR! <button id="btn-banner-police" type="button" class="banner-police-btn">📣 PANGGIL POLIS [P]</button>`;
+        cb.classList.remove('hidden', 'police-enroute');
+        const bp = document.getElementById('btn-banner-police');
+        if (bp) bp.addEventListener('click', () => { this.assets.unlockAudio(); this.handleCallPolice(); });
+      }
+      const pb = document.getElementById('btn-call-police');
+      if (pb) pb.classList.add('police-ready');
+      this.dialogue.showNarration(
+        `${sol.killerName.toUpperCase()} (PENJENAYAH!)`,
+        `VILLAIN-${sol.killerId}`,
+        `"Cis! Kau membongkar penyamaranku! Jangan harap aku menyerah dengan mudah!" — Tekan [P] atau butang PANGGIL POLIS untuk memberkasnya!`,
+        false,
+        'evil'
+      );
+      this.showToast(`⚠ ${sol.killerName} bertukar menjadi penjenayah! Tekan [P] untuk PANGGIL POLIS!`);
     } else {
       this.assets.playSfx('penalty');
       const left = this.storage.loseStar(this.currentCaseId);
@@ -511,6 +540,69 @@ class JejakHujanApp {
         this.dialogue.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Bukti atau suspek itu tidak menepati fakta sebenar... Semak kembali bukti pemutus!', false, 'nervous');
       }
     }
+  }
+
+  handleCallPolice() {
+    const status = this.engine.callPoliceBackup();
+    const cb = document.getElementById('chase-banner');
+    const pb = document.getElementById('btn-call-police');
+    if (status === 'no_target') {
+      this.showToast('Belum ada suspek didakwa! Siasat bukti & tekan [TUDUH PEMBUNUH] dahulu.');
+      this.dialogue.showNarration(
+        'KONSTABEL MILLER',
+        'NPC-03',
+        'Saya sentiasa bersedia, Detektif Armand. Kumpulkan bukti dan dakwa suspek yang sebenar dahulu sebelum meniup wisel polis!',
+        false,
+        'calm'
+      );
+      return;
+    }
+    if (status === 'already_called') {
+      this.showToast('Polis sudah dalam perjalanan menangkap penjenayah!');
+      return;
+    }
+    // Dispatched!
+    this.player.triggerState('accuse', 0.85);
+    if (pb) pb.classList.remove('police-ready');
+    if (cb) {
+      cb.textContent = '📣 Wisel ditiup! Konstabel Miller & Inspektor Garret sedang mengejar penjenayah...';
+      cb.classList.remove('hidden');
+      cb.classList.add('police-enroute');
+    }
+    this.dialogue.showNarration(
+      'DETEKTIF ARMAND',
+      'PLAYER',
+      'WISEL POLIS DITIUP! "Konstabel Miller! Tangkap penjenayah itu sekarang!"',
+      false,
+      'whistle'
+    );
+    this.showToast('📣 Polis sedang bergegas ke lokasi untuk memberkas penjenayah!');
+  }
+
+  handlePoliceCapture(killer) {
+    const cb = document.getElementById('chase-banner');
+    if (cb) {
+      cb.textContent = `✓ ${killer.name.toUpperCase()} BERJAYA DIBERKAS OLEH POLIS!`;
+      cb.classList.remove('hidden');
+      cb.classList.add('police-enroute');
+    }
+    this.dialogue.showNarration(
+      'KONSTABEL MILLER (POLIS)',
+      'NPC-03',
+      `"BERHENTI ATAS NAMA UNDANG-UNDANG 1870! ${killer.name}, tangan anda digari — kes ini ditutup!"`,
+      false,
+      'police'
+    );
+    this.showToast(`✓ ${killer.name} telah diberkas oleh polis!`);
+  }
+
+  handleKillerArrested(caseData) {
+    const cb = document.getElementById('chase-banner');
+    if (cb) { cb.classList.add('hidden'); cb.classList.remove('police-enroute'); }
+    const pb = document.getElementById('btn-call-police');
+    if (pb) pb.classList.remove('police-ready');
+    this.dialogue.close();
+    this._finishCaseSolved(caseData);
   }
 
   // Dramatic Killer Counter-Attack Showdown!

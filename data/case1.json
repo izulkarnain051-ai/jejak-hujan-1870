@@ -880,7 +880,7 @@
     },
     {
       "id": "P-38",
-      "col": 5,
+      "col": 6,
       "row": 20
     },
     {
@@ -960,7 +960,7 @@
     {
       "id": "D1-TELEGRAF",
       "col": 3,
-      "row": 19,
+      "row": 18,
       "interiorId": "telegraph_office",
       "label": "Pejabat Telegraf"
     }
@@ -1774,7 +1774,7 @@
         "col": 5,
         "row": 10,
         "returnCol": 3.5,
-        "returnRow": 20.2
+        "returnRow": 18
       },
       "props": [
         {
@@ -1864,7 +1864,7 @@
       "name": "Penyerang Lorong",
       "col": 8.5,
       "row": 22.0,
-      "speed": 1.65,
+      "speed": 1.05,
       "waypoints": [
         [
           5.5,
@@ -1874,7 +1874,8 @@
           15.5,
           22.0
         ]
-      ]
+      ],
+      "passive": true
     }
   ],
   "showdown": {

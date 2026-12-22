@@ -158,9 +158,30 @@ html, body {
 .bag-item img { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; }
 .bag-empty { color: var(--ink-muted); font-family: var(--font-body); font-style: italic; font-size: 12px; line-height: 1.4; text-align: center; padding: 6px 2px; }
 
+/* ====== Chase & Police Call Banner ====== */
+#chase-banner {
+  position: absolute; top: 52px; left: 50%; transform: translateX(-50%); z-index: 28;
+  padding: 7px 18px; max-width: min(760px, calc(100vw - 24px)); text-align: center;
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.96), rgba(69, 10, 10, 0.98));
+  border: 2px solid #f59e0b; color: #fef3c7;
+  font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.78), 0 0 18px rgba(220, 38, 38, 0.5);
+}
+#chase-banner.police-enroute {
+  background: linear-gradient(180deg, rgba(23, 37, 84, 0.97), rgba(15, 23, 42, 0.98));
+  border-color: #60a5fa; color: #dbeafe;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.78), 0 0 18px rgba(59, 130, 246, 0.55);
+}
+.banner-police-btn {
+  margin-left: 8px; padding: 4px 10px; border: 1.5px solid #93c5fd;
+  background: linear-gradient(180deg, #1d4ed8, #1e3a8a); color: #fff;
+  font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+  cursor: pointer; animation: btnPulse 0.65s ease-in-out infinite alternate;
+}
+
 /* ====== Toast Banner ====== */
 #toast-banner {
-  position: absolute; top: 56px; left: 50%; transform: translate(-50%, -12px); z-index: 30;
+  position: absolute; top: 90px; left: 50%; transform: translate(-50%, -12px); z-index: 30;
   padding: 7px 16px; background: rgba(24,18,13,0.96); border: 1.5px solid var(--brass-bright);
   color: #f6e7c5; font-family: var(--font-type); font-size: 12px;
   opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
@@ -189,6 +210,12 @@ html, body {
   letter-spacing: 0.06em; cursor: pointer; box-shadow: 0 5px 14px rgba(0,0,0,0.65);
 }
 .combat-btn.flare { border-color: #fbbf24; background: rgba(120,66,18,0.6); }
+.combat-btn.police { border-color: #60a5fa; background: rgba(23, 37, 84, 0.82); color: #dbeafe; }
+.combat-btn.police.police-ready {
+  border-color: #93c5fd; background: linear-gradient(180deg, #1d4ed8, #1e3a8a);
+  color: #fff; box-shadow: 0 0 22px rgba(96, 165, 250, 0.85);
+  animation: btnPulse 0.65s ease-in-out infinite alternate;
+}
 .combat-btn:disabled { opacity: 0.48; cursor: not-allowed; }
 .touch-action-btn {
   width: 80px; height: 80px; border-radius: 50%;
@@ -224,7 +251,8 @@ html, body {
   padding: 2px 8px; font-family: var(--font-display); font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
   background: rgba(20,14,10,0.92); border: 1px solid var(--brass); color: var(--brass-bright);
 }
-.emotion-badge.emo-shocked { border-color: #ef4444; background: rgba(127,29,29,0.95); color: #fecaca; }
+.emotion-badge.emo-shocked, .emotion-badge.emo-evil { border-color: #ef4444; background: rgba(127,29,29,0.95); color: #fecaca; }
+.emotion-badge.emo-whistle, .emotion-badge.emo-police { border-color: #60a5fa; background: rgba(23,37,84,0.96); color: #dbeafe; }
 
 .dialogue-content { flex: 1; min-width: 0; }
 .dialogue-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(201,155,73,0.3); }

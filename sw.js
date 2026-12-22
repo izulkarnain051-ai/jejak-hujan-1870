@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jejak-hujan-1870-v4';
+const CACHE_NAME = 'jejak-hujan-1870-v5';
 
 const CORE_ASSETS = [
   './',

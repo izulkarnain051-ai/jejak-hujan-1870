@@ -24,6 +24,10 @@ export class IsometricEngine {
     this.npcRuntime = [];
     this.enemyRuntime = [];
     this.flareWaves = [];
+    this.whistleWaves = [];
+    this.exposedKiller = null;
+    this.policeBackup = [];
+    this.arrestHoldTimer = 0;
 
     this.camX = 0;
     this.camY = 0;
@@ -105,6 +109,24 @@ export class IsometricEngine {
         stunned++;
       }
     }
+    if (this.exposedKiller && this.exposedKiller.state !== 'arrested') {
+      const kdist = Math.hypot(this.exposedKiller.col - col, this.exposedKiller.row - row);
+      if (kdist <= 3.4) {
+        this.exposedKiller.state = 'stunned';
+        this.exposedKiller.stunTimer = 5.0;
+        this.exposedKiller.windupTimer = 0;
+        const dx = this.exposedKiller.col - col;
+        const dy = this.exposedKiller.row - row;
+        const d = Math.hypot(dx, dy) || 1;
+        const kc = this.exposedKiller.col + (dx / d) * 0.6;
+        const kr = this.exposedKiller.row + (dy / d) * 0.6;
+        if (this.isWalkable(kc, kr, 0.22)) {
+          this.exposedKiller.col = kc;
+          this.exposedKiller.row = kr;
+        }
+        stunned++;
+      }
+    }
     if (stunned > 0 && this.callbacks.onEnemyStun) this.callbacks.onEnemyStun(stunned);
   }
 
@@ -129,6 +151,10 @@ export class IsometricEngine {
   loadCase(caseData) {
     this.currentCase = caseData;
     this.activeInterior = null;
+    this.exposedKiller = null;
+    this.policeBackup = [];
+    this.whistleWaves = [];
+    this.arrestHoldTimer = 0;
     this._mountScene(caseData, caseData.spawn, true);
   }
 
@@ -165,6 +191,8 @@ export class IsometricEngine {
     this.activeScene = scene;
     this.ripples = [];
     this.flareWaves = [];
+    this.whistleWaves = [];
+    this.policeBackup = [];
     this.solidBoxes = [];
     for (const p of scene.props || []) {
       const def = this.assets.propsById[p.id];
@@ -364,6 +392,26 @@ export class IsometricEngine {
       const pdy = this.player.row - e.row;
       const pdist = Math.hypot(pdx, pdy);
 
+      if (e.data.passive) {
+        e.state = 'patrol';
+        const wps = e.data.waypoints;
+        if (wps && wps.length >= 2) {
+          const t = wps[e.wpIdx];
+          const dx = t[0] - e.col, dy = t[1] - e.row;
+          const d = Math.hypot(dx, dy);
+          if (d < 0.16) e.wpIdx = (e.wpIdx + 1) % wps.length;
+          else {
+            const step = e.speed * 0.72 * dt;
+            const nc = e.col + (dx / d) * step, nr = e.row + (dy / d) * step;
+            if (this.isWalkable(nc, nr, 0.22)) {
+              e.col = nc; e.row = nr;
+              e.dir = (dx + dy) < 0 ? ((dx - dy) < 0 ? 'NW' : 'NE') : ((dx - dy) < 0 ? 'SW' : 'SE');
+            } else e.wpIdx = (e.wpIdx + 1) % wps.length;
+          }
+        }
+        continue;
+      }
+
       if (e.state === 'windup') {
         e.windupTimer -= dt;
         e.dir = (pdx + pdy) < 0 ? ((pdx - pdy) < 0 ? 'NW' : 'NE') : ((pdx - pdy) < 0 ? 'SW' : 'SE');
@@ -414,6 +462,198 @@ export class IsometricEngine {
     }
   }
 
+  _findWalkableNear(targetCol, targetRow, minDist = 2.6, maxDist = 5.4) {
+    const candidates = [];
+    const mw = this.activeScene.mapWidth, mh = this.activeScene.mapHeight;
+    for (let r = 1; r < mh - 1; r++) {
+      for (let c = 1; c < mw - 1; c++) {
+        const d = Math.hypot(c + 0.5 - targetCol, r + 0.5 - targetRow);
+        if (d >= minDist && d <= maxDist && this.isWalkable(c + 0.5, r + 0.5, 0.26)) {
+          candidates.push({ col: c + 0.5, row: r + 0.5, d });
+        }
+      }
+    }
+    if (candidates.length === 0) return { col: targetCol, row: targetRow };
+    candidates.sort((a, b) => a.d - b.d);
+    return candidates[Math.min(candidates.length - 1, Math.floor(candidates.length * 0.35))];
+  }
+
+  exposeKiller(caseData) {
+    const sol = caseData.solution;
+    const killerId = sol.killerId;
+    let spawnCol = this.player.col + 2.8;
+    let spawnRow = this.player.row;
+
+    const idx = this.npcRuntime.findIndex((rt) => rt.data.id === killerId);
+    if (idx !== -1) {
+      spawnCol = this.npcRuntime[idx].col;
+      spawnRow = this.npcRuntime[idx].row;
+      this.npcRuntime.splice(idx, 1);
+    } else {
+      const spot = this._findWalkableNear(this.player.col, this.player.row, 2.8, 4.8);
+      spawnCol = spot.col;
+      spawnRow = spot.row;
+    }
+
+    const vDef = this.assets.npcsById[`VILLAIN-${killerId}`] || this.assets.npcsById[killerId] || this.assets.npcsById['ENEMY-ASSASSIN'];
+    this.exposedKiller = {
+      killerId,
+      name: sol.killerName,
+      def: vDef,
+      col: spawnCol,
+      row: spawnRow,
+      dir: 'SE',
+      state: 'evade', // evade | lunge_windup | stunned | arrested
+      speed: 1.45,
+      stunTimer: 0,
+      windupTimer: 0,
+      attackCooldown: 2.2,
+      animTime: 0,
+      policeCalled: false
+    };
+    this.policeBackup = [];
+    this.arrestHoldTimer = 0;
+    this.triggerScreenShake(0.24);
+  }
+
+  callPoliceBackup() {
+    this.whistleWaves.push({ col: this.player.col, row: this.player.row, r: 8, maxR: 195, alpha: 0.96 });
+    this.assets.playSfx('whistle');
+    if (!this.exposedKiller || this.exposedKiller.state === 'arrested') return 'no_target';
+    if (this.policeBackup.length > 0) return 'already_called';
+
+    this.exposedKiller.policeCalled = true;
+    const k = this.exposedKiller;
+    const isSmall = this.activeScene.mapWidth <= 14;
+    const s1 = this._findWalkableNear(k.col, k.row, isSmall ? 2.6 : 4.8, isSmall ? 5.2 : 7.8);
+    const s2 = this._findWalkableNear(this.player.col, this.player.row, isSmall ? 2.4 : 4.2, isSmall ? 4.8 : 7.2);
+
+    this.policeBackup = [
+      { id: 'NPC-03', name: 'Konstabel Miller', def: this.assets.npcsById['NPC-03'], col: s1.col, row: s1.row, dir: 'SE', speed: 3.15, animTime: 0 },
+      { id: 'NPC-13', name: 'Inspektor Garret', def: this.assets.npcsById['NPC-13'], col: s2.col, row: s2.row, dir: 'SW', speed: 3.05, animTime: 0.8 }
+    ];
+    return 'dispatched';
+  }
+
+  _updateExposedKiller(dt) {
+    const k = this.exposedKiller;
+    if (!k) return;
+    k.animTime += dt;
+
+    if (k.state === 'arrested') {
+      this.arrestHoldTimer -= dt;
+      if (this.arrestHoldTimer <= 0) {
+        const doneCase = this.currentCase;
+        this.exposedKiller = null;
+        this.policeBackup = [];
+        if (this.callbacks.onKillerArrested) this.callbacks.onKillerArrested(doneCase);
+      }
+      return;
+    }
+
+    if (k.attackCooldown > 0) k.attackCooldown = Math.max(0, k.attackCooldown - dt);
+
+    if (k.state === 'stunned') {
+      k.stunTimer -= dt;
+      if (k.stunTimer <= 0) k.state = 'evade';
+      return;
+    }
+
+    const pdx = this.player.col - k.col;
+    const pdy = this.player.row - k.row;
+    const pdist = Math.hypot(pdx, pdy) || 0.001;
+
+    if (k.state === 'lunge_windup') {
+      k.windupTimer -= dt;
+      k.dir = (pdx + pdy) < 0 ? ((pdx - pdy) < 0 ? 'NW' : 'NE') : ((pdx - pdy) < 0 ? 'SW' : 'SE');
+      if (k.windupTimer <= 0) {
+        if (pdist <= 1.48) {
+          if (this.player.takeDamage(1)) {
+            this.triggerScreenShake(0.28);
+            if (this.callbacks.onPlayerHurt) this.callbacks.onPlayerHurt(this.player.hp, k.name);
+          }
+        }
+        k.attackCooldown = 2.8;
+        k.state = 'evade';
+      }
+      return;
+    }
+
+    // Moderate non-aggressive AI: keep uneasy mid-distance, only slow-windup lunge if cornered close!
+    if (pdist <= 1.45 && k.attackCooldown <= 0) {
+      k.state = 'lunge_windup';
+      k.windupTimer = 0.95;
+      return;
+    }
+
+    let mdx = 0, mdy = 0;
+    if (pdist < 2.3) {
+      mdx = -pdx / pdist;
+      mdy = -pdy / pdist;
+    } else if (pdist > 4.2) {
+      mdx = pdx / pdist * 0.45;
+      mdy = pdy / pdist * 0.45;
+    } else {
+      // Nervous pacing tangent around Armand
+      const tang = Math.sin(k.animTime * 0.9) >= 0 ? 1 : -1;
+      mdx = (-pdy / pdist) * tang * 0.55;
+      mdy = (pdx / pdist) * tang * 0.55;
+    }
+    const len = Math.hypot(mdx, mdy);
+    if (len > 0.05) {
+      const step = k.speed * dt;
+      const nc = k.col + (mdx / len) * step;
+      const nr = k.row + (mdy / len) * step;
+      if (this.isWalkable(nc, k.row, 0.22)) k.col = nc;
+      if (this.isWalkable(k.col, nr, 0.22)) k.row = nr;
+      k.dir = (mdx + mdy) < 0 ? ((mdx - mdy) < 0 ? 'NW' : 'NE') : ((mdx - mdy) < 0 ? 'SW' : 'SE');
+    }
+  }
+
+  _updatePoliceBackup(dt) {
+    const k = this.exposedKiller;
+    if (!k || this.policeBackup.length === 0) return;
+
+    for (const off of this.policeBackup) {
+      off.animTime += dt;
+      if (k.state === 'arrested') continue;
+
+      const dx = k.col - off.col;
+      const dy = k.row - off.row;
+      const d = Math.hypot(dx, dy);
+      if (d <= 1.15) {
+        k.state = 'arrested';
+        k.windupTimer = 0;
+        k.stunTimer = 0;
+        this.arrestHoldTimer = 1.45;
+        this.assets.playSfx('arrest');
+        if (this.callbacks.onPoliceCapture) this.callbacks.onPoliceCapture(k);
+        return;
+      }
+
+      const ux = dx / (d || 1), uy = dy / (d || 1);
+      const step = Math.min(d, off.speed * dt);
+      let moved = false;
+      const nc = off.col + ux * step, nr = off.row + uy * step;
+      if (this.isWalkable(nc, off.row, 0.18)) { off.col = nc; moved = true; }
+      if (this.isWalkable(off.col, nr, 0.18)) { off.row = nr; moved = true; }
+      if (!moved) {
+        // Perpendicular slide around solid obstacle corners
+        for (const [sx, sy] of [[-uy, ux], [uy, -ux]]) {
+          if (this.isWalkable(off.col + sx * step, off.row + sy * step, 0.16)) {
+            off.col += sx * step; off.row += sy * step; moved = true; break;
+          }
+        }
+        if (!moved) {
+          // Final anti-stuck nudge through tight props
+          off.col += ux * step * 0.6;
+          off.row += uy * step * 0.6;
+        }
+      }
+      off.dir = (ux + uy) < 0 ? ((ux - uy) < 0 ? 'NW' : 'NE') : ((ux - uy) < 0 ? 'SW' : 'SE');
+    }
+  }
+
   update(dt) {
     this.time += dt;
     if (!this.activeScene) return;
@@ -435,6 +675,10 @@ export class IsometricEngine {
     this.player.update(dt, this, this.locked || this.fadeDir !== 0);
     this._updateNpcs(dt);
     this._updateEnemies(dt);
+    if (!this.locked && this.fadeDir === 0) {
+      this._updateExposedKiller(dt);
+      this._updatePoliceBackup(dt);
+    }
 
     const targetIso = this.gridToIso(this.player.col, this.player.row);
     const lerp = 1 - Math.exp(-dt * 7.2);
@@ -448,6 +692,11 @@ export class IsometricEngine {
       const f = this.flareWaves[i];
       f.r += dt * 320; f.alpha -= dt * 2.2;
       if (f.alpha <= 0 || f.r >= f.maxR) this.flareWaves.splice(i, 1);
+    }
+    for (let i = this.whistleWaves.length - 1; i >= 0; i--) {
+      const w = this.whistleWaves[i];
+      w.r += dt * 280; w.alpha -= dt * 1.15;
+      if (w.alpha <= 0 || w.r >= w.maxR) this.whistleWaves.splice(i, 1);
     }
 
     for (let i = this.ripples.length - 1; i >= 0; i--) {
@@ -544,8 +793,17 @@ export class IsometricEngine {
       ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, fw.r, fw.r * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // Enemy crimson danger cones / windup rings
+    // Police whistle expanding blue-gold soundwave rings
+    for (const ww of this.whistleWaves) {
+      const iso = this.gridToIso(ww.col, ww.row);
+      ctx.strokeStyle = `rgba(96, 165, 250, ${ww.alpha})`;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, ww.r, ww.r * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // Enemy crimson danger cones / windup rings (skip calm passive watchers!)
     for (const e of this.enemyRuntime) {
+      if (e.data.passive) continue;
       const iso = this.gridToIso(e.col, e.row);
       if (e.state === 'windup') {
         ctx.fillStyle = 'rgba(220, 38, 38, 0.32)';
@@ -561,6 +819,38 @@ export class IsometricEngine {
         ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 18, 9, 0, 0, Math.PI * 2); ctx.stroke();
       }
+    }
+
+    // Exposed killer dramatic crimson/warning ring (or gold capture ring when arrested)
+    if (this.exposedKiller) {
+      const k = this.exposedKiller;
+      const iso = this.gridToIso(k.col, k.row);
+      const pulse = 0.6 + 0.35 * Math.sin(this.time * 6.5);
+      if (k.state === 'arrested') {
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.28)';
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.95)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 26, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (k.state === 'lunge_windup') {
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.38)';
+        ctx.strokeStyle = 'rgba(252, 165, 165, 0.98)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 36, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.fillStyle = `rgba(220, 38, 38, ${0.18 * pulse})`;
+        ctx.strokeStyle = `rgba(248, 113, 113, ${0.88 * pulse})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 22, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+    }
+
+    // Police officer blue-gold rings
+    for (const off of this.policeBackup) {
+      const iso = this.gridToIso(off.col, off.row);
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.22)';
+      ctx.strokeStyle = 'rgba(147, 197, 253, 0.9)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 19, 9.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
 
     const lightSources = [];
@@ -609,6 +899,17 @@ export class IsometricEngine {
     }
     for (const e of this.enemyRuntime) {
       renderList.push({ kind: 'enemy', depth: e.col + e.row, e });
+    }
+    if (this.exposedKiller) {
+      const k = this.exposedKiller;
+      renderList.push({ kind: 'enemy', depth: k.col + k.row, e: k });
+      const kIso = this.gridToIso(k.col, k.row);
+      lightSources.push({ x: kIso.x, y: kIso.y - 6, radius: 72, color: '#f87171', flicker: 0.09 });
+    }
+    for (const off of this.policeBackup) {
+      renderList.push({ kind: 'enemy', depth: off.col + off.row, e: { ...off, state: 'chase' } });
+      const oIso = this.gridToIso(off.col, off.row);
+      lightSources.push({ x: oIso.x, y: oIso.y - 6, radius: 78, color: '#93c5fd', flicker: 0.04 });
     }
     renderList.push({ kind: 'player', depth: this.player.col + this.player.row });
 

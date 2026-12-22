@@ -56,6 +56,9 @@
       <div id="bag-list" class="bag-list"></div>
     </aside>
 
+    <!-- Bar Status Kejar & Panggil Polis -->
+    <div id="chase-banner" class="hidden" role="status" aria-live="polite"></div>
+
     <!-- Notifikasi Toast -->
     <div id="toast-banner" role="status" aria-live="polite"></div>
 
@@ -73,6 +76,7 @@
         <button type="button" class="dp" data-dx="1" data-dy="1" aria-label="Tenggara">↘</button>
       </div>
       <div class="action-cluster">
+        <button id="btn-call-police" class="combat-btn police" type="button" title="Panggil Polis [P]">POLIS [P]</button>
         <button id="btn-dodge" class="combat-btn" type="button" title="Elak [Shift]">ELAK</button>
         <button id="btn-flare" class="combat-btn flare" type="button" title="Silau Lentera [F]">SILAU</button>
         <button id="btn-touch-action" class="touch-action-btn" type="button">SIASAT</button>
@@ -123,7 +127,7 @@
         </div>
         <h1 class="poster-title">JEJAK HUJAN<span>— 1870 —</span></h1>
         <p class="poster-tagline">
-          Lima lokasi jenayah, sepuluh ruang rahsia, penyerang hendap sindiket di lorong gelap, dan satu dalang yang mesti ditangkap hidup-hidup.
+          Lima lokasi jenayah, sepuluh ruang rahsia, suspek yang kelihatan tenang hingga terbongkar belangnya — panggil polis untuk memberkas dalang sebenar!
         </p>
         <div class="poster-meta">
           <span id="title-rank">Penyiasat Baharu • 0 XP</span>
@@ -136,7 +140,7 @@
           <button id="btn-install-pwa" class="poster-btn secondary hidden" type="button">⬇ PASANG APP (PWA)</button>
         </div>
         <div class="poster-hint">
-          <strong>WASD</strong> Gerak • <strong>E</strong> Siasat/Pintu • <strong>Shift</strong> Elak • <strong>F</strong> Silau Lentera
+          <strong>WASD</strong> Gerak • <strong>E</strong> Siasat/Pintu • <strong>Shift</strong> Elak • <strong>F</strong> Silau Lentera • <strong>P</strong> Panggil Polis
         </div>
       </div>
     </div>

@@ -3,7 +3,10 @@
 const EMOTION_LABELS = {
   calm: 'TENANG',
   nervous: 'GELISAH',
-  shocked: 'TERKEJUT'
+  shocked: 'TERKEJUT',
+  whistle: 'WISEL POLIS',
+  police: 'ARAHAN POLIS',
+  evil: 'TERBONGKAR'
 };
 
 export class DialogueSystem {
@@ -96,7 +99,7 @@ export class DialogueSystem {
     const meta = this.assets.npcsById[npc.id];
     const roleTag = npc.isSuspect ? ' (Suspek)' : (npc.cost ? ' (Informan)' : '');
     this.elSpeaker.textContent = `${meta ? meta.name : npc.label}${roleTag}`;
-    this._setPortrait(npc.id, npc.isSuspect ? 'nervous' : 'calm');
+    this._setPortrait(npc.id, 'calm');
 
     this.btnAsk.disabled = false;
     this.btnShow.disabled = !npc.isSuspect && !npc.showResponses;

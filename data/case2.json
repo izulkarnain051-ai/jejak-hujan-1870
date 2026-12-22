@@ -1617,7 +1617,7 @@
       "name": "Penyeludup Dermaga",
       "col": 14.5,
       "row": 19.5,
-      "speed": 1.75,
+      "speed": 1.05,
       "waypoints": [
         [
           11.0,
@@ -1627,7 +1627,8 @@
           17.5,
           19.5
         ]
-      ]
+      ],
+      "passive": true
     },
     {
       "id": "E2-2",
@@ -1635,7 +1636,7 @@
       "name": "Pengintip Kabus",
       "col": 6.0,
       "row": 9.5,
-      "speed": 1.95,
+      "speed": 1.05,
       "waypoints": [
         [
           4.5,
@@ -1645,7 +1646,8 @@
           12.5,
           9.5
         ]
-      ]
+      ],
+      "passive": true
     }
   ],
   "showdown": {

@@ -125,6 +125,12 @@
         "y": 0,
         "w": 160,
         "h": 160
+      },
+      "whistle": {
+        "x": 480,
+        "y": 0,
+        "w": 160,
+        "h": 160
       }
     }
   },
@@ -150,19 +156,19 @@
       "visual": "Gaun gelap merah hati, selendang bulu, memegang kipas lipat. Berdiri gelisah dekat kaki lima.",
       "portraits": {
         "calm": {
-          "x": 480,
-          "y": 0,
-          "w": 160,
-          "h": 160
-        },
-        "nervous": {
           "x": 640,
           "y": 0,
           "w": 160,
           "h": 160
         },
-        "shocked": {
+        "nervous": {
           "x": 800,
+          "y": 0,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 960,
           "y": 0,
           "w": 160,
           "h": 160
@@ -181,19 +187,19 @@
       "visual": "Apron kulit coklat, misai tebal, memegang kunci besi. Mengaku mengunci kedai lebih awal.",
       "portraits": {
         "calm": {
-          "x": 960,
-          "y": 0,
-          "w": 160,
-          "h": 160
-        },
-        "nervous": {
           "x": 1120,
           "y": 0,
           "w": 160,
           "h": 160
         },
-        "shocked": {
+        "nervous": {
           "x": 1280,
+          "y": 0,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1440,
           "y": 0,
           "w": 160,
           "h": 160
@@ -216,19 +222,19 @@
       "visual": "Pakaian seragam biru gelap, topi kaledar tinggi 1870, wisel perak. Mengawal pita jenayah.",
       "portraits": {
         "calm": {
-          "x": 1440,
+          "x": 1600,
           "y": 0,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 0,
-          "y": 160,
+          "x": 1760,
+          "y": 0,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 160,
+          "x": 0,
           "y": 160,
           "w": 160,
           "h": 160
@@ -251,19 +257,19 @@
       "visual": "Kot hitam panjang, beg kulit perubatan, kaca mata bulat. Memberi masa kematian mangsa.",
       "portraits": {
         "calm": {
-          "x": 320,
+          "x": 160,
           "y": 160,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 480,
+          "x": 320,
           "y": 160,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 640,
+          "x": 480,
           "y": 160,
           "w": 160,
           "h": 160
@@ -282,19 +288,19 @@
       "visual": "Tubuh tegap, apron arang, memegang penyepit bara. Mendengar jeritan dari arah lorong.",
       "portraits": {
         "calm": {
-          "x": 800,
+          "x": 640,
           "y": 160,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 960,
+          "x": 800,
           "y": 160,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 1120,
+          "x": 960,
           "y": 160,
           "w": 160,
           "h": 160
@@ -313,20 +319,20 @@
       "visual": "Topi jerami lusuh, bakul bunga mawar layu. Mengutip resit yang jatuh berhampiran parit.",
       "portraits": {
         "calm": {
-          "x": 1280,
+          "x": 1120,
           "y": 160,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 1440,
+          "x": 1280,
           "y": 160,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 0,
-          "y": 320,
+          "x": 1440,
+          "y": 160,
           "w": 160,
           "h": 160
         }
@@ -344,19 +350,19 @@
       "visual": "Kot tebal berbulu, topi tinggi, cemeti kulit. Menyimpan rekod penumpang malam kejadian.",
       "portraits": {
         "calm": {
-          "x": 160,
-          "y": 320,
+          "x": 1600,
+          "y": 160,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 320,
-          "y": 320,
+          "x": 1760,
+          "y": 160,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 480,
+          "x": 0,
           "y": 320,
           "w": 160,
           "h": 160
@@ -376,19 +382,19 @@
       "visual": "Terbaring berhampiran kereta kuda, jam poket pecah. (Mayat statik / tiada animasi).",
       "portraits": {
         "calm": {
-          "x": 640,
+          "x": 160,
           "y": 320,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 800,
+          "x": 320,
           "y": 320,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 960,
+          "x": 480,
           "y": 320,
           "w": 160,
           "h": 160
@@ -408,19 +414,19 @@
       "visual": "Jaket tentera laut biru tua, paip tembakau, parut pipi kiri. Berjalan mundar-mandir.",
       "portraits": {
         "calm": {
-          "x": 1120,
+          "x": 640,
           "y": 320,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 1280,
+          "x": 800,
           "y": 320,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 1440,
+          "x": 960,
           "y": 320,
           "w": 160,
           "h": 160
@@ -439,20 +445,20 @@
       "visual": "Blaus putih berkolar tinggi, cermin mata nipis, buku log pelabuhan. Amat teliti pada masa.",
       "portraits": {
         "calm": {
-          "x": 0,
-          "y": 480,
+          "x": 1120,
+          "y": 320,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 160,
-          "y": 480,
+          "x": 1280,
+          "y": 320,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 320,
-          "y": 480,
+          "x": 1440,
+          "y": 320,
           "w": 160,
           "h": 160
         }
@@ -470,19 +476,19 @@
       "visual": "Baju belang kusut, topi kait kelabu, tangan berdaki minyak. Mengangkat kotak kargo.",
       "portraits": {
         "calm": {
-          "x": 480,
-          "y": 480,
+          "x": 1600,
+          "y": 320,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 640,
-          "y": 480,
+          "x": 1760,
+          "y": 320,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 800,
+          "x": 0,
           "y": 480,
           "w": 160,
           "h": 160
@@ -501,19 +507,19 @@
       "visual": "Selendang batik gelap, timbangan tembaga kecil. Menjadi saksi bau bahan kimia pelik.",
       "portraits": {
         "calm": {
-          "x": 960,
+          "x": 160,
           "y": 480,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 1120,
+          "x": 320,
           "y": 480,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 1280,
+          "x": 480,
           "y": 480,
           "w": 160,
           "h": 160
@@ -532,20 +538,20 @@
       "visual": "Kot hujan berkilat, payung hitam besar. Memberi izin masuk ke gudang berkunci.",
       "portraits": {
         "calm": {
-          "x": 1440,
+          "x": 640,
           "y": 480,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 0,
-          "y": 640,
+          "x": 800,
+          "y": 480,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 160,
-          "y": 640,
+          "x": 960,
+          "y": 480,
           "w": 160,
           "h": 160
         }
@@ -566,20 +572,20 @@
       "visual": "Topi flat kecil, seluar paras lutut, beg kanvas. Menjual maklumat gosip dengan syiling.",
       "portraits": {
         "calm": {
-          "x": 320,
-          "y": 640,
+          "x": 1120,
+          "y": 480,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 480,
-          "y": 640,
+          "x": 1280,
+          "y": 480,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 640,
-          "y": 640,
+          "x": 1440,
+          "y": 480,
           "w": 160,
           "h": 160
         }
@@ -597,19 +603,19 @@
       "visual": "Gaun kembang ungu gelap, kalung mutiara, payung renda. Angkuh semasa disoal siasat.",
       "portraits": {
         "calm": {
-          "x": 800,
-          "y": 640,
+          "x": 1600,
+          "y": 480,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 960,
-          "y": 640,
+          "x": 1760,
+          "y": 480,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 1120,
+          "x": 0,
           "y": 640,
           "w": 160,
           "h": 160
@@ -628,20 +634,20 @@
       "visual": "Tuksedo hitam rapi, sarung tangan putih, dulang perak. Sentiasa memegang botol wain.",
       "portraits": {
         "calm": {
-          "x": 1280,
+          "x": 160,
           "y": 640,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 1440,
+          "x": 320,
           "y": 640,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 0,
-          "y": 800,
+          "x": 480,
+          "y": 640,
           "w": 160,
           "h": 160
         }
@@ -659,20 +665,20 @@
       "visual": "Kot tweed coklat, tongkat berkepala perak, rambut beruban. Membaca nota di lobi.",
       "portraits": {
         "calm": {
-          "x": 160,
-          "y": 800,
+          "x": 640,
+          "y": 640,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 320,
-          "y": 800,
+          "x": 800,
+          "y": 640,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 480,
-          "y": 800,
+          "x": 960,
+          "y": 640,
           "w": 160,
           "h": 160
         }
@@ -690,20 +696,20 @@
       "visual": "Sanggul kemas, rantai kunci tembaga besar di pinggang. Memberi salinan daftar tetamu.",
       "portraits": {
         "calm": {
-          "x": 640,
-          "y": 800,
+          "x": 1120,
+          "y": 640,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 800,
-          "y": 800,
+          "x": 1280,
+          "y": 640,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 960,
-          "y": 800,
+          "x": 1440,
+          "y": 640,
           "w": 160,
           "h": 160
         }
@@ -721,19 +727,19 @@
       "visual": "Gogal tembaga di dahi, baju kerja kelabu hitam, sepana besi. Berpeluh dekat dandang.",
       "portraits": {
         "calm": {
-          "x": 1120,
-          "y": 800,
+          "x": 1600,
+          "y": 640,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 1280,
-          "y": 800,
+          "x": 1760,
+          "y": 640,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 1440,
+          "x": 0,
           "y": 800,
           "w": 160,
           "h": 160
@@ -752,20 +758,20 @@
       "visual": "Kot makmal panjang bernoda asid, rambut diikat rapi, botol reagen. Tenang dan dingin.",
       "portraits": {
         "calm": {
-          "x": 0,
-          "y": 960,
+          "x": 160,
+          "y": 800,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 160,
-          "y": 960,
+          "x": 320,
+          "y": 800,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 320,
-          "y": 960,
+          "x": 480,
+          "y": 800,
           "w": 160,
           "h": 160
         }
@@ -783,20 +789,20 @@
       "visual": "Topi sutera tinggi, cerut tebal, kot bulu hitam. Marah apabila disoal tentang hutang.",
       "portraits": {
         "calm": {
-          "x": 480,
-          "y": 960,
+          "x": 640,
+          "y": 800,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 640,
-          "y": 960,
+          "x": 800,
+          "y": 800,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 800,
-          "y": 960,
+          "x": 960,
+          "y": 800,
           "w": 160,
           "h": 160
         }
@@ -814,20 +820,20 @@
       "visual": "Kot tebal kelabu, lampu suluh minyak, kayu belantan. Menjaga pintu pagar utama.",
       "portraits": {
         "calm": {
-          "x": 960,
-          "y": 960,
+          "x": 1120,
+          "y": 800,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 1120,
-          "y": 960,
+          "x": 1280,
+          "y": 800,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 1280,
-          "y": 960,
+          "x": 1440,
+          "y": 800,
           "w": 160,
           "h": 160
         }
@@ -845,20 +851,20 @@
       "visual": "Jubah hitam panjang, kolar putih, salib kayu. Berdiri di hadapan pintu gereja berkabus.",
       "portraits": {
         "calm": {
-          "x": 1440,
-          "y": 960,
+          "x": 1600,
+          "y": 800,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 0,
-          "y": 1120,
+          "x": 1760,
+          "y": 800,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 160,
-          "y": 1120,
+          "x": 0,
+          "y": 960,
           "w": 160,
           "h": 160
         }
@@ -876,20 +882,20 @@
       "visual": "Kot kulit gelap, sarung tangan bedah merah tua, topi bowler. Muncul di tepi kripta.",
       "portraits": {
         "calm": {
-          "x": 320,
-          "y": 1120,
+          "x": 160,
+          "y": 960,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 480,
-          "y": 1120,
+          "x": 320,
+          "y": 960,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 640,
-          "y": 1120,
+          "x": 480,
+          "y": 960,
           "w": 160,
           "h": 160
         }
@@ -907,20 +913,20 @@
       "visual": "Topi lusuh, penyodok besi berlumpur, lentera minyak kecil. Saksi pergerakan tengah malam.",
       "portraits": {
         "calm": {
-          "x": 800,
-          "y": 1120,
+          "x": 640,
+          "y": 960,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 960,
-          "y": 1120,
+          "x": 800,
+          "y": 960,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 1120,
-          "y": 1120,
+          "x": 960,
+          "y": 960,
           "w": 160,
           "h": 160
         }
@@ -939,20 +945,20 @@
       "visual": "Kot koyak di siku, memainkan biola perlahan untuk membina suasana noir.",
       "portraits": {
         "calm": {
-          "x": 1280,
-          "y": 1120,
+          "x": 1120,
+          "y": 960,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 1440,
-          "y": 1120,
+          "x": 1280,
+          "y": 960,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 0,
-          "y": 1280,
+          "x": 1440,
+          "y": 960,
           "w": 160,
           "h": 160
         }
@@ -972,20 +978,20 @@
       "visual": "Berjalan perlahan melintasi skrin setiap 20 saat, menambah kedalaman hidup bandar.",
       "portraits": {
         "calm": {
-          "x": 160,
-          "y": 1280,
+          "x": 1600,
+          "y": 960,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 320,
-          "y": 1280,
+          "x": 1760,
+          "y": 960,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 480,
-          "y": 1280,
+          "x": 0,
+          "y": 1120,
           "w": 160,
           "h": 160
         }
@@ -1005,20 +1011,20 @@
       "visual": "Duduk mencangkung dengan kotak kayu & berus. Mengingat jenis kasut suspek.",
       "portraits": {
         "calm": {
-          "x": 640,
-          "y": 1280,
+          "x": 160,
+          "y": 1120,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 800,
-          "y": 1280,
+          "x": 320,
+          "y": 1120,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 960,
-          "y": 1280,
+          "x": 480,
+          "y": 1120,
           "w": 160,
           "h": 160
         }
@@ -1037,20 +1043,20 @@
       "visual": "Membawa galah penyala panjang untuk menghidupkan lampu jalanan ketika senja.",
       "portraits": {
         "calm": {
-          "x": 1120,
-          "y": 1280,
+          "x": 640,
+          "y": 1120,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 1280,
-          "y": 1280,
+          "x": 800,
+          "y": 1120,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 1440,
-          "y": 1280,
+          "x": 960,
+          "y": 1120,
           "w": 160,
           "h": 160
         }
@@ -1073,20 +1079,20 @@
       "visual": "Siluet gelap yang muncul sekilas di sudut peta sebelum menghilang ke dalam kabus.",
       "portraits": {
         "calm": {
-          "x": 0,
-          "y": 1440,
+          "x": 1120,
+          "y": 1120,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 160,
-          "y": 1440,
+          "x": 1280,
+          "y": 1120,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 320,
-          "y": 1440,
+          "x": 1440,
+          "y": 1120,
           "w": 160,
           "h": 160
         }
@@ -1106,20 +1112,20 @@
       "visual": "Penyerang bertopeng dengan kayu/linggis besi.",
       "portraits": {
         "calm": {
-          "x": 480,
-          "y": 1440,
+          "x": 1600,
+          "y": 1120,
           "w": 160,
           "h": 160
         },
         "nervous": {
-          "x": 480,
-          "y": 1440,
+          "x": 1760,
+          "y": 1120,
           "w": 160,
           "h": 160
         },
         "shocked": {
-          "x": 640,
-          "y": 1440,
+          "x": 0,
+          "y": 1280,
           "w": 160,
           "h": 160
         }
@@ -1140,7 +1146,142 @@
       "visual": "Pembunuh berjubah hitam bertudung dengan pisau belati.",
       "portraits": {
         "calm": {
+          "x": 160,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 320,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 480,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-02",
+      "name": "Kassim Vance (Terbongkar)",
+      "role": "Penjenayah Terbongkar (Pisau Lipat Berdarah)",
+      "rowIndex": 32,
+      "static": false,
+      "portraits": {
+        "calm": {
+          "x": 640,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
           "x": 800,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 960,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-10",
+      "name": "Evelyn Cross (Terbongkar)",
+      "role": "Penjenayah Terbongkar (Pisau Bedah)",
+      "rowIndex": 33,
+      "static": false,
+      "portraits": {
+        "calm": {
+          "x": 1120,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1280,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1440,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-16",
+      "name": "Julian Graves (Terbongkar)",
+      "role": "Penjenayah Terbongkar (Botol Wain Beracun)",
+      "rowIndex": 34,
+      "static": false,
+      "portraits": {
+        "calm": {
+          "x": 1600,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1760,
+          "y": 1280,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 0,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-20",
+      "name": "Hana Takahashi (Terbongkar)",
+      "role": "Penjenayah Terbongkar (Sepana Berdarah)",
+      "rowIndex": 35,
+      "static": false,
+      "portraits": {
+        "calm": {
+          "x": 160,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 320,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 480,
+          "y": 1440,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-24",
+      "name": "Dr. Victor Moreau (Terbongkar)",
+      "role": "Penjenayah Terbongkar (Pisau Bedah)",
+      "rowIndex": 36,
+      "static": false,
+      "portraits": {
+        "calm": {
+          "x": 640,
           "y": 1440,
           "w": 160,
           "h": 160
