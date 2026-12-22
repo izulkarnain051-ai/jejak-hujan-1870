@@ -47,8 +47,12 @@ export class IsometricEngine {
     this.talkingNpcId = null;
 
     this.rainDrops = [];
+    this.rainSplashes = [];
+    this.droplets = [];
     this.ripples = [];
     this.fogPuffs = [];
+    this.lightningAlpha = 0;
+    this.lightningTimer = 9 + Math.random() * 14;
     this.shadowState = { visible: true, timer: 4.5 };
     this.nearestInteractable = null;
 
@@ -59,13 +63,27 @@ export class IsometricEngine {
 
   _initWeather() {
     this.rainDrops = [];
-    for (let i = 0; i < 180; i++) {
-      this.rainDrops.push({ x: Math.random() * 1600, y: Math.random() * 960, len: 11 + Math.random() * 16, speed: 520 + Math.random() * 240 });
+    for (let i = 0; i < 240; i++) {
+      const layer = i < 110 ? 0 : (i < 195 ? 1 : 2); // 0: far mist, 1: mid, 2: close fast streak
+      this.rainDrops.push({
+        x: Math.random() * 1800,
+        y: Math.random() * 1000,
+        layer,
+        len: layer === 0 ? (8 + Math.random() * 8) : (layer === 1 ? (14 + Math.random() * 12) : (22 + Math.random() * 16)),
+        speed: layer === 0 ? (390 + Math.random() * 90) : (layer === 1 ? (560 + Math.random() * 140) : (780 + Math.random() * 180)),
+        alpha: layer === 0 ? 0.14 : (layer === 1 ? 0.25 : 0.36)
+      });
     }
+    this.rainSplashes = [];
+    this.droplets = [];
     this.fogPuffs = [];
     for (let i = 0; i < 14; i++) {
-      this.fogPuffs.push({ x: Math.random() * 1600, y: Math.random() * 900, r: 95 + Math.random() * 130, vx: 14 + Math.random() * 18, alpha: 0.08 + Math.random() * 0.1 });
+      this.fogPuffs.push({ x: Math.random() * 1600, y: Math.random() * 900, r: 95 + Math.random() * 130, vx: 12 + Math.random() * 15, alpha: 0.08 + Math.random() * 0.09 });
     }
+  }
+
+  onSenseTriggered() {
+    this.flareWaves.push({ col: this.player.col, row: this.player.row, r: 10, maxR: 260, alpha: 0.85 });
   }
 
   _bindEvents() {
@@ -190,17 +208,19 @@ export class IsometricEngine {
   _mountScene(scene, spawn, resetHp) {
     this.activeScene = scene;
     this.ripples = [];
+    this.droplets = [];
     this.flareWaves = [];
     this.whistleWaves = [];
     this.policeBackup = [];
     this.solidBoxes = [];
     for (const p of scene.props || []) {
+      if (p.elevY) continue; // Tabletop & wall-mounted props never block walking!
       const def = this.assets.propsById[p.id];
       if (def && def.solid) {
         this.solidBoxes.push({
           id: p.id,
-          minC: p.col + 0.08, maxC: p.col + def.gridW - 0.08,
-          minR: p.row + 0.08, maxR: p.row + def.gridH - 0.08
+          minC: p.col - 0.02, maxC: p.col + def.gridW + 0.02,
+          minR: p.row - 0.02, maxR: p.row + def.gridH + 0.02
         });
       }
     }
@@ -209,17 +229,17 @@ export class IsometricEngine {
       data: npc,
       def: this.assets.npcsById[npc.id],
       col: npc.col, row: npc.row, dir: 'SE', wpIdx: 0,
-      pauseTimer: 1.0 + Math.random() * 2.2,
+      pauseTimer: 1.2 + Math.random() * 2.5,
       moving: false, animTime: Math.random() * 4,
-      speed: npc.transit ? 1.55 : 1.05
+      speed: npc.transit ? 1.15 : 0.88
     }));
 
     this.enemyRuntime = (scene.enemies || []).map((e) => ({
       data: e,
       def: this.assets.npcsById[e.type],
       col: e.col, row: e.row, dir: 'SE', wpIdx: 0,
-      state: 'patrol', // patrol | chase | windup | stunned
-      speed: e.speed || 1.75,
+      state: 'patrol', // patrol | alert | windup | stunned
+      speed: e.speed || 1.12,
       windupTimer: 0, stunTimer: 0, cooldown: 0, animTime: Math.random() * 4
     }));
 
@@ -258,9 +278,26 @@ export class IsometricEngine {
     return true;
   }
 
-  spawnRipple(col, row, isBlood = false) {
-    if (this.ripples.length > 28 || Math.random() > 0.26) return;
-    this.ripples.push({ col, row, r: 2, maxR: 15, alpha: 0.78, isBlood });
+  spawnRipple(col, row, isBlood = false, maxR = 16) {
+    if (this.ripples.length > 42) this.ripples.shift();
+    this.ripples.push({ col, row, r: 1.5, maxR, alpha: 0.82, isBlood });
+  }
+
+  spawnPuddleSplash(col, row, isBlood = false) {
+    this.spawnRipple(col, row, isBlood, 18);
+    this.spawnRipple(col + (Math.random() - 0.5) * 0.12, row + (Math.random() - 0.5) * 0.12, isBlood, 12);
+    for (let i = 0; i < 6; i++) {
+      if (this.droplets.length > 60) break;
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 22 + Math.random() * 28;
+      this.droplets.push({
+        col, row, z: 2,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd * 0.5,
+        vz: 42 + Math.random() * 30,
+        ox: 0, oy: 0, life: 0.42, isBlood
+      });
+    }
   }
 
   getInteractables() {
@@ -392,7 +429,38 @@ export class IsometricEngine {
       const pdy = this.player.row - e.row;
       const pdist = Math.hypot(pdx, pdy);
 
-      if (e.data.passive) {
+      if (e.data.suspicious) {
+        if (e.state === 'windup') {
+          e.windupTimer -= dt;
+          e.dir = (pdx + pdy) < 0 ? ((pdx - pdy) < 0 ? 'NW' : 'NE') : ((pdx - pdy) < 0 ? 'SW' : 'SE');
+          if (e.windupTimer <= 0) {
+            if (pdist <= 1.45) {
+              if (this.player.takeDamage(1)) {
+                this.triggerScreenShake(0.28);
+                if (this.callbacks.onPlayerHurt) this.callbacks.onPlayerHurt(this.player.hp, e.data.name);
+              }
+            }
+            e.cooldown = 2.6;
+            e.state = 'patrol';
+          }
+          continue;
+        }
+        if (pdist <= 2.3 && e.cooldown <= 0) {
+          e.state = 'alert';
+          if (pdist <= 1.32) {
+            e.state = 'windup';
+            e.windupTimer = 1.05;
+          } else {
+            const step = e.speed * 0.92 * dt;
+            const nc = e.col + (pdx / (pdist || 1)) * step;
+            const nr = e.row + (pdy / (pdist || 1)) * step;
+            if (this.isWalkable(nc, e.row, 0.22)) e.col = nc;
+            if (this.isWalkable(e.col, nr, 0.22)) e.row = nr;
+            e.dir = (pdx + pdy) < 0 ? ((pdx - pdy) < 0 ? 'NW' : 'NE') : ((pdx - pdy) < 0 ? 'SW' : 'SE');
+          }
+          continue;
+        }
+        // Calm visible patrol outside 2.3 tiles
         e.state = 'patrol';
         const wps = e.data.waypoints;
         if (wps && wps.length >= 2) {
@@ -402,6 +470,26 @@ export class IsometricEngine {
           if (d < 0.16) e.wpIdx = (e.wpIdx + 1) % wps.length;
           else {
             const step = e.speed * 0.72 * dt;
+            const nc = e.col + (dx / d) * step, nr = e.row + (dy / d) * step;
+            if (this.isWalkable(nc, nr, 0.22)) {
+              e.col = nc; e.row = nr;
+              e.dir = (dx + dy) < 0 ? ((dx - dy) < 0 ? 'NW' : 'NE') : ((dx - dy) < 0 ? 'SW' : 'SE');
+            } else e.wpIdx = (e.wpIdx + 1) % wps.length;
+          }
+        }
+        continue;
+      }
+
+      if (e.data.passive) {
+        e.state = 'patrol';
+        const wps = e.data.waypoints;
+        if (wps && wps.length >= 2) {
+          const t = wps[e.wpIdx];
+          const dx = t[0] - e.col, dy = t[1] - e.row;
+          const d = Math.hypot(dx, dy);
+          if (d < 0.16) e.wpIdx = (e.wpIdx + 1) % wps.length;
+          else {
+            const step = e.speed * 0.65 * dt;
             const nc = e.col + (dx / d) * step, nr = e.row + (dy / d) * step;
             if (this.isWalkable(nc, nr, 0.22)) {
               e.col = nc; e.row = nr;
@@ -681,7 +769,7 @@ export class IsometricEngine {
     }
 
     const targetIso = this.gridToIso(this.player.col, this.player.row);
-    const lerp = 1 - Math.exp(-dt * 7.2);
+    const lerp = 1 - Math.exp(-dt * 6.5);
     this.camX += (targetIso.x - this.camX) * lerp;
     this.camY += ((targetIso.y - 16) - this.camY) * lerp;
 
@@ -701,8 +789,29 @@ export class IsometricEngine {
 
     for (let i = this.ripples.length - 1; i >= 0; i--) {
       const r = this.ripples[i];
-      r.r += dt * 20; r.alpha -= dt * 0.9;
+      r.r += dt * 22; r.alpha -= dt * 0.92;
       if (r.alpha <= 0 || r.r >= r.maxR) this.ripples.splice(i, 1);
+    }
+
+    for (let i = this.droplets.length - 1; i >= 0; i--) {
+      const d = this.droplets[i];
+      d.life -= dt;
+      d.ox += d.vx * dt;
+      d.oy += d.vy * dt;
+      d.z += d.vz * dt;
+      d.vz -= 210 * dt;
+      if (d.z < 0) { d.z = 0; d.life = 0; }
+      if (d.life <= 0) this.droplets.splice(i, 1);
+    }
+
+    // Subtle ambient rain ripples on visible puddles
+    if (!this.activeInterior && Math.random() < dt * 8.0) {
+      const rc = Math.floor(this.player.col + (Math.random() - 0.5) * 14);
+      const rr = Math.floor(this.player.row + (Math.random() - 0.5) * 14);
+      const t = this.getTileAt(rc, rr);
+      if (t && (t.effect === 'ripple' || t.effect === 'blood_ripple')) {
+        this.spawnRipple(rc + 0.25 + Math.random() * 0.5, rr + 0.25 + Math.random() * 0.5, t.effect === 'blood_ripple', 10);
+      }
     }
 
     this.shadowState.timer -= dt;
@@ -714,12 +823,29 @@ export class IsometricEngine {
     if (!this.activeInterior) {
       for (const d of this.rainDrops) {
         d.x -= d.speed * 0.24 * dt; d.y += d.speed * dt;
-        if (d.y > this.viewH + 30 || d.x < -40) { d.x = Math.random() * (this.viewW + 220); d.y = -20 - Math.random() * 140; }
+        if (d.y > this.viewH + 30 || d.x < -40) {
+          if (d.layer === 1 && Math.random() < 0.22 && this.rainSplashes.length < 32) {
+            this.rainSplashes.push({ x: Math.max(0, Math.min(this.viewW, d.x)), y: Math.random() * this.viewH, life: 0.22 });
+          }
+          d.x = Math.random() * (this.viewW + 240);
+          d.y = -20 - Math.random() * 140;
+        }
+      }
+      for (let i = this.rainSplashes.length - 1; i >= 0; i--) {
+        this.rainSplashes[i].life -= dt;
+        if (this.rainSplashes[i].life <= 0) this.rainSplashes.splice(i, 1);
       }
       for (const f of this.fogPuffs) {
         f.x += f.vx * dt;
         if (f.x - f.r > this.viewW) { f.x = -f.r; f.y = Math.random() * this.viewH; }
       }
+      // Subtle occasional Victorian distant thunderbolt flash
+      this.lightningTimer -= dt;
+      if (this.lightningTimer <= 0) {
+        this.lightningAlpha = 0.22;
+        this.lightningTimer = 14 + Math.random() * 18;
+      }
+      if (this.lightningAlpha > 0) this.lightningAlpha = Math.max(0, this.lightningAlpha - dt * 1.4);
     }
   }
 
@@ -750,29 +876,46 @@ export class IsometricEngine {
     const shY = this.shakeTimer > 0 ? (Math.random() - 0.5) * 8 : 0;
 
     ctx.save();
-    ctx.translate(Math.round(this.viewW / 2 + shX), Math.round(this.viewH / 2 + shY));
+    ctx.translate(this.viewW / 2 + shX, this.viewH / 2 + shY);
     ctx.scale(this.zoom, this.zoom);
-    ctx.translate(-Math.round(this.camX), -Math.round(this.camY));
+    ctx.translate(-this.camX, -this.camY);
 
-    // Tiles
+    // Viewport-culled seamless tiles (no Math.round jitter, +0.8px overlap kills hairline seams!)
+    const padX = (this.viewW / (2 * this.zoom)) + TILE_W * 2;
+    const padY = (this.viewH / (2 * this.zoom)) + TILE_H * 4;
     for (let r = 0; r < this.activeScene.mapHeight; r++) {
       for (let c = 0; c < this.activeScene.mapWidth; c++) {
+        const iso = this.gridToIso(c, r);
+        if (Math.abs(iso.x - this.camX) > padX || Math.abs(iso.y - this.camY) > padY) continue;
         const tid = this.activeScene.tiles[r][c];
         const tDef = this.assets.tilesById[tid];
-        const iso = this.gridToIso(c, r);
         if (tileSheet && tDef) {
-          ctx.drawImage(tileSheet, (tDef.index % 6) * SRC_TILE_W, Math.floor(tDef.index / 6) * SRC_TILE_H, SRC_TILE_W, SRC_TILE_H, iso.x - TILE_W / 2, iso.y - (tDef.elevation || 0) * 0.5, TILE_W, 40);
+          ctx.drawImage(
+            tileSheet,
+            (tDef.index % 6) * SRC_TILE_W,
+            Math.floor(tDef.index / 6) * SRC_TILE_H,
+            SRC_TILE_W, SRC_TILE_H,
+            iso.x - TILE_W / 2 - 0.4,
+            iso.y - (tDef.elevation || 0) * 0.5 - 0.4,
+            TILE_W + 0.8, 40.8
+          );
+        }
+        // Subtle live shimmer on wet puddles
+        if (tid === 'TL-03' || tid === 'TL-04') {
+          const shim = 0.08 + 0.08 * Math.sin(this.time * 3.1 + c * 1.7 + r * 2.3);
+          ctx.fillStyle = tid === 'TL-03' ? `rgba(186, 230, 253, ${shim})` : `rgba(248, 113, 113, ${shim})`;
+          ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 17, 8, 0, 0, Math.PI * 2); ctx.fill();
         }
         if (tid === 'TL-24') {
           const pulse = 0.45 + 0.4 * Math.sin(this.time * 4.5);
-          ctx.strokeStyle = cs.solved ? `rgba(251, 191, 36, ${pulse})` : 'rgba(148, 163, 184, 0.2)';
+          ctx.strokeStyle = cs.solved ? `rgba(251, 191, 36, ${pulse})` : 'rgba(148, 163, 184, 0.22)';
           ctx.lineWidth = cs.solved ? 2.2 : 1;
           ctx.beginPath(); ctx.moveTo(iso.x, iso.y+2); ctx.lineTo(iso.x+28, iso.y+16); ctx.lineTo(iso.x, iso.y+30); ctx.lineTo(iso.x-28, iso.y+16); ctx.closePath(); ctx.stroke();
         }
       }
     }
 
-    // Footprints & ripples
+    // Footprints, water ripples & splashing droplets
     for (const fp of this.player.footprints) {
       const iso = this.gridToIso(fp.col, fp.row);
       ctx.fillStyle = `rgba(18, 12, 8, ${(fp.life / fp.maxLife) * 0.52})`;
@@ -780,12 +923,17 @@ export class IsometricEngine {
     }
     for (const rp of this.ripples) {
       const iso = this.gridToIso(rp.col, rp.row);
-      ctx.strokeStyle = rp.isBlood ? `rgba(185, 28, 28, ${rp.alpha})` : `rgba(147, 197, 253, ${rp.alpha})`;
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = rp.isBlood ? `rgba(220, 38, 38, ${rp.alpha})` : `rgba(186, 230, 253, ${rp.alpha})`;
+      ctx.lineWidth = 1.1;
       ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, rp.r, rp.r * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
     }
+    for (const d of this.droplets) {
+      const iso = this.gridToIso(d.col, d.row);
+      ctx.fillStyle = d.isBlood ? `rgba(248, 113, 113, ${Math.min(1, d.life * 2.5)})` : `rgba(219, 234, 254, ${Math.min(1, d.life * 2.5)})`;
+      ctx.beginPath(); ctx.arc(iso.x + d.ox, iso.y + 15 + d.oy - d.z * 0.4, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
 
-    // Lantern flare shockwave rings
+    // Lantern flare & Detective Sense shockwave rings
     for (const fw of this.flareWaves) {
       const iso = this.gridToIso(fw.col, fw.row);
       ctx.strokeStyle = `rgba(254, 240, 138, ${fw.alpha})`;
@@ -801,23 +949,24 @@ export class IsometricEngine {
       ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, ww.r, ww.r * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // Enemy crimson danger cones / windup rings (skip calm passive watchers!)
+    // Visible Syndicate lurkers & active danger rings
     for (const e of this.enemyRuntime) {
       if (e.data.passive) continue;
       const iso = this.gridToIso(e.col, e.row);
       if (e.state === 'windup') {
-        ctx.fillStyle = 'rgba(220, 38, 38, 0.32)';
-        ctx.strokeStyle = 'rgba(248, 113, 113, 0.95)';
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.34)';
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.96)';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 36, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      } else if (e.state === 'chase') {
-        ctx.strokeStyle = 'rgba(239, 68, 68, 0.65)';
-        ctx.lineWidth = 1.6;
+      } else if (e.state === 'alert' || e.state === 'chase') {
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.72)';
+        ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 20, 10, 0, 0, Math.PI * 2); ctx.stroke();
-      } else if (e.state === 'patrol') {
-        ctx.strokeStyle = 'rgba(185, 28, 28, 0.32)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 18, 9, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (e.data.suspicious) {
+        const p = 0.45 + 0.3 * Math.sin(this.time * 3.8 + e.col);
+        ctx.strokeStyle = this.player.senseTimer > 0 ? `rgba(248, 113, 113, ${0.88})` : `rgba(217, 119, 6, ${0.42 * p})`;
+        ctx.lineWidth = this.player.senseTimer > 0 ? 2 : 1.3;
+        ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 17, 8.5, 0, 0, Math.PI * 2); ctx.stroke();
       }
     }
 
@@ -853,6 +1002,36 @@ export class IsometricEngine {
       ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 19, 9.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
 
+    // Detective Sense (DERIA [Q]) glowing golden trails to clues, doors & threats!
+    const pIso = this.gridToIso(this.player.col, this.player.row);
+    if (this.player.senseTimer > 0) {
+      const sPulse = 0.55 + 0.35 * Math.sin(this.time * 5.2);
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.lineDashOffset = -this.time * 28;
+      for (const ev of this.activeScene.evidence || []) {
+        if (cs.evidence.includes(ev.id)) continue;
+        const tIso = this.gridToIso(ev.col + 0.5, ev.row + 0.5);
+        ctx.strokeStyle = `rgba(253, 224, 71, ${0.72 * sPulse})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(pIso.x, pIso.y + 12); ctx.lineTo(tIso.x, tIso.y + 12); ctx.stroke();
+      }
+      for (const d of (!this.activeInterior ? (this.activeScene.doors || []) : [])) {
+        const tIso = this.gridToIso(d.col + 0.5, d.row + 0.5);
+        ctx.strokeStyle = `rgba(147, 197, 253, ${0.52 * sPulse})`;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(pIso.x, pIso.y + 12); ctx.lineTo(tIso.x, tIso.y + 12); ctx.stroke();
+      }
+      for (const e of this.enemyRuntime) {
+        if (!e.data.suspicious) continue;
+        const tIso = this.gridToIso(e.col, e.row);
+        ctx.strokeStyle = `rgba(248, 113, 113, ${0.65 * sPulse})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(pIso.x, pIso.y + 12); ctx.lineTo(tIso.x, tIso.y + 12); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     const lightSources = [];
     const drawDoorGlow = (col, row) => {
       const iso = this.gridToIso(col + 0.5, row + 0.5);
@@ -875,10 +1054,20 @@ export class IsometricEngine {
     for (const p of this.activeScene.props || []) {
       const def = this.assets.propsById[p.id];
       if (!def) continue;
-      renderList.push({ kind: 'prop', depth: p.col + def.gridW + p.row + def.gridH, p, def });
+      const isTop = Boolean(p.elevY);
+      renderList.push({
+        kind: 'prop',
+        minC: isTop ? p.col + 0.1 : p.col,
+        maxC: isTop ? p.col + 0.9 : p.col + def.gridW,
+        minR: isTop ? p.row + 0.1 : p.row,
+        maxR: isTop ? p.row + 0.9 : p.row + def.gridH,
+        layer: isTop ? 1 : 0,
+        sortKey: (p.col + def.gridW + p.row + def.gridH) + (isTop ? 0.5 : 0),
+        p, def
+      });
       if (def.light) {
         const lIso = this.gridToIso(p.col + def.gridW * 0.5, p.row + def.gridH * 0.5);
-        lightSources.push({ x: lIso.x, y: lIso.y + 12 + (def.light.offsetY || 0) * 0.5, radius: def.light.radius * 1.15, color: def.light.color, flicker: def.light.flicker || 0, rotating: def.light.rotating });
+        lightSources.push({ x: lIso.x, y: lIso.y + 12 + (def.light.offsetY || 0) * 0.5 - (p.elevY || 0), radius: def.light.radius * 1.15, color: def.light.color, flicker: def.light.flicker || 0, rotating: def.light.rotating });
       }
       if (['P-01','P-02','P-03','P-09','P-10'].includes(p.id)) {
         const wIso = this.gridToIso(p.col + def.gridW * 0.5, p.row + def.gridH + 0.35);
@@ -887,41 +1076,40 @@ export class IsometricEngine {
     }
     for (const ev of this.activeScene.evidence || []) {
       if (cs.evidence.includes(ev.id)) continue;
-      renderList.push({ kind: 'evidence', depth: ev.col + 0.5 + ev.row + 0.5, ev, def: this.assets.propsById[ev.id] });
+      renderList.push({ kind: 'evidence', minC: ev.col + 0.3, maxC: ev.col + 0.7, minR: ev.row + 0.3, maxR: ev.row + 0.7, layer: 0, sortKey: ev.col + ev.row + 1.0, ev, def: this.assets.propsById[ev.id] });
     }
     for (const coin of this.activeScene.coins || []) {
       if (cs.collectedCoins.includes(coin.id)) continue;
-      renderList.push({ kind: 'coin', depth: coin.col + 0.5 + coin.row + 0.5, coin, def: this.assets.propsById['P-94'] });
+      renderList.push({ kind: 'coin', minC: coin.col + 0.3, maxC: coin.col + 0.7, minR: coin.row + 0.3, maxR: coin.row + 0.7, layer: 0, sortKey: coin.col + coin.row + 1.0, coin, def: this.assets.propsById['P-94'] });
     }
     for (const rt of this.npcRuntime) {
       if (rt.data.shadowCameo && !this.shadowState.visible) continue;
-      renderList.push({ kind: 'npc', depth: rt.col + rt.row, rt });
+      renderList.push({ kind: 'npc', minC: rt.col - 0.18, maxC: rt.col + 0.18, minR: rt.row - 0.18, maxR: rt.row + 0.18, layer: 0, sortKey: rt.col + rt.row, rt });
     }
     for (const e of this.enemyRuntime) {
-      renderList.push({ kind: 'enemy', depth: e.col + e.row, e });
+      renderList.push({ kind: 'enemy', minC: e.col - 0.18, maxC: e.col + 0.18, minR: e.row - 0.18, maxR: e.row + 0.18, layer: 0, sortKey: e.col + e.row, e });
     }
     if (this.exposedKiller) {
       const k = this.exposedKiller;
-      renderList.push({ kind: 'enemy', depth: k.col + k.row, e: k });
+      renderList.push({ kind: 'enemy', minC: k.col - 0.18, maxC: k.col + 0.18, minR: k.row - 0.18, maxR: k.row + 0.18, layer: 0, sortKey: k.col + k.row, e: k });
       const kIso = this.gridToIso(k.col, k.row);
       lightSources.push({ x: kIso.x, y: kIso.y - 6, radius: 72, color: '#f87171', flicker: 0.09 });
     }
     for (const off of this.policeBackup) {
-      renderList.push({ kind: 'enemy', depth: off.col + off.row, e: { ...off, state: 'chase' } });
+      renderList.push({ kind: 'enemy', minC: off.col - 0.18, maxC: off.col + 0.18, minR: off.row - 0.18, maxR: off.row + 0.18, layer: 0, sortKey: off.col + off.row, e: { ...off, state: 'chase' } });
       const oIso = this.gridToIso(off.col, off.row);
       lightSources.push({ x: oIso.x, y: oIso.y - 6, radius: 78, color: '#93c5fd', flicker: 0.04 });
     }
-    renderList.push({ kind: 'player', depth: this.player.col + this.player.row });
+    renderList.push({ kind: 'player', minC: this.player.col - 0.18, maxC: this.player.col + 0.18, minR: this.player.row - 0.18, maxR: this.player.row + 0.18, layer: 0, sortKey: this.player.col + this.player.row });
 
-    const pIso = this.gridToIso(this.player.col, this.player.row);
     const lVec = this.player.getLanternVector();
     const flareBoost = this.player.flareTimer > 0 ? 185 : 0;
-    lightSources.push({ x: pIso.x, y: pIso.y - 6, radius: 66 + flareBoost, color: '#ffcf70', flicker: 0.06 });
-    lightSources.push({ x: pIso.x + lVec.x * 42, y: pIso.y - 4 + lVec.y * 28, radius: 92, color: '#ffe08a', flicker: 0.05 });
+    const senseBoost = this.player.senseTimer > 0 ? 60 : 0;
+    lightSources.push({ x: pIso.x, y: pIso.y - 6, radius: 68 + flareBoost + senseBoost, color: '#ffcf70', flicker: 0.06 });
+    lightSources.push({ x: pIso.x + lVec.x * 42, y: pIso.y - 4 + lVec.y * 28, radius: 96, color: '#ffe08a', flicker: 0.05 });
 
-    renderList.sort((a, b) => Math.abs(a.depth - b.depth) > 0.001 ? a.depth - b.depth : (a.kind === 'prop' ? -1 : 1));
-
-    for (const item of renderList) {
+    const sorted = this._sortRenderList(renderList);
+    for (const item of sorted) {
       if (item.kind === 'prop') this._drawProp(ctx, item.p, item.def);
       else if (item.kind === 'evidence') this._drawEvidence(ctx, item.ev, item.def);
       else if (item.kind === 'coin') this._drawCoin(ctx, item.coin, item.def);
@@ -933,17 +1121,53 @@ export class IsometricEngine {
 
     this._renderLighting(ctx, lightSources);
     if (!this.activeInterior) this._renderWeather(ctx);
+    if (this.lightningAlpha > 0.01) {
+      ctx.fillStyle = `rgba(219, 234, 254, ${this.lightningAlpha})`;
+      ctx.fillRect(0, 0, this.viewW, this.viewH);
+    }
     if (this.fadeAlpha > 0.01) { ctx.fillStyle = `rgba(6, 9, 16, ${this.fadeAlpha})`; ctx.fillRect(0, 0, this.viewW, this.viewH); }
+  }
+
+  _sortRenderList(list) {
+    // True 2D isometric painter order: base sort by (layer, sortKey), then pairwise resolve
+    // overlapping footprints so characters ALWAYS draw cleanly in front of buildings/tables behind them
+    // and tabletop props (layer=1) ALWAYS draw cleanly on top of their tables!
+    const arr = list.slice().sort((a, b) => (a.layer - b.layer) || (a.sortKey - b.sortKey));
+    const n = arr.length;
+    for (let pass = 0; pass < 3; pass++) {
+      let swapped = false;
+      for (let i = 0; i < n; i++) {
+        const a = arr[i];
+        if (a.layer > 0) continue;
+        for (let j = i + 1; j < n; j++) {
+          const b = arr[j];
+          if (b.layer > 0) continue;
+          // Is B strictly behind A on the isometric grid?
+          const bBehindA = (b.maxC <= a.minC + 0.08 || b.maxR <= a.minR + 0.08);
+          const aBehindB = (a.maxC <= b.minC + 0.08 || a.maxR <= b.minR + 0.08);
+          if (bBehindA && !aBehindB && Math.abs(b.sortKey - a.sortKey) < 6.0) {
+            arr[i] = b;
+            arr[j] = a;
+            swapped = true;
+            break;
+          }
+        }
+      }
+      if (!swapped) break;
+    }
+    return arr;
   }
 
   _drawProp(ctx, p, def) {
     const sheet = this.assets.images[def.sheet];
     if (!sheet) return;
-    const r = def.spriteRect, sc = def.renderScale || 1.0;
+    const r = def.spriteRect;
+    const sc = (def.renderScale || 1.0) * (p.scale || 1.0);
     const fi = this.gridToIso(p.col + def.gridW, p.row + def.gridH);
     const ax = (def.anchorX !== undefined ? def.anchorX : r.w / 2) * sc;
     const ay = (def.anchorY !== undefined ? def.anchorY : r.h - 4) * sc;
-    ctx.drawImage(sheet, r.x, r.y, r.w, r.h, fi.x - ax, fi.y - ay, r.w * sc, r.h * sc);
+    const elev = p.elevY || 0;
+    ctx.drawImage(sheet, r.x, r.y, r.w, r.h, fi.x - ax, fi.y - ay - elev, r.w * sc, r.h * sc);
   }
 
   _drawEvidence(ctx, ev, def) {
@@ -952,8 +1176,9 @@ export class IsometricEngine {
     const bob = Math.sin(this.time * 3.8 + ev.col) * 2.4;
     const isNear = this.nearestInteractable && this.nearestInteractable.type === 'evidence' && this.nearestInteractable.data.id === ev.id;
     const pulse = 0.5 + 0.5 * Math.sin(this.time * 5 + ev.row);
-    ctx.fillStyle = isNear ? 'rgba(253, 224, 71, 0.55)' : `rgba(251, 191, 36, ${0.18 + 0.2 * pulse})`;
-    ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, isNear ? 16 : 11, isNear ? 8 : 5.5, 0, 0, Math.PI * 2); ctx.fill();
+    const boost = this.player.senseTimer > 0 ? 0.35 : 0;
+    ctx.fillStyle = isNear ? 'rgba(253, 224, 71, 0.6)' : `rgba(251, 191, 36, ${0.18 + 0.2 * pulse + boost})`;
+    ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, isNear ? 16 : 11 + boost * 10, isNear ? 8 : 5.5 + boost * 5, 0, 0, Math.PI * 2); ctx.fill();
     if (this.assets.images.evidence) {
       const r = def.spriteRect;
       ctx.drawImage(this.assets.images.evidence, r.x, r.y, r.w, r.h, iso.x - 13, iso.y - 10 + bob, 26, 26);
@@ -987,10 +1212,13 @@ export class IsometricEngine {
     const fw = ns.frameW, fh = ns.frameH, sc = ns.renderScale || 0.5;
     const back = rt.dir === 'NE' || rt.dir === 'NW';
     const flip = rt.dir === 'SW' || rt.dir === 'NW';
-    const frameCol = rt.def.static ? 0 : (rt.moving ? (back ? (6 + (Math.floor(rt.animTime * 5) % 2)) : (2 + (Math.floor(rt.animTime * 6) % 4))) : (Math.floor(rt.animTime * 1.4 + rt.def.rowIndex) % 2));
+    const frameCol = rt.def.static ? 0 : (rt.moving ? (back ? (6 + (Math.floor(rt.animTime * 4.2) % 2)) : (2 + (Math.floor(rt.animTime * 5.0) % 4))) : (Math.floor(rt.animTime * 1.3 + rt.def.rowIndex) % 2));
+    const bob = (!rt.def.static && rt.moving) ? Math.abs(Math.sin(rt.animTime * 6.5)) * 1.6 : Math.sin(rt.animTime * 2.1 + rt.def.rowIndex) * 0.4;
+    const sway = (!rt.def.static && rt.moving) ? Math.sin(rt.animTime * 6.5) * 0.02 : 0;
     ctx.save();
     if (rt.data.shadowCameo) ctx.globalAlpha = 0.78;
-    ctx.translate(iso.x, iso.y + 16);
+    ctx.translate(iso.x, iso.y + 16 - bob);
+    if (sway) ctx.rotate(sway);
     if (flip) ctx.scale(-1, 1);
     ctx.drawImage(sheet, frameCol * fw, rt.def.rowIndex * fh, fw, fh, -(ns.anchorX * sc), -(ns.anchorY * sc), fw * sc, fh * sc);
     ctx.restore();
@@ -1004,13 +1232,29 @@ export class IsometricEngine {
     const fw = ns.frameW, fh = ns.frameH, sc = ns.renderScale || 0.5;
     const back = e.dir === 'NE' || e.dir === 'NW';
     const flip = e.dir === 'SW' || e.dir === 'NW';
-    const frameCol = e.state === 'stunned' ? 0 : (back ? (6 + (Math.floor(e.animTime * 6) % 2)) : (2 + (Math.floor(e.animTime * 7) % 4)));
+    const frameCol = e.state === 'stunned' ? 0 : (back ? (6 + (Math.floor(e.animTime * 5.0) % 2)) : (2 + (Math.floor(e.animTime * 5.6) % 4)));
+    const bob = e.state === 'stunned' ? 0 : Math.abs(Math.sin(e.animTime * 7.0)) * 1.7;
+    const sway = e.state === 'stunned' ? 0 : Math.sin(e.animTime * 7.0) * 0.024;
     ctx.save();
-    ctx.translate(iso.x, iso.y + 16);
+    ctx.translate(iso.x, iso.y + 16 - bob);
+    if (sway) ctx.rotate(sway);
     if (flip) ctx.scale(-1, 1);
     if (e.state === 'stunned') ctx.globalAlpha = 0.75;
     ctx.drawImage(sheet, frameCol * fw, e.def.rowIndex * fh, fw, fh, -(ns.anchorX * sc), -(ns.anchorY * sc), fw * sc, fh * sc);
     ctx.restore();
+
+    // Clean alert '!' badge when suspicious lurker notices Armand nearby
+    if (e.state === 'alert' || e.state === 'windup') {
+      ctx.fillStyle = '#dc2626';
+      ctx.strokeStyle = '#fef3c7';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(iso.x, iso.y - 46, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 9px "Times New Roman", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('!', iso.x, iso.y - 45.5);
+    }
 
     // Circling stun stars when blinded by Armand's Lantern Flare
     if (e.state === 'stunned') {
@@ -1027,10 +1271,15 @@ export class IsometricEngine {
     const sheet = this.assets.images.armand;
     const f = this.player.getDrawFrame();
     if (!sheet) return;
+    const isWalk = this.player.state === 'walk';
+    const bob = isWalk ? Math.abs(Math.sin(this.player.walkCycle)) * 1.65 : Math.sin(this.time * 2.2) * 0.4;
+    const sway = isWalk ? Math.sin(this.player.walkCycle) * 0.022 : 0;
     ctx.save();
+    ctx.translate(iso.x, iso.y + 16 - bob);
+    if (sway) ctx.rotate(sway);
     if (this.player.invulnTimer > 0 && Math.floor(this.time * 16) % 2 === 0) ctx.globalAlpha = 0.5;
     const sc = f.renderScale;
-    ctx.drawImage(sheet, f.colIdx * f.frameW, f.rowIdx * f.frameH, f.frameW, f.frameH, iso.x - f.anchorX * sc, iso.y - f.anchorY * sc + 16, f.frameW * sc, f.frameH * sc);
+    ctx.drawImage(sheet, f.colIdx * f.frameW, f.rowIdx * f.frameH, f.frameW, f.frameH, -f.anchorX * sc, -f.anchorY * sc, f.frameW * sc, f.frameH * sc);
     ctx.restore();
   }
 
@@ -1082,13 +1331,26 @@ export class IsometricEngine {
       g.addColorStop(0, `rgba(180, 198, 220, ${f.alpha * fogStrength * 1.9})`); g.addColorStop(1, 'rgba(180, 198, 220, 0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
     }
-    const rainPower = (this.currentCase.weather && this.currentCase.weather.rain) || 0.8;
-    ctx.strokeStyle = 'rgba(191, 219, 254, 0.3)'; ctx.lineWidth = 1; ctx.beginPath();
-    const limit = Math.floor(this.rainDrops.length * Math.max(0.25, rainPower));
-    for (let i = 0; i < limit; i++) {
-      const d = this.rainDrops[i];
-      ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.len * 0.24, d.y + d.len);
+    const rainPower = (this.currentCase.weather && this.currentCase.weather.rain) || 0.85;
+    const limit = Math.floor(this.rainDrops.length * Math.max(0.3, rainPower));
+    for (let layer = 0; layer < 3; layer++) {
+      ctx.strokeStyle = layer === 0 ? 'rgba(186, 214, 245, 0.14)' : (layer === 1 ? 'rgba(205, 228, 255, 0.25)' : 'rgba(226, 240, 255, 0.36)');
+      ctx.lineWidth = layer === 2 ? 1.45 : 1.0;
+      ctx.beginPath();
+      for (let i = 0; i < limit; i++) {
+        const d = this.rainDrops[i];
+        if (d.layer !== layer) continue;
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x - d.len * 0.24, d.y + d.len);
+      }
+      ctx.stroke();
     }
-    ctx.stroke();
+    // Screen-space micro splash pops
+    for (const sp of this.rainSplashes) {
+      const r = (1 - sp.life / 0.22) * 5.5 + 1.5;
+      ctx.strokeStyle = `rgba(219, 234, 254, ${(sp.life / 0.22) * 0.4})`;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.ellipse(sp.x, sp.y, r, r * 0.45, 0, 0, Math.PI * 2); ctx.stroke();
+    }
   }
 }

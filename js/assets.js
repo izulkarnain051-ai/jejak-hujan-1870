@@ -276,8 +276,107 @@ export class AssetManager {
         tone(440, 440, 0.35, 'triangle', 0.09, 0.22);
         tone(587.33, 587.33, 0.48, 'sine', 0.1, 0.28);
         break;
+      case 'splash': {
+        // Soft water puddle step splash via filtered noise burst
+        const len = Math.floor(this.audioCtx.sampleRate * 0.11);
+        const buf = this.audioCtx.createBuffer(1, len, this.audioCtx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+        const src = this.audioCtx.createBufferSource();
+        src.buffer = buf;
+        const filt = this.audioCtx.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(1100 + Math.random() * 350, now);
+        filt.Q.setValueAtTime(1.4, now);
+        const g = this.audioCtx.createGain();
+        g.gain.setValueAtTime(0.14, now);
+        src.connect(filt); filt.connect(g); g.connect(this.audioCtx.destination);
+        src.start(now);
+        break;
+      }
+      case 'sense':
+        // Mystical Victorian brass Detective Sense chime swell
+        tone(220, 330, 0.55, 'sine', 0.07, 0);
+        tone(440, 587.33, 0.65, 'triangle', 0.06, 0.08);
+        tone(880, 659.25, 0.85, 'sine', 0.05, 0.18);
+        break;
       default:
         break;
+    }
+  }
+
+  getVoiceProfile(npcId) {
+    if (npcId === 'PLAYER' && this.spritesCatalog && this.spritesCatalog.player) {
+      const p = this.spritesCatalog.player;
+      return { gender: p.gender || 'male', pitch: p.voicePitch || 0.86, rate: p.voiceRate || 0.96 };
+    }
+    const n = this.npcsById[npcId];
+    if (n) {
+      return { gender: n.gender || 'male', pitch: n.voicePitch || 0.92, rate: n.voiceRate || 0.96 };
+    }
+    return { gender: 'male', pitch: 0.9, rate: 0.96 };
+  }
+
+  playVoiceSyllable(npcId, emotion = 'calm') {
+    if (!this.sfxEnabled || !this.audioCtx || this.audioCtx.state !== 'running') return;
+    const prof = this.getVoiceProfile(npcId);
+    const now = this.audioCtx.currentTime;
+    const base = prof.gender === 'female' ? 275 * (prof.pitch / 1.25) : 138 * (prof.pitch / 0.86);
+    const emoMult = emotion === 'shocked' || emotion === 'evil' ? 1.18 : (emotion === 'nervous' ? 1.07 : 1.0);
+    const f = base * emoMult * (0.93 + Math.random() * 0.16);
+    const osc = this.audioCtx.createOscillator();
+    const g = this.audioCtx.createGain();
+    osc.type = prof.gender === 'female' ? 'sine' : 'triangle';
+    osc.frequency.setValueAtTime(f, now);
+    osc.frequency.exponentialRampToValueAtTime(f * (0.95 + Math.random() * 0.12), now + 0.055);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(prof.gender === 'female' ? 0.032 : 0.038, now + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.062);
+    osc.connect(g); g.connect(this.audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.068);
+  }
+
+  stopSpeech() {
+    try {
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    } catch {
+      // ignore speech errors
+    }
+  }
+
+  speakDialogue(npcId, text, emotion = 'calm') {
+    if (!this.sfxEnabled || typeof window === 'undefined' || !window.speechSynthesis || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/[⚡✓✗⚠📣]/g, '').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      const prof = this.getVoiceProfile(npcId);
+      const utter = new SpeechSynthesisUtterance(clean);
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (voices.length > 0) {
+        const isFemVoice = (v) => /female|woman|girl|siti|yasmin|zira|hazel|susan|aria|jenny|samantha|victoria|serena|kate|fiona|moira|karen|veena/i.test(v.name);
+        const isMaleVoice = (v) => /male|man|osman|david|george|mark|daniel|oliver|arthur|thomas|guy|ryan|alex|fred/i.test(v.name);
+        const matchLang = (v) => /^(ms|id)/i.test(v.lang);
+        const pick =
+          voices.find((v) => matchLang(v) && (prof.gender === 'female' ? isFemVoice(v) : isMaleVoice(v))) ||
+          voices.find((v) => matchLang(v)) ||
+          voices.find((v) => /^en/i.test(v.lang) && (prof.gender === 'female' ? isFemVoice(v) : isMaleVoice(v))) ||
+          voices.find((v) => (prof.gender === 'female' ? isFemVoice(v) : isMaleVoice(v))) ||
+          voices[0];
+        if (pick) { utter.voice = pick; utter.lang = pick.lang; }
+      } else {
+        utter.lang = 'ms-MY';
+      }
+      const pMod = emotion === 'shocked' || emotion === 'evil' ? 1.08 : (emotion === 'nervous' ? 1.04 : 1.0);
+      const rMod = emotion === 'shocked' || emotion === 'evil' ? 1.06 : 1.0;
+      utter.pitch = Math.max(0.5, Math.min(1.8, prof.pitch * pMod));
+      utter.rate = Math.max(0.75, Math.min(1.3, prof.rate * rMod));
+      utter.volume = 0.85;
+      window.speechSynthesis.speak(utter);
+    } catch {
+      // ignore if speech blocked
     }
   }
 

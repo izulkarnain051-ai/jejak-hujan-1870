@@ -20,6 +20,10 @@ export class DialogueSystem {
     this.activeNpc = null;
     this.mode = 'idle';
     this.emotion = 'calm';
+    this.portraitNpcId = 'PLAYER';
+    this.portraitRaf = null;
+    this.portraitT = 0;
+    this.portraitLastTs = 0;
     this.typeTimer = null;
     this.fullText = '';
     this.charIdx = 0;
@@ -71,8 +75,9 @@ export class DialogueSystem {
   }
 
   _setPortrait(npcId, emotion = 'calm') {
+    this.portraitNpcId = npcId || 'PLAYER';
     this.emotion = emotion;
-    this.assets.drawNpcPortrait(this.elPortrait, npcId, emotion);
+    this.assets.drawNpcPortrait(this.elPortrait, this.portraitNpcId, emotion);
     if (this.elEmotion) {
       this.elEmotion.textContent = EMOTION_LABELS[emotion] || 'TENANG';
       this.elEmotion.className = `emotion-badge emo-${emotion}`;
@@ -80,8 +85,86 @@ export class DialogueSystem {
     if (this.elPortraitWrap) {
       this.elPortraitWrap.classList.remove('pulse-shock', 'pulse-nervous');
       void this.elPortraitWrap.offsetWidth;
-      if (emotion === 'shocked') this.elPortraitWrap.classList.add('pulse-shock');
+      if (emotion === 'shocked' || emotion === 'evil') this.elPortraitWrap.classList.add('pulse-shock');
       else if (emotion === 'nervous') this.elPortraitWrap.classList.add('pulse-nervous');
+    }
+    this._startPortraitAnim();
+  }
+
+  _startPortraitAnim() {
+    if (this.portraitRaf) return;
+    this.portraitLastTs = performance.now();
+    const tick = (ts) => {
+      if (this.elBox.classList.contains('hidden')) {
+        this.portraitRaf = null;
+        return;
+      }
+      const dt = Math.min(0.05, (ts - this.portraitLastTs) / 1000);
+      this.portraitLastTs = ts;
+      this.portraitT += dt;
+      this._renderAnimatedPortrait();
+      this.portraitRaf = requestAnimationFrame(tick);
+    };
+    this.portraitRaf = requestAnimationFrame(tick);
+  }
+
+  _stopPortraitAnim() {
+    if (this.portraitRaf) {
+      cancelAnimationFrame(this.portraitRaf);
+      this.portraitRaf = null;
+    }
+  }
+
+  _renderAnimatedPortrait() {
+    const c = this.elPortrait;
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const t = this.portraitT;
+    const emo = this.emotion;
+    const isSpeaking = Boolean(this.typeTimer);
+
+    const breathe = Math.sin(t * 2.2) * 1.6;
+    const speakBob = isSpeaking ? Math.abs(Math.sin(t * 16.0)) * 2.4 : 0;
+    let dx = 0, dy = breathe * 0.55 - speakBob, scale = 1.0 + Math.sin(t * 2.2) * 0.008;
+
+    if (emo === 'nervous') {
+      dx = Math.sin(t * 18.0) * 1.0;
+      dy += Math.sin(t * 3.8) * 1.2;
+      scale = 1.02 + Math.sin(t * 3.2) * 0.012;
+    } else if (emo === 'shocked' || emo === 'evil') {
+      dx = Math.sin(t * 34.0) * (this.portraitT < 0.7 ? 2.6 : 0.8);
+      dy += Math.cos(t * 29.0) * 0.8;
+      scale = 1.04 + Math.sin(t * 6.5) * 0.016;
+    } else if (emo === 'whistle' || emo === 'police') {
+      scale = 1.02 + Math.abs(Math.sin(t * 8.0)) * 0.022;
+    }
+
+    ctx.save();
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.translate(c.width / 2 + dx, c.height / 2 + dy);
+    ctx.scale(scale, scale);
+    ctx.translate(-c.width / 2, -c.height / 2);
+    this.assets.drawNpcPortrait(c, this.portraitNpcId, emo);
+    ctx.restore();
+
+    // Subtle live expression FX overlays at 60Hz
+    if (emo === 'nervous') {
+      for (let i = 0; i < 2; i++) {
+        const dropY = 36 + ((t * 24 + i * 26) % 52);
+        const dropX = i === 0 ? 118 : 128;
+        ctx.fillStyle = `rgba(186, 230, 253, ${0.85 * (1 - ((dropY - 36) / 52) * 0.5)})`;
+        ctx.beginPath(); ctx.ellipse(dropX, dropY, 2.2, 4.2, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (emo === 'evil' || emo === 'shocked') {
+      const pulse = 0.14 + 0.12 * Math.sin(t * 9.0);
+      ctx.strokeStyle = `rgba(239, 68, 68, ${pulse + 0.45})`;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, c.width - 4, c.height - 4);
+    } else if (emo === 'whistle' || emo === 'police') {
+      const ring = (t * 65) % 60;
+      ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - ring / 60) * 0.55})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(c.width / 2, c.height / 2, 28 + ring, 0, Math.PI * 2); ctx.stroke();
     }
   }
 
@@ -126,6 +209,8 @@ export class DialogueSystem {
 
   close() {
     this._stopTyping();
+    this._stopPortraitAnim();
+    this.assets.stopSpeech();
     this.activeNpc = null;
     this.mode = 'idle';
     this.elBox.classList.add('hidden');
@@ -147,12 +232,17 @@ export class DialogueSystem {
     this.charIdx = 0;
     this.elText.textContent = '';
 
+    // Gender-matched voice playback!
+    this.assets.speakDialogue(this.portraitNpcId, text, this.emotion);
+
     this.typeTimer = setInterval(() => {
       this.charIdx += 1;
       this.elText.textContent = this.fullText.slice(0, this.charIdx);
-      if (this.charIdx % 4 === 0) this.assets.playSfx('typewriter');
+      if (this.charIdx % 3 === 0) {
+        this.assets.playVoiceSyllable(this.portraitNpcId, this.emotion);
+      }
       if (this.charIdx >= this.fullText.length) this._stopTyping();
-    }, 17);
+    }, 22);
   }
 
   finishTyping() {

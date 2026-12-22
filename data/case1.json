@@ -9,23 +9,23 @@
   "weather": {
     "rain": 1.0,
     "fog": 0.14,
-    "ambient": "rgba(6, 11, 22, 0.72)"
+    "ambient": "rgba(6, 11, 22, 0.70)"
   },
   "intro": {
     "title": "KES #01 — LORONG GASLAMP",
     "summary": "Hujan lebat membasahi persimpangan Lorong Gaslamp pada jam 11:30 malam. Usahawan berpengaruh, Tuan Arthur Sterling, ditemui mati ditikam berhampiran kereta kuda di bawah tiang lampu gas.",
     "objective": "Kutip 4 bukti fizikal ke dalam Beg Bukti, soal siasat Sophia Mercer & Kassim Vance, pecahkan alibi pelaku sebenar, dan buat dakwaan."
   },
-  "mapWidth": 26,
-  "mapHeight": 26,
+  "mapWidth": 34,
+  "mapHeight": 34,
   "spawn": {
-    "col": 12.5,
-    "row": 16.5,
+    "col": 15.5,
+    "row": 21.5,
     "dir": "N"
   },
   "exitGate": {
-    "col": 24,
-    "row": 12
+    "col": 32,
+    "row": 15
   },
   "tiles": [
     [
@@ -54,6 +54,14 @@
       "TL-22",
       "TL-22",
       "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
       "TL-22"
     ],
     [
@@ -67,34 +75,10 @@
       "TL-05",
       "TL-05",
       "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
       "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
       "TL-01",
       "TL-01",
       "TL-01",
@@ -105,30 +89,6 @@
       "TL-05",
       "TL-05",
       "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-05",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
       "TL-05",
       "TL-05",
       "TL-05",
@@ -151,12 +111,56 @@
       "TL-05",
       "TL-05",
       "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
+      "TL-01",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
       "TL-05",
       "TL-05",
       "TL-05",
@@ -179,12 +183,92 @@
       "TL-05",
       "TL-05",
       "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
+      "TL-01",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-05",
+      "TL-05",
+      "TL-05",
+      "TL-05",
       "TL-05",
       "TL-05",
       "TL-05",
@@ -207,12 +291,20 @@
       "TL-08",
       "TL-08",
       "TL-08",
+      "TL-08",
+      "TL-08",
+      "TL-08",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
+      "TL-01",
+      "TL-08",
+      "TL-08",
+      "TL-08",
+      "TL-08",
       "TL-08",
       "TL-08",
       "TL-08",
@@ -229,31 +321,6 @@
       "TL-01",
       "TL-01",
       "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-22"
-    ],
-    [
-      "TL-22",
       "TL-01",
       "TL-01",
       "TL-01",
@@ -265,9 +332,50 @@
       "TL-01",
       "TL-01",
       "TL-11",
-      "TL-04",
       "TL-11",
       "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
@@ -292,10 +400,15 @@
       "TL-03",
       "TL-01",
       "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
       "TL-11",
       "TL-04",
       "TL-11",
       "TL-11",
+      "TL-11",
+      "TL-01",
       "TL-01",
       "TL-01",
       "TL-03",
@@ -306,62 +419,9 @@
       "TL-01",
       "TL-01",
       "TL-01",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-11",
-      "TL-11",
-      "TL-11",
-      "TL-11",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-09",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-11",
-      "TL-11",
-      "TL-11",
-      "TL-11",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
-      "TL-10",
+      "TL-01",
+      "TL-01",
+      "TL-01",
       "TL-22"
     ],
     [
@@ -376,10 +436,162 @@
       "TL-01",
       "TL-01",
       "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-11",
+      "TL-04",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-03",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
       "TL-11",
       "TL-11",
       "TL-11",
       "TL-11",
+      "TL-11",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-09",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-10",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
@@ -399,31 +611,6 @@
       "TL-01",
       "TL-01",
       "TL-01",
-      "TL-03",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-11",
-      "TL-11",
-      "TL-11",
-      "TL-11",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-03",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-01",
-      "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
@@ -436,6 +623,11 @@
       "TL-11",
       "TL-11",
       "TL-11",
+      "TL-11",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
@@ -450,105 +642,137 @@
     ],
     [
       "TL-22",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
       "TL-01",
       "TL-01",
       "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-01",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
-      "TL-06",
       "TL-01",
       "TL-01",
       "TL-03",
       "TL-01",
       "TL-01",
       "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-03",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-11",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-03",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
       "TL-06",
       "TL-06",
       "TL-06",
@@ -571,12 +795,20 @@
       "TL-06",
       "TL-06",
       "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
+      "TL-01",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
       "TL-06",
       "TL-06",
       "TL-06",
@@ -599,12 +831,164 @@
       "TL-06",
       "TL-06",
       "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
       "TL-01",
+      "TL-01",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-03",
+      "TL-06",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-03",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-01",
+      "TL-06",
+      "TL-06",
+      "TL-06",
+      "TL-06",
       "TL-06",
       "TL-06",
       "TL-06",
@@ -625,32 +1009,6 @@
       "TL-12",
       "TL-12",
       "TL-12",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-12",
-      "TL-12",
-      "TL-12",
-      "TL-12",
-      "TL-12",
-      "TL-02",
-      "TL-02",
-      "TL-22"
-    ],
-    [
-      "TL-22",
-      "TL-02",
-      "TL-02",
-      "TL-02",
-      "TL-12",
-      "TL-12",
       "TL-12",
       "TL-12",
       "TL-02",
@@ -663,6 +1021,12 @@
       "TL-02",
       "TL-02",
       "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-12",
+      "TL-12",
       "TL-12",
       "TL-12",
       "TL-12",
@@ -681,6 +1045,8 @@
       "TL-12",
       "TL-12",
       "TL-12",
+      "TL-12",
+      "TL-12",
       "TL-02",
       "TL-02",
       "TL-02",
@@ -691,6 +1057,120 @@
       "TL-02",
       "TL-02",
       "TL-02",
+      "TL-02",
+      "TL-03",
+      "TL-02",
+      "TL-02",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-02",
+      "TL-02",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-02",
+      "TL-02",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-02",
+      "TL-02",
+      "TL-22"
+    ],
+    [
+      "TL-22",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-12",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-12",
+      "TL-12",
       "TL-12",
       "TL-12",
       "TL-12",
@@ -726,9 +1206,25 @@
       "TL-02",
       "TL-02",
       "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
+      "TL-02",
       "TL-22"
     ],
     [
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
+      "TL-22",
       "TL-22",
       "TL-22",
       "TL-22",
@@ -760,207 +1256,285 @@
   "props": [
     {
       "id": "P-01",
+      "col": 3,
+      "row": 2
+    },
+    {
+      "id": "P-16",
       "col": 2,
       "row": 2
-    },
-    {
-      "id": "P-02",
-      "col": 16,
-      "row": 2
-    },
-    {
-      "id": "P-20",
-      "col": 21,
-      "row": 2
-    },
-    {
-      "id": "P-03",
-      "col": 2,
-      "row": 15
-    },
-    {
-      "id": "P-19",
-      "col": 19,
-      "row": 15
-    },
-    {
-      "id": "P-04",
-      "col": 16,
-      "row": 18
-    },
-    {
-      "id": "P-05",
-      "col": 6,
-      "row": 17
     },
     {
       "id": "P-13",
-      "col": 6,
+      "col": 7,
       "row": 5
     },
     {
       "id": "P-17",
-      "col": 12,
+      "col": 15,
       "row": 1
     },
     {
-      "id": "P-14",
-      "col": 9,
-      "row": 21
-    },
-    {
-      "id": "P-16",
-      "col": 1,
+      "id": "P-02",
+      "col": 21,
       "row": 2
     },
     {
+      "id": "P-20",
+      "col": 27,
+      "row": 2
+    },
+    {
+      "id": "P-03",
+      "col": 3,
+      "row": 20
+    },
+    {
+      "id": "P-05",
+      "col": 8,
+      "row": 22
+    },
+    {
+      "id": "P-04",
+      "col": 21,
+      "row": 22
+    },
+    {
+      "id": "P-19",
+      "col": 25,
+      "row": 20
+    },
+    {
+      "id": "P-14",
+      "col": 12,
+      "row": 28
+    },
+    {
+      "id": "P-14",
+      "col": 19,
+      "row": 28
+    },
+    {
       "id": "P-21",
-      "col": 11,
-      "row": 6
+      "col": 13,
+      "row": 8
     },
     {
       "id": "P-22",
+      "col": 24,
+      "row": 10
+    },
+    {
+      "id": "P-23",
+      "col": 21,
+      "row": 17
+    },
+    {
+      "id": "P-28",
+      "col": 25,
+      "row": 6
+    },
+    {
+      "id": "P-34",
+      "col": 4,
+      "row": 29
+    },
+    {
+      "id": "P-36",
+      "col": 11,
+      "row": 8
+    },
+    {
+      "id": "P-36",
       "col": 19,
       "row": 8
     },
     {
-      "id": "P-28",
-      "col": 20,
-      "row": 5
-    },
-    {
-      "id": "P-34",
-      "col": 3,
-      "row": 22
+      "id": "P-36",
+      "col": 11,
+      "row": 17
     },
     {
       "id": "P-36",
-      "col": 9,
-      "row": 7
-    },
-    {
-      "id": "P-36",
-      "col": 15,
-      "row": 7
-    },
-    {
-      "id": "P-36",
-      "col": 9,
-      "row": 13
-    },
-    {
-      "id": "P-36",
-      "col": 15,
-      "row": 13
-    },
-    {
-      "id": "P-36",
-      "col": 4,
-      "row": 9
-    },
-    {
-      "id": "P-36",
-      "col": 21,
-      "row": 9
-    },
-    {
-      "id": "P-36",
-      "col": 4,
-      "row": 14
-    },
-    {
-      "id": "P-36",
-      "col": 21,
-      "row": 14
-    },
-    {
-      "id": "P-36",
-      "col": 12,
-      "row": 21
-    },
-    {
-      "id": "P-38",
-      "col": 6,
-      "row": 20
-    },
-    {
-      "id": "P-39",
-      "col": 16,
-      "row": 13
-    },
-    {
-      "id": "P-40",
       "col": 19,
-      "row": 4
+      "row": 17
     },
     {
-      "id": "P-40",
-      "col": 6,
-      "row": 2
+      "id": "P-36",
+      "col": 4,
+      "row": 11
+    },
+    {
+      "id": "P-36",
+      "col": 28,
+      "row": 11
+    },
+    {
+      "id": "P-36",
+      "col": 4,
+      "row": 18
+    },
+    {
+      "id": "P-36",
+      "col": 28,
+      "row": 18
+    },
+    {
+      "id": "P-36",
+      "col": 15,
+      "row": 26
+    },
+    {
+      "id": "P-36",
+      "col": 24,
+      "row": 26
     },
     {
       "id": "P-43",
       "col": 7,
-      "row": 13
+      "row": 21
     },
     {
       "id": "P-44",
-      "col": 10,
-      "row": 13
+      "col": 12,
+      "row": 17
     },
     {
-      "id": "P-49",
-      "col": 10,
-      "row": 9
+      "id": "P-39",
+      "col": 20,
+      "row": 17
     },
     {
-      "id": "P-49",
-      "col": 14,
-      "row": 9
-    },
-    {
-      "id": "P-81",
+      "id": "P-39",
       "col": 7,
-      "row": 12
+      "row": 17
     },
     {
-      "id": "P-82",
-      "col": 14,
-      "row": 12
+      "id": "P-40",
+      "col": 24,
+      "row": 4
+    },
+    {
+      "id": "P-40",
+      "col": 7,
+      "row": 2
+    },
+    {
+      "id": "P-42",
+      "col": 2,
+      "row": 23
+    },
+    {
+      "id": "P-42",
+      "col": 29,
+      "row": 23
     },
     {
       "id": "P-84",
-      "col": 18,
-      "row": 19
+      "col": 23,
+      "row": 23,
+      "scale": 0.85
     },
     {
-      "id": "P-92",
-      "col": 11,
-      "row": 9
+      "id": "P-84",
+      "col": 20,
+      "row": 24,
+      "scale": 0.85
     },
     {
-      "id": "P-93",
-      "col": 15,
-      "row": 16
+      "id": "P-38",
+      "col": 6,
+      "row": 28
     },
     {
       "id": "P-98",
-      "col": 7,
-      "row": 21
+      "col": 8,
+      "row": 28,
+      "scale": 0.9
+    },
+    {
+      "id": "P-97",
+      "col": 29,
+      "row": 21,
+      "scale": 0.95
+    },
+    {
+      "id": "P-96",
+      "col": 24,
+      "row": 5,
+      "scale": 0.9
+    },
+    {
+      "id": "P-52",
+      "col": 20,
+      "row": 6
+    },
+    {
+      "id": "P-53",
+      "col": 19,
+      "row": 6
+    },
+    {
+      "id": "P-89",
+      "col": 20,
+      "row": 6,
+      "elevY": 26,
+      "scale": 0.68
+    },
+    {
+      "id": "P-86",
+      "col": 20,
+      "row": 6,
+      "elevY": 26,
+      "scale": 0.72
+    },
+    {
+      "id": "P-49",
+      "col": 12,
+      "row": 11
+    },
+    {
+      "id": "P-49",
+      "col": 17,
+      "row": 11
+    },
+    {
+      "id": "P-81",
+      "col": 9,
+      "row": 15,
+      "scale": 0.9
+    },
+    {
+      "id": "P-82",
+      "col": 18,
+      "row": 15,
+      "scale": 0.88
+    },
+    {
+      "id": "P-92",
+      "col": 14,
+      "row": 12,
+      "scale": 0.82
+    },
+    {
+      "id": "P-93",
+      "col": 19,
+      "row": 20,
+      "scale": 0.85
     }
   ],
   "doors": [
     {
       "id": "D1-KASSIM",
-      "col": 17,
-      "row": 5,
+      "col": 22,
+      "row": 4,
       "interiorId": "kassim_shop",
       "label": "Kedai Kassim"
     },
     {
       "id": "D1-TELEGRAF",
-      "col": 3,
-      "row": 18,
+      "col": 4,
+      "row": 23,
       "interiorId": "telegraph_office",
       "label": "Pejabat Telegraf"
     }
@@ -969,47 +1543,52 @@
     {
       "id": "P-61",
       "tag": 1,
-      "col": 12,
-      "row": 9,
+      "col": 15,
+      "row": 11,
       "pickupText": "Jam Poket Perak milik Tuan Arthur retak dan terhenti tepat jam 11:15 malam ketika pergaduhan berlaku!"
     },
     {
       "id": "P-62",
       "tag": 2,
-      "col": 14,
-      "row": 8,
+      "col": 17,
+      "row": 10,
       "pickupText": "Pisau Lipat Berdarah ditemui di celah lopakan! Pada hulunya terukir huruf awal \"K\"."
     },
     {
       "id": "P-64",
       "tag": 4,
-      "col": 7,
-      "row": 11,
+      "col": 8,
+      "row": 14,
       "pickupText": "Resit Basah Kereta Kuda bernombor 1870-44: Membuktikan Sophia Mercer diturunkan berhampiran kaki lima kedai tepat jam 11:00 malam."
     }
   ],
   "coins": [
     {
       "id": "C1-1",
-      "col": 5,
-      "row": 8
+      "col": 6,
+      "row": 9
     },
     {
       "id": "C1-2",
-      "col": 22,
-      "row": 19
+      "col": 30,
+      "row": 24
     },
     {
       "id": "C1-3",
-      "col": 13,
-      "row": 23
+      "col": 16,
+      "row": 30
+    },
+    {
+      "id": "C1-4",
+      "col": 28,
+      "row": 8
     }
   ],
   "npcs": [
     {
       "id": "NPC-08",
-      "col": 12.2,
-      "row": 8.2,
+      "col": 15.3,
+      "row": 10.3,
       "label": "Mayat: Tuan Arthur",
       "intro": "Tuan Arthur Sterling terbaring kaku berhampiran kereta kuda. Kesan tikaman di dada dan jam poketnya pecah.",
       "questions": [
@@ -1021,8 +1600,8 @@
     },
     {
       "id": "NPC-01",
-      "col": 7.2,
-      "row": 6.8,
+      "col": 8.5,
+      "row": 8.2,
       "tag": 5,
       "label": "Suspek: Sophia",
       "isSuspect": true,
@@ -1057,23 +1636,23 @@
       },
       "waypoints": [
         [
-          7.2,
-          6.8
+          8.5,
+          8.2
+        ],
+        [
+          10.8,
+          8.2
         ],
         [
           8.5,
-          6.8
-        ],
-        [
-          7.2,
-          7.6
+          9.4
         ]
       ]
     },
     {
       "id": "NPC-02",
-      "col": 16.5,
-      "row": 6.8,
+      "col": 21.5,
+      "row": 8.2,
       "tag": 6,
       "label": "Suspek: Kassim",
       "isSuspect": true,
@@ -1112,19 +1691,19 @@
       },
       "waypoints": [
         [
-          16.5,
-          6.8
+          21.5,
+          8.2
         ],
         [
-          18.2,
-          6.8
+          23.8,
+          8.2
         ]
       ]
     },
     {
       "id": "NPC-03",
-      "col": 10.2,
-      "row": 9.2,
+      "col": 12.2,
+      "row": 12.2,
       "label": "Konstabel Miller",
       "intro": "Malam yang gelap, Detektif Armand. Saya sudah memasang pita kuning di sekitar kereta kuda. Periksa semua petunjuk bertanda nombor.",
       "questions": [
@@ -1135,23 +1714,23 @@
       ],
       "waypoints": [
         [
-          10.2,
-          9.2
-        ],
-        [
-          10.2,
+          12.2,
           12.2
         ],
         [
-          14.2,
-          12.2
+          12.2,
+          15.2
+        ],
+        [
+          17.8,
+          15.2
         ]
       ]
     },
     {
       "id": "NPC-04",
-      "col": 13.8,
-      "row": 8.9,
+      "col": 16.8,
+      "row": 11.4,
       "label": "Dr. Alistair Finch",
       "intro": "Masa kematian Tuan Arthur sekitar 11:15 malam. Jam poketnya retak akibat hentakan kuat semasa pergelutan.",
       "questions": [
@@ -1163,8 +1742,8 @@
     },
     {
       "id": "NPC-05",
-      "col": 5.8,
-      "row": 21.0,
+      "col": 7.2,
+      "row": 28.5,
       "label": "Haji Malik",
       "intro": "Saya masih menempa besi waktu hujan turun tadi. Tiba-tiba saya dengar jeritan kuat dari persimpangan lampu gas!",
       "questions": [
@@ -1175,20 +1754,20 @@
       ],
       "waypoints": [
         [
-          5.8,
-          21.0
+          7.2,
+          28.5
         ],
         [
-          7.0,
-          21.0
+          9.2,
+          28.5
         ]
       ]
     },
     {
       "id": "NPC-06",
-      "col": 8.2,
-      "row": 11.4,
-      "label": "Clara Bell",
+      "col": 9.6,
+      "row": 15.4,
+      "label": "Saksi: Clara Bell (Telegraf)",
       "intro": "Tuan Detektif, saya terjumpa resit kereta kuda basah di tepi parit besi. Ia jelas milik Cik Sophia yang turun jam 11:00 malam.",
       "questions": [
         {
@@ -1198,19 +1777,19 @@
       ],
       "waypoints": [
         [
-          8.2,
-          11.4
+          9.6,
+          15.4
         ],
         [
-          6.0,
-          12.5
+          6.8,
+          16.5
         ]
       ]
     },
     {
       "id": "NPC-07",
-      "col": 10.4,
-      "row": 6.8,
+      "col": 12.2,
+      "row": 8.4,
       "label": "Barnaby Thorne",
       "intro": "Kuda saya terkejut masa Tuan Arthur diserang! Penumpang wanita tadi sudah lama turun di hujung jalan.",
       "questions": [
@@ -1222,8 +1801,8 @@
     },
     {
       "id": "NPC-14",
-      "col": 15.2,
-      "row": 15.2,
+      "col": 19.2,
+      "row": 19.5,
       "label": "Penjual Akhbar",
       "cost": 1,
       "paidTip": "Dengar sini, Tuan: Kassim Vance hampir muflis minggu ini! Dia bawa pisau lipat berukir huruf \"K\" ke mana-mana.",
@@ -1236,23 +1815,23 @@
       ],
       "waypoints": [
         [
-          15.2,
-          15.2
+          19.2,
+          19.5
         ],
         [
-          12.5,
-          14.5
+          15.5,
+          19.5
         ],
         [
-          15.2,
-          17.5
+          19.2,
+          22.5
         ]
       ]
     },
     {
       "id": "NPC-26",
-      "col": 20.5,
-      "row": 12.5,
+      "col": 26.5,
+      "row": 15.5,
       "label": "Pemuzik Biola",
       "intro": "Malam hujan begini, hanya alunan biola menemani bayang-bayang kota 1870...",
       "questions": [
@@ -1264,26 +1843,26 @@
     },
     {
       "id": "NPC-27",
-      "col": 3.0,
-      "row": 12.0,
+      "col": 4.0,
+      "row": 15.2,
       "label": "Wanita Berpayung",
       "transit": true,
       "intro": "Permisi, Tuan Detektif. Saya cuma ingin pulang sebelum kabus makin tebal.",
       "waypoints": [
         [
-          3.0,
-          12.0
+          4.0,
+          15.2
         ],
         [
-          22.0,
-          12.0
+          29.0,
+          15.2
         ]
       ]
     },
     {
       "id": "NPC-28",
-      "col": 13.2,
-      "row": 18.0,
+      "col": 16.5,
+      "row": 22.8,
       "label": "Budak Pengilap Kasut",
       "cost": 1,
       "paidTip": "Kasut but pelakunya berlumpur tebal dari lorong belakang kedai roti! Saiznya besar — bukan kasut tumit tinggi.",
@@ -1297,8 +1876,8 @@
     },
     {
       "id": "NPC-29",
-      "col": 18.5,
-      "row": 7.2,
+      "col": 23.0,
+      "row": 8.5,
       "label": "Penjaga Lampu Gas",
       "intro": "Lampu gas Lorong Gaslamp saya nyalakan sebelum hujan turun. Peliknya, ada bayang tinggi menutup cahaya dekat jam 11:15.",
       "questions": [
@@ -1309,35 +1888,85 @@
       ],
       "waypoints": [
         [
-          18.5,
-          7.2
+          23.0,
+          8.5
         ],
         [
-          21.5,
-          9.5
+          27.5,
+          11.2
         ],
         [
-          18.5,
-          13.5
+          23.0,
+          16.2
         ]
       ]
     },
     {
       "id": "NPC-30",
-      "col": 22.8,
-      "row": 22.8,
+      "col": 30.2,
+      "row": 30.2,
       "label": "Bayang Bertopi Tinggi",
       "shadowCameo": true,
       "intro": "Hmph... Cepat juga kau sampai, Detektif Armand. Ini baru permulaan permainan kita di bandar 1870..."
+    }
+  ],
+  "enemies": [
+    {
+      "type": "ENEMY-THUG",
+      "name": "Pengintip Lorong",
+      "col": 9.5,
+      "row": 29.5,
+      "speed": 1.12,
+      "suspicious": true,
+      "waypoints": [
+        [
+          9.5,
+          29.5
+        ],
+        [
+          15.0,
+          29.5
+        ],
+        [
+          15.0,
+          26.5
+        ],
+        [
+          9.5,
+          26.5
+        ]
+      ]
+    },
+    {
+      "type": "ENEMY-ASSASSIN",
+      "name": "Bayang Sindiket",
+      "col": 27.5,
+      "row": 28.5,
+      "speed": 1.18,
+      "suspicious": true,
+      "waypoints": [
+        [
+          27.5,
+          28.5
+        ],
+        [
+          22.0,
+          28.5
+        ],
+        [
+          22.0,
+          25.5
+        ]
+      ]
     }
   ],
   "interiors": [
     {
       "id": "kassim_shop",
       "name": "Dalam Kedai Kassim & Roti 1870",
-      "ambient": "rgba(22, 14, 8, 0.42)",
-      "mapWidth": 12,
-      "mapHeight": 12,
+      "ambient": "rgba(22, 14, 8, 0.38)",
+      "mapWidth": 14,
+      "mapHeight": 14,
       "tiles": [
         [
           "TL-22",
@@ -1351,38 +1980,14 @@
           "TL-22",
           "TL-22",
           "TL-22",
+          "TL-22",
+          "TL-22",
           "TL-22"
         ],
         [
           "TL-22",
           "TL-17",
           "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-22"
-        ],
-        [
-          "TL-22",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-22"
-        ],
-        [
-          "TL-22",
           "TL-17",
           "TL-17",
           "TL-17",
@@ -1407,18 +2012,6 @@
           "TL-17",
           "TL-17",
           "TL-17",
-          "TL-22"
-        ],
-        [
-          "TL-22",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
           "TL-17",
           "TL-17",
           "TL-22"
@@ -1427,18 +2020,6 @@
           "TL-22",
           "TL-17",
           "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-22"
-        ],
-        [
-          "TL-22",
           "TL-17",
           "TL-17",
           "TL-17",
@@ -1463,18 +2044,6 @@
           "TL-17",
           "TL-17",
           "TL-17",
-          "TL-22"
-        ],
-        [
-          "TL-22",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
-          "TL-17",
           "TL-17",
           "TL-17",
           "TL-22"
@@ -1491,9 +2060,125 @@
           "TL-17",
           "TL-17",
           "TL-17",
+          "TL-17",
+          "TL-17",
           "TL-22"
         ],
         [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-17",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-22",
           "TL-22",
           "TL-22",
           "TL-22",
@@ -1509,15 +2194,15 @@
         ]
       ],
       "spawn": {
-        "col": 5.5,
-        "row": 9.2,
+        "col": 6.5,
+        "row": 11.2,
         "dir": "N"
       },
       "exitDoor": {
-        "col": 5,
-        "row": 10,
-        "returnCol": 17.5,
-        "returnRow": 6.2
+        "col": 6,
+        "row": 12,
+        "returnCol": 22.5,
+        "returnRow": 5.4
       },
       "props": [
         {
@@ -1526,49 +2211,97 @@
           "row": 1
         },
         {
-          "id": "P-55",
-          "col": 7,
-          "row": 2
+          "id": "P-87",
+          "col": 6,
+          "row": 1,
+          "elevY": 18,
+          "scale": 0.88
         },
         {
           "id": "P-56",
-          "col": 9,
+          "col": 10,
           "row": 1
         },
         {
-          "id": "P-40",
-          "col": 1,
-          "row": 4
+          "id": "P-55",
+          "col": 8,
+          "row": 2
+        },
+        {
+          "id": "P-86",
+          "col": 8,
+          "row": 2,
+          "elevY": 23,
+          "scale": 0.72
+        },
+        {
+          "id": "P-89",
+          "col": 9,
+          "row": 2,
+          "elevY": 23,
+          "scale": 0.66
         },
         {
           "id": "P-40",
           "col": 1,
-          "row": 6
+          "row": 5
+        },
+        {
+          "id": "P-40",
+          "col": 1,
+          "row": 7
+        },
+        {
+          "id": "P-42",
+          "col": 1,
+          "row": 9
+        },
+        {
+          "id": "P-84",
+          "col": 2,
+          "row": 5,
+          "elevY": 15,
+          "scale": 0.72
         },
         {
           "id": "P-52",
           "col": 4,
-          "row": 5
+          "row": 6
         },
         {
           "id": "P-53",
           "col": 5,
-          "row": 5
-        },
-        {
-          "id": "P-86",
-          "col": 7,
-          "row": 3
-        },
-        {
-          "id": "P-87",
-          "col": 5,
-          "row": 1
+          "row": 6
         },
         {
           "id": "P-89",
           "col": 4,
-          "row": 6
+          "row": 6,
+          "elevY": 26,
+          "scale": 0.68
+        },
+        {
+          "id": "P-52",
+          "col": 9,
+          "row": 7
+        },
+        {
+          "id": "P-53",
+          "col": 10,
+          "row": 7
+        },
+        {
+          "id": "P-86",
+          "col": 9,
+          "row": 7,
+          "elevY": 26,
+          "scale": 0.7
+        },
+        {
+          "id": "P-96",
+          "col": 11,
+          "row": 4,
+          "scale": 0.9
         }
       ],
       "evidence": [
@@ -1583,8 +2316,8 @@
       "coins": [
         {
           "id": "C1-IN1",
-          "col": 9,
-          "row": 8
+          "col": 11,
+          "row": 10
         }
       ],
       "npcs": []
@@ -1592,9 +2325,9 @@
     {
       "id": "telegraph_office",
       "name": "Pejabat Telegraf & Pos",
-      "ambient": "rgba(12, 16, 26, 0.44)",
-      "mapWidth": 12,
-      "mapHeight": 12,
+      "ambient": "rgba(12, 16, 26, 0.40)",
+      "mapWidth": 14,
+      "mapHeight": 14,
       "tiles": [
         [
           "TL-22",
@@ -1608,38 +2341,14 @@
           "TL-22",
           "TL-22",
           "TL-22",
+          "TL-22",
+          "TL-22",
           "TL-22"
         ],
         [
           "TL-22",
           "TL-16",
           "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-22"
-        ],
-        [
-          "TL-22",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-22"
-        ],
-        [
-          "TL-22",
           "TL-16",
           "TL-16",
           "TL-16",
@@ -1664,18 +2373,6 @@
           "TL-16",
           "TL-16",
           "TL-16",
-          "TL-22"
-        ],
-        [
-          "TL-22",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
           "TL-16",
           "TL-16",
           "TL-22"
@@ -1684,18 +2381,6 @@
           "TL-22",
           "TL-16",
           "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-22"
-        ],
-        [
-          "TL-22",
           "TL-16",
           "TL-16",
           "TL-16",
@@ -1720,18 +2405,6 @@
           "TL-16",
           "TL-16",
           "TL-16",
-          "TL-22"
-        ],
-        [
-          "TL-22",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
-          "TL-16",
           "TL-16",
           "TL-16",
           "TL-22"
@@ -1748,9 +2421,125 @@
           "TL-16",
           "TL-16",
           "TL-16",
+          "TL-16",
+          "TL-16",
           "TL-22"
         ],
         [
+          "TL-22",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-16",
+          "TL-22"
+        ],
+        [
+          "TL-22",
+          "TL-22",
           "TL-22",
           "TL-22",
           "TL-22",
@@ -1766,36 +2555,54 @@
         ]
       ],
       "spawn": {
-        "col": 5.5,
-        "row": 9.2,
+        "col": 6.5,
+        "row": 11.2,
         "dir": "N"
       },
       "exitDoor": {
-        "col": 5,
-        "row": 10,
-        "returnCol": 3.5,
-        "returnRow": 18
+        "col": 6,
+        "row": 12,
+        "returnCol": 4.5,
+        "returnRow": 24.4
       },
       "props": [
         {
-          "id": "P-55",
-          "col": 4,
-          "row": 2
+          "id": "P-88",
+          "col": 2,
+          "row": 1,
+          "elevY": 18,
+          "scale": 0.92
+        },
+        {
+          "id": "P-87",
+          "col": 6,
+          "row": 1,
+          "elevY": 18,
+          "scale": 0.88
         },
         {
           "id": "P-54",
-          "col": 8,
+          "col": 10,
           "row": 1
         },
         {
-          "id": "P-88",
-          "col": 2,
-          "row": 1
+          "id": "P-55",
+          "col": 5,
+          "row": 3
         },
         {
           "id": "P-86",
           "col": 5,
-          "row": 3
+          "row": 3,
+          "elevY": 23,
+          "scale": 0.72
+        },
+        {
+          "id": "P-91",
+          "col": 6,
+          "row": 3,
+          "elevY": 23,
+          "scale": 0.64
         },
         {
           "id": "P-52",
@@ -1804,23 +2611,52 @@
         },
         {
           "id": "P-53",
-          "col": 8,
+          "col": 3,
           "row": 6
+        },
+        {
+          "id": "P-89",
+          "col": 2,
+          "row": 6,
+          "elevY": 26,
+          "scale": 0.66
+        },
+        {
+          "id": "P-52",
+          "col": 9,
+          "row": 7
+        },
+        {
+          "id": "P-53",
+          "col": 10,
+          "row": 7
+        },
+        {
+          "id": "P-82",
+          "col": 9,
+          "row": 7,
+          "elevY": 26,
+          "scale": 0.65
+        },
+        {
+          "id": "P-56",
+          "col": 11,
+          "row": 3
         }
       ],
       "evidence": [],
       "coins": [
         {
           "id": "C1-IN2",
-          "col": 7,
+          "col": 9,
           "row": 5
         }
       ],
       "npcs": [
         {
           "id": "NPC-06",
-          "col": 6.2,
-          "row": 4.5,
+          "col": 7.4,
+          "row": 5.2,
           "label": "Saksi: Clara Bell (Telegraf)",
           "intro": "Tuan Detektif, saya terjumpa resit kereta kuda basah di tepi parit besi. Ia jelas milik Cik Sophia yang turun jam 11:00 malam.",
           "questions": [
@@ -1831,12 +2667,12 @@
           ],
           "waypoints": [
             [
-              6.2,
-              4.5
+              7.4,
+              5.2
             ],
             [
-              4.2,
-              4.5
+              4.5,
+              5.2
             ]
           ]
         }
@@ -1856,31 +2692,5 @@
     ],
     "confession": "Dia mahu merampas kedai saya esok pagi... Saya tak ada pilihan lain!",
     "epilogueNote": "Alibi Kassim Vance runtuh sepenuhnya. Konstabel Miller menahan beliau sementara petunjuk rahsia menunjuk ke arah Dermaga Kabus."
-  },
-  "enemies": [
-    {
-      "id": "E1-1",
-      "type": "ENEMY-THUG",
-      "name": "Penyerang Lorong",
-      "col": 8.5,
-      "row": 22.0,
-      "speed": 1.05,
-      "waypoints": [
-        [
-          5.5,
-          22.0
-        ],
-        [
-          15.5,
-          22.0
-        ]
-      ],
-      "passive": true
-    }
-  ],
-  "showdown": {
-    "weapon": "Pisau Lipat Berdarah",
-    "rounds": 2,
-    "windowSec": 2.4
   }
 }

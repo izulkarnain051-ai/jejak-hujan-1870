@@ -33,7 +33,10 @@ export class PlayerController {
     this.frameIdx = 0;
     this.animTimer = 0;
     this.stateHoldTimer = 0;
-    this.baseSpeed = 3.55;
+    this.baseSpeed = 2.35;
+    this.vx = 0;
+    this.vy = 0;
+    this.walkCycle = 0;
     this.radius = 0.24;
     this.target = null;
     this.keys = new Set();
@@ -41,8 +44,9 @@ export class PlayerController {
     this.lastStepFrame = -1;
     this.footprints = [];
     this.footprintTimer = 0;
+    this.splashTimer = 0;
 
-    // Combat & survival state (v3.0)
+    // Combat, survival & Detective Sense abilities (v6.0)
     this.maxHp = 5;
     this.hp = 5;
     this.invulnTimer = 0;
@@ -51,6 +55,8 @@ export class PlayerController {
     this.dodgeDir = { dc: 0, dr: -1 };
     this.flareTimer = 0;
     this.flareCooldown = 0;
+    this.senseTimer = 0;
+    this.senseCooldown = 0;
     this.hurtTimer = 0;
   }
 
@@ -62,6 +68,9 @@ export class PlayerController {
     this.frameIdx = 0;
     this.animTimer = 0;
     this.stateHoldTimer = 0;
+    this.vx = 0;
+    this.vy = 0;
+    this.walkCycle = 0;
     this.target = null;
     this.footprints = [];
     this.lastStepFrame = -1;
@@ -73,11 +82,22 @@ export class PlayerController {
       this.invulnTimer = 0;
       this.dodgeCooldown = 0;
       this.flareCooldown = 0;
+      this.senseTimer = 0;
+      this.senseCooldown = 0;
     }
   }
 
   getLanternVector() {
     return SCREEN_VEC_FROM_DIR[this.dir] || SCREEN_VEC_FROM_DIR.S;
+  }
+
+  triggerSense(engine) {
+    if (this.senseCooldown > 0 || this.senseTimer > 0) return false;
+    this.senseTimer = 6.5;
+    this.senseCooldown = 10.0;
+    this.assets.playSfx('sense');
+    if (engine && engine.onSenseTriggered) engine.onSenseTriggered();
+    return true;
   }
 
   triggerDodge() {
@@ -165,7 +185,10 @@ export class PlayerController {
     if (this.dodgeCooldown > 0) this.dodgeCooldown = Math.max(0, this.dodgeCooldown - dt);
     if (this.flareCooldown > 0) this.flareCooldown = Math.max(0, this.flareCooldown - dt);
     if (this.flareTimer > 0) this.flareTimer = Math.max(0, this.flareTimer - dt);
+    if (this.senseTimer > 0) this.senseTimer = Math.max(0, this.senseTimer - dt);
+    if (this.senseCooldown > 0) this.senseCooldown = Math.max(0, this.senseCooldown - dt);
     if (this.hurtTimer > 0) this.hurtTimer = Math.max(0, this.hurtTimer - dt);
+    if (this.splashTimer > 0) this.splashTimer = Math.max(0, this.splashTimer - dt);
 
     for (let i = this.footprints.length - 1; i >= 0; i--) {
       this.footprints[i].life -= dt;
@@ -175,18 +198,21 @@ export class PlayerController {
     // Dodge roll dash
     if (this.dodgeTimer > 0) {
       this.dodgeTimer = Math.max(0, this.dodgeTimer - dt);
-      const dash = this.baseSpeed * 2.45 * dt;
+      const dash = this.baseSpeed * 2.55 * dt;
       const nc = this.col + this.dodgeDir.dc * dash;
       const nr = this.row + this.dodgeDir.dr * dash;
       if (engine.isWalkable(nc, this.row, this.radius)) this.col = nc;
       if (engine.isWalkable(this.col, nr, this.radius)) this.row = nr;
       this.state = 'walk';
+      this.walkCycle += dt * 11;
       this._stepAnimation(dt, engine, engine.getTileAt(this.col, this.row));
       return;
     }
 
     if (this.stateHoldTimer > 0) {
       this.stateHoldTimer -= dt;
+      this.vx *= Math.exp(-dt * 12);
+      this.vy *= Math.exp(-dt * 12);
       this._stepAnimation(dt, engine, null);
       if (this.stateHoldTimer <= 0) {
         this.state = 'idle';
@@ -196,7 +222,7 @@ export class PlayerController {
       return;
     }
 
-    let moving = false;
+    let wantInput = false;
     let dc = 0;
     let dr = 0;
 
@@ -209,12 +235,12 @@ export class PlayerController {
         dr = delta.dr;
         const newDir = DIR_FROM_SCREEN(Math.sign(sx), Math.sign(sy));
         if (newDir) this.dir = newDir;
-        moving = true;
+        wantInput = true;
       } else if (this.target) {
         const dx = this.target.col - this.col;
         const dy = this.target.row - this.row;
         const dist = Math.hypot(dx, dy);
-        if (dist < 0.25) {
+        if (dist < 0.28) {
           const cb = this.target.onArrive;
           this.target = null;
           if (cb) cb();
@@ -227,28 +253,45 @@ export class PlayerController {
           const ry = Math.abs(isoY) > 0.35 ? Math.sign(isoY) : 0;
           const newDir = DIR_FROM_SCREEN(rx, ry);
           if (newDir) this.dir = newDir;
-          moving = true;
+          wantInput = true;
         }
       }
     }
 
     const currentTile = engine.getTileAt(this.col, this.row);
-    const speedMult = currentTile && currentTile.speed ? currentTile.speed : 1.0;
+    const speedMult = (currentTile && currentTile.speed ? currentTile.speed : 1.0) * (this.senseTimer > 0 ? 1.18 : 1.0);
+    const targetVx = wantInput ? dc * this.baseSpeed * speedMult : 0;
+    const targetVy = wantInput ? dr * this.baseSpeed * speedMult : 0;
 
-    if (moving) {
+    // Smooth 60Hz+ acceleration & braking inertia
+    const accelRate = wantInput ? 11.5 : 13.5;
+    const blend = 1 - Math.exp(-dt * accelRate);
+    this.vx += (targetVx - this.vx) * blend;
+    this.vy += (targetVy - this.vy) * blend;
+    if (!wantInput && Math.hypot(this.vx, this.vy) < 0.04) {
+      this.vx = 0;
+      this.vy = 0;
+    }
+
+    const curSpeed = Math.hypot(this.vx, this.vy);
+    if (curSpeed > 0.06) {
       this.state = 'walk';
-      const stepDist = this.baseSpeed * speedMult * dt;
-      const nextCol = this.col + dc * stepDist;
-      const nextRow = this.row + dr * stepDist;
+      this.walkCycle += dt * (4.2 + curSpeed * 1.45);
+      const nextCol = this.col + this.vx * dt;
+      const nextRow = this.row + this.vy * dt;
 
       let moved = false;
       if (engine.isWalkable(nextCol, this.row, this.radius)) {
         this.col = nextCol;
         moved = true;
+      } else {
+        this.vx = 0;
       }
       if (engine.isWalkable(this.col, nextRow, this.radius)) {
         this.row = nextRow;
         moved = true;
+      } else {
+        this.vy = 0;
       }
       if (!moved && this.target) {
         const dist = Math.hypot(this.target.col - this.col, this.target.row - this.row);
@@ -263,12 +306,17 @@ export class PlayerController {
 
       if (moved && currentTile) {
         if (currentTile.effect === 'ripple' || currentTile.effect === 'blood_ripple') {
-          engine.spawnRipple(this.col, this.row, currentTile.effect === 'blood_ripple');
+          if (this.splashTimer <= 0) {
+            this.splashTimer = 0.24;
+            if (engine.spawnPuddleSplash) engine.spawnPuddleSplash(this.col, this.row, currentTile.effect === 'blood_ripple');
+            else engine.spawnRipple(this.col, this.row, currentTile.effect === 'blood_ripple');
+            this.assets.playSfx('splash');
+          }
         } else if (currentTile.effect === 'mud_print') {
           this.footprintTimer -= dt;
           if (this.footprintTimer <= 0) {
-            this.footprintTimer = 0.2;
-            this.footprints.push({ col: this.col, row: this.row, life: 4.0, maxLife: 4.0 });
+            this.footprintTimer = 0.24;
+            this.footprints.push({ col: this.col, row: this.row, life: 4.5, maxLife: 4.5 });
           }
         }
       }

@@ -81,6 +81,19 @@ class JejakHujanApp {
   }
 
   _updateCooldownButtons() {
+    const sBtn = document.getElementById('btn-sense');
+    if (sBtn) {
+      if (this.player.senseTimer > 0) {
+        sBtn.disabled = false;
+        sBtn.classList.add('active');
+        sBtn.textContent = `DERIA ${this.player.senseTimer.toFixed(1)}s`;
+      } else {
+        sBtn.classList.remove('active');
+        const cd = this.player.senseCooldown;
+        sBtn.disabled = cd > 0;
+        sBtn.textContent = cd > 0 ? `DERIA ${cd.toFixed(1)}s` : 'DERIA [Q]';
+      }
+    }
     const dBtn = document.getElementById('btn-dodge');
     const fBtn = document.getElementById('btn-flare');
     if (dBtn) {
@@ -134,7 +147,9 @@ class JejakHujanApp {
 
   _registerServiceWorker() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
     }
   }
 
@@ -152,6 +167,11 @@ class JejakHujanApp {
       if (e.code === 'KeyE' || e.code === 'Space') {
         if (this.dialogue.mode === 'npc') this.dialogue.finishTyping();
         else if (!this.engine.locked) { this.assets.unlockAudio(); this.engine.interactNearest(); }
+      } else if (e.code === 'KeyQ') {
+        if (!this.engine.locked) {
+          this.assets.unlockAudio();
+          if (this.player.triggerSense(this.engine)) this.showToast('🔍 Deria Detektif Aktif — menjejaki bukti, pintu & ancaman!');
+        }
       } else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
         if (!this.engine.locked) { this.assets.unlockAudio(); this.player.triggerDodge(); }
       } else if (e.code === 'KeyF') {
@@ -186,6 +206,13 @@ class JejakHujanApp {
         if (!this.engine.interactNearest()) this.showToast('Hampiri bukti, pintu bercahaya, atau watak.');
       });
     }
+    const sBtn = document.getElementById('btn-sense');
+    if (sBtn) sBtn.addEventListener('click', () => {
+      this.assets.unlockAudio();
+      if (!this.engine.locked && this.player.triggerSense(this.engine)) {
+        this.showToast('🔍 Deria Detektif Aktif — menjejaki bukti, pintu & ancaman!');
+      }
+    });
     const pBtn = document.getElementById('btn-call-police');
     if (pBtn) pBtn.addEventListener('click', () => { this.assets.unlockAudio(); if (!this.engine.locked) this.handleCallPolice(); });
     const dBtn = document.getElementById('btn-dodge');

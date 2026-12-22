@@ -143,7 +143,7 @@
         "h": 442
       },
       "anchorX": 87,
-      "anchorY": 432
+      "anchorY": 420
     },
     {
       "id": "P-08",
@@ -151,7 +151,7 @@
       "category": "building",
       "gridW": 3,
       "gridH": 1,
-      "solid": true,
+      "solid": false,
       "description": "Tiang batu berukir, daun pintu separa terbuka (Babak 5).",
       "sheet": "buildings",
       "renderScale": 0.5,
@@ -1027,7 +1027,7 @@
       "solid": true,
       "description": "Perabot dalaman pejabat & dewan makan.",
       "sheet": "props",
-      "renderScale": 0.5,
+      "renderScale": 0.36,
       "spriteRect": {
         "x": 944,
         "y": 825,

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jejak-hujan-1870-v5';
+const CACHE_NAME = 'jejak-hujan-1870-v6.1';
 
 const CORE_ASSETS = [
   './',
@@ -61,6 +61,32 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/sw.js')) return;
+
+  const isCodeOrData =
+    request.mode === 'navigate' ||
+    /\.(html|css|js|json)(\?|$)/i.test(url.pathname);
+
+  if (isCodeOrData) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(request).then((cached) => {
+            if (cached) return cached;
+            if (request.mode === 'navigate') return caches.match('./index.html');
+            return new Response('', { status: 503, statusText: 'Offline' });
+          })
+        )
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((cached) => {
@@ -73,10 +99,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => {
-          if (request.mode === 'navigate') return caches.match('./index.html');
-          return new Response('', { status: 503, statusText: 'Offline' });
-        });
+        .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
     })
   );
 });

@@ -132,7 +132,10 @@
         "w": 160,
         "h": 160
       }
-    }
+    },
+    "gender": "male",
+    "voicePitch": 0.86,
+    "voiceRate": 0.96
   },
   "npcSheet": {
     "sheet": "./assets/sprites/npcs.png",
@@ -173,7 +176,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.28,
+      "voiceRate": 0.98
     },
     {
       "id": "NPC-02",
@@ -204,7 +210,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.94,
+      "voiceRate": 0.98
     },
     {
       "id": "NPC-03",
@@ -239,7 +248,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.82,
+      "voiceRate": 0.98
     },
     {
       "id": "NPC-04",
@@ -274,7 +286,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.78,
+      "voiceRate": 0.9
     },
     {
       "id": "NPC-05",
@@ -305,7 +320,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.8,
+      "voiceRate": 0.92
     },
     {
       "id": "NPC-06",
@@ -336,7 +354,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.36,
+      "voiceRate": 1.02
     },
     {
       "id": "NPC-07",
@@ -367,7 +388,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.84,
+      "voiceRate": 0.95
     },
     {
       "id": "NPC-08",
@@ -399,7 +423,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.86,
+      "voiceRate": 0.94
     },
     {
       "id": "NPC-09",
@@ -431,7 +458,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.76,
+      "voiceRate": 0.9
     },
     {
       "id": "NPC-10",
@@ -462,7 +492,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.22,
+      "voiceRate": 1.0
     },
     {
       "id": "NPC-11",
@@ -493,7 +526,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.8,
+      "voiceRate": 0.92
     },
     {
       "id": "NPC-12",
@@ -524,7 +560,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.26,
+      "voiceRate": 0.98
     },
     {
       "id": "NPC-13",
@@ -555,7 +594,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.78,
+      "voiceRate": 0.94
     },
     {
       "id": "NPC-14",
@@ -589,7 +631,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 1.16,
+      "voiceRate": 1.06
     },
     {
       "id": "NPC-15",
@@ -620,7 +665,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.2,
+      "voiceRate": 0.92
     },
     {
       "id": "NPC-16",
@@ -651,7 +699,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.92,
+      "voiceRate": 0.94
     },
     {
       "id": "NPC-17",
@@ -682,7 +733,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.8,
+      "voiceRate": 0.88
     },
     {
       "id": "NPC-18",
@@ -713,7 +767,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.18,
+      "voiceRate": 0.94
     },
     {
       "id": "NPC-19",
@@ -744,7 +801,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.86,
+      "voiceRate": 0.96
     },
     {
       "id": "NPC-20",
@@ -775,7 +835,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.3,
+      "voiceRate": 0.98
     },
     {
       "id": "NPC-21",
@@ -806,7 +869,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.79,
+      "voiceRate": 0.9
     },
     {
       "id": "NPC-22",
@@ -837,7 +903,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.84,
+      "voiceRate": 0.94
     },
     {
       "id": "NPC-23",
@@ -868,7 +937,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.82,
+      "voiceRate": 0.86
     },
     {
       "id": "NPC-24",
@@ -899,7 +971,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.77,
+      "voiceRate": 0.9
     },
     {
       "id": "NPC-25",
@@ -930,7 +1005,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.1,
+      "voiceRate": 0.86
     },
     {
       "id": "NPC-26",
@@ -962,7 +1040,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.94,
+      "voiceRate": 0.96
     },
     {
       "id": "NPC-27",
@@ -995,7 +1076,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.22,
+      "voiceRate": 0.92
     },
     {
       "id": "NPC-28",
@@ -1028,7 +1112,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 1.18,
+      "voiceRate": 1.05
     },
     {
       "id": "NPC-29",
@@ -1060,7 +1147,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.82,
+      "voiceRate": 0.9
     },
     {
       "id": "NPC-30",
@@ -1096,7 +1186,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.74,
+      "voiceRate": 0.84
     },
     {
       "id": "ENEMY-THUG",
@@ -1129,7 +1222,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.78,
+      "voiceRate": 0.94
     },
     {
       "id": "ENEMY-ASSASSIN",
@@ -1163,7 +1259,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.82,
+      "voiceRate": 0.96
     },
     {
       "id": "VILLAIN-NPC-02",
@@ -1190,7 +1289,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.82,
+      "voiceRate": 1.02
     },
     {
       "id": "VILLAIN-NPC-10",
@@ -1217,7 +1319,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.12,
+      "voiceRate": 1.02
     },
     {
       "id": "VILLAIN-NPC-16",
@@ -1244,7 +1349,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.84,
+      "voiceRate": 1.0
     },
     {
       "id": "VILLAIN-NPC-20",
@@ -1271,7 +1379,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "female",
+      "voicePitch": 1.18,
+      "voiceRate": 1.02
     },
     {
       "id": "VILLAIN-NPC-24",
@@ -1298,7 +1409,10 @@
           "w": 160,
           "h": 160
         }
-      }
+      },
+      "gender": "male",
+      "voicePitch": 0.72,
+      "voiceRate": 0.92
     }
   ],
   "portraitSheet": "./assets/sprites/portraits.png"
