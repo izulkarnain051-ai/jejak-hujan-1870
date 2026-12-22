@@ -16,13 +16,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 0,
-        "w": 512,
-        "h": 460
+        "x": 8,
+        "y": 8,
+        "w": 396,
+        "h": 572
       },
-      "anchorX": 288,
-      "anchorY": 446
+      "anchorX": 227,
+      "anchorY": 562
     },
     {
       "id": "P-02",
@@ -35,13 +35,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 516,
-        "y": 0,
-        "w": 384,
-        "h": 325
+        "x": 1798,
+        "y": 588,
+        "w": 344,
+        "h": 397
       },
-      "anchorX": 224,
-      "anchorY": 311
+      "anchorX": 205,
+      "anchorY": 387
     },
     {
       "id": "P-03",
@@ -54,13 +54,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 904,
-        "y": 0,
-        "w": 448,
-        "h": 357
+        "x": 560,
+        "y": 588,
+        "w": 411,
+        "h": 454
       },
-      "anchorX": 224,
-      "anchorY": 343
+      "anchorX": 209,
+      "anchorY": 444
     },
     {
       "id": "P-04",
@@ -73,13 +73,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1356,
-        "y": 0,
-        "w": 320,
-        "h": 293
+        "x": 1132,
+        "y": 1090,
+        "w": 278,
+        "h": 286
       },
-      "anchorX": 160,
-      "anchorY": 279
+      "anchorX": 151,
+      "anchorY": 276
     },
     {
       "id": "P-05",
@@ -92,13 +92,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1680,
-        "y": 0,
-        "w": 320,
-        "h": 293
+        "x": 846,
+        "y": 1090,
+        "w": 278,
+        "h": 287
       },
-      "anchorX": 160,
-      "anchorY": 279
+      "anchorX": 146,
+      "anchorY": 277
     },
     {
       "id": "P-06",
@@ -111,13 +111,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 464,
-        "w": 576,
-        "h": 421
+        "x": 8,
+        "y": 588,
+        "w": 544,
+        "h": 494
       },
-      "anchorX": 352,
-      "anchorY": 407
+      "anchorX": 315,
+      "anchorY": 484
     },
     {
       "id": "P-07",
@@ -128,22 +128,22 @@
       "solid": true,
       "description": "Menara batu bulat dengan cahaya kuning berputar di puncak.",
       "light": {
-        "radius": 110,
+        "radius": 118,
         "color": "#ffe066",
         "flicker": 0.04,
         "rotating": true,
-        "offsetY": -100
+        "offsetY": -309
       },
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 580,
-        "y": 464,
-        "w": 320,
-        "h": 338
+        "x": 979,
+        "y": 588,
+        "w": 178,
+        "h": 442
       },
-      "anchorX": 160,
-      "anchorY": 324
+      "anchorX": 87,
+      "anchorY": 432
     },
     {
       "id": "P-08",
@@ -156,13 +156,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 904,
-        "y": 464,
-        "w": 320,
-        "h": 293
+        "x": 1668,
+        "y": 1090,
+        "w": 268,
+        "h": 263
       },
-      "anchorX": 224,
-      "anchorY": 279
+      "anchorX": 212,
+      "anchorY": 253
     },
     {
       "id": "P-09",
@@ -175,13 +175,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1228,
-        "y": 464,
-        "w": 640,
-        "h": 524
+        "x": 412,
+        "y": 8,
+        "w": 504,
+        "h": 572
       },
-      "anchorX": 416,
-      "anchorY": 510
+      "anchorX": 310,
+      "anchorY": 562
     },
     {
       "id": "P-10",
@@ -194,13 +194,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 992,
-        "w": 640,
-        "h": 558
+        "x": 924,
+        "y": 8,
+        "w": 502,
+        "h": 572
       },
-      "anchorX": 352,
-      "anchorY": 544
+      "anchorX": 272,
+      "anchorY": 562
     },
     {
       "id": "P-11",
@@ -213,13 +213,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 644,
-        "y": 992,
-        "w": 448,
-        "h": 402
+        "x": 1434,
+        "y": 8,
+        "w": 411,
+        "h": 503
       },
-      "anchorX": 224,
-      "anchorY": 388
+      "anchorX": 196,
+      "anchorY": 493
     },
     {
       "id": "P-12",
@@ -232,13 +232,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1096,
-        "y": 992,
-        "w": 320,
-        "h": 293
+        "x": 8,
+        "y": 1090,
+        "w": 278,
+        "h": 359
       },
-      "anchorX": 160,
-      "anchorY": 279
+      "anchorX": 138,
+      "anchorY": 349
     },
     {
       "id": "P-13",
@@ -251,13 +251,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1420,
-        "y": 992,
-        "w": 320,
-        "h": 293
+        "x": 570,
+        "y": 1090,
+        "w": 268,
+        "h": 299
       },
-      "anchorX": 224,
-      "anchorY": 279
+      "anchorX": 192,
+      "anchorY": 289
     },
     {
       "id": "P-14",
@@ -270,13 +270,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1744,
-        "y": 992,
-        "w": 256,
-        "h": 261
+        "x": 1944,
+        "y": 1090,
+        "w": 204,
+        "h": 231
       },
-      "anchorX": 160,
-      "anchorY": 247
+      "anchorX": 146,
+      "anchorY": 221
     },
     {
       "id": "P-15",
@@ -289,13 +289,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 1554,
-        "w": 256,
-        "h": 261
+        "x": 8,
+        "y": 1457,
+        "w": 204,
+        "h": 198
       },
-      "anchorX": 160,
-      "anchorY": 247
+      "anchorX": 150,
+      "anchorY": 188
     },
     {
       "id": "P-16",
@@ -308,13 +308,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 260,
-        "y": 1554,
-        "w": 320,
-        "h": 293
+        "x": 1418,
+        "y": 1090,
+        "w": 242,
+        "h": 275
       },
-      "anchorX": 160,
-      "anchorY": 279
+      "anchorX": 116,
+      "anchorY": 265
     },
     {
       "id": "P-17",
@@ -327,13 +327,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 584,
-        "y": 1554,
-        "w": 320,
-        "h": 293
+        "x": 294,
+        "y": 1090,
+        "w": 268,
+        "h": 305
       },
-      "anchorX": 224,
-      "anchorY": 279
+      "anchorX": 193,
+      "anchorY": 295
     },
     {
       "id": "P-18",
@@ -346,13 +346,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 908,
-        "y": 1554,
-        "w": 200,
-        "h": 229
+        "x": 220,
+        "y": 1457,
+        "w": 94,
+        "h": 103
       },
-      "anchorX": 100,
-      "anchorY": 215
+      "anchorX": 47,
+      "anchorY": 93
     },
     {
       "id": "P-19",
@@ -365,13 +365,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1112,
-        "y": 1554,
-        "w": 448,
-        "h": 357
+        "x": 1379,
+        "y": 588,
+        "w": 411,
+        "h": 418
       },
-      "anchorX": 288,
-      "anchorY": 343
+      "anchorX": 260,
+      "anchorY": 408
     },
     {
       "id": "P-20",
@@ -384,13 +384,13 @@
       "sheet": "buildings",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1564,
-        "y": 1554,
-        "w": 320,
-        "h": 338
+        "x": 1165,
+        "y": 588,
+        "w": 206,
+        "h": 442
       },
-      "anchorX": 160,
-      "anchorY": 324
+      "anchorX": 103,
+      "anchorY": 432
     },
     {
       "id": "P-21",
@@ -403,13 +403,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 0,
-        "w": 312,
-        "h": 304
+        "x": 456,
+        "y": 555,
+        "w": 325,
+        "h": 256
       },
-      "anchorX": 156,
-      "anchorY": 290
+      "anchorX": 216,
+      "anchorY": 246
     },
     {
       "id": "P-22",
@@ -422,13 +422,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 316,
-        "y": 0,
-        "w": 312,
-        "h": 244
+        "x": 1378,
+        "y": 8,
+        "w": 325,
+        "h": 307
       },
-      "anchorX": 156,
-      "anchorY": 230
+      "anchorX": 184,
+      "anchorY": 297
     },
     {
       "id": "P-23",
@@ -441,13 +441,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 632,
-        "y": 0,
-        "w": 200,
-        "h": 188
+        "x": 1169,
+        "y": 825,
+        "w": 188,
+        "h": 139
       },
       "anchorX": 100,
-      "anchorY": 174
+      "anchorY": 129
     },
     {
       "id": "P-24",
@@ -460,13 +460,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 836,
-        "y": 0,
-        "w": 256,
-        "h": 216
+        "x": 596,
+        "y": 825,
+        "w": 262,
+        "h": 167
       },
-      "anchorX": 128,
-      "anchorY": 202
+      "anchorX": 200,
+      "anchorY": 157
     },
     {
       "id": "P-25",
@@ -479,13 +479,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1096,
-        "y": 0,
-        "w": 480,
-        "h": 388
+        "x": 8,
+        "y": 8,
+        "w": 544,
+        "h": 539
       },
-      "anchorX": 240,
-      "anchorY": 374
+      "anchorX": 412,
+      "anchorY": 529
     },
     {
       "id": "P-26",
@@ -498,13 +498,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1580,
-        "y": 0,
-        "w": 144,
-        "h": 160
+        "x": 1406,
+        "y": 1025,
+        "w": 98,
+        "h": 82
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 34,
+      "anchorY": 73
     },
     {
       "id": "P-27",
@@ -517,13 +517,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 392,
-        "w": 424,
-        "h": 360
+        "x": 560,
+        "y": 8,
+        "w": 477,
+        "h": 392
       },
-      "anchorX": 212,
-      "anchorY": 346
+      "anchorX": 334,
+      "anchorY": 382
     },
     {
       "id": "P-28",
@@ -536,13 +536,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 428,
-        "y": 392,
-        "w": 144,
-        "h": 160
+        "x": 1050,
+        "y": 825,
+        "w": 111,
+        "h": 144
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 46,
+      "anchorY": 135
     },
     {
       "id": "P-29",
@@ -555,13 +555,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 576,
-        "y": 392,
-        "w": 312,
-        "h": 304
+        "x": 1045,
+        "y": 8,
+        "w": 325,
+        "h": 318
       },
-      "anchorX": 156,
-      "anchorY": 290
+      "anchorX": 194,
+      "anchorY": 308
     },
     {
       "id": "P-30",
@@ -574,13 +574,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 892,
-        "y": 392,
-        "w": 200,
-        "h": 188
+        "x": 204,
+        "y": 825,
+        "w": 188,
+        "h": 185
       },
-      "anchorX": 100,
-      "anchorY": 174
+      "anchorX": 117,
+      "anchorY": 175
     },
     {
       "id": "P-31",
@@ -593,13 +593,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1096,
-        "y": 392,
-        "w": 144,
-        "h": 160
+        "x": 1451,
+        "y": 825,
+        "w": 98,
+        "h": 136
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 44,
+      "anchorY": 127
     },
     {
       "id": "P-32",
@@ -612,13 +612,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1244,
-        "y": 392,
-        "w": 144,
-        "h": 160
+        "x": 1934,
+        "y": 1025,
+        "w": 74,
+        "h": 64
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 37,
+      "anchorY": 55
     },
     {
       "id": "P-33",
@@ -631,13 +631,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1392,
-        "y": 392,
-        "w": 144,
-        "h": 160
+        "x": 1316,
+        "y": 1025,
+        "w": 82,
+        "h": 87
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 38,
+      "anchorY": 78
     },
     {
       "id": "P-34",
@@ -650,13 +650,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1540,
-        "y": 392,
-        "w": 144,
-        "h": 160
+        "x": 1014,
+        "y": 1025,
+        "w": 82,
+        "h": 92
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 41,
+      "anchorY": 83
     },
     {
       "id": "P-35",
@@ -669,13 +669,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1688,
-        "y": 392,
-        "w": 256,
-        "h": 216
+        "x": 1203,
+        "y": 555,
+        "w": 262,
+        "h": 205
       },
-      "anchorX": 128,
-      "anchorY": 202
+      "anchorX": 116,
+      "anchorY": 195
     },
     {
       "id": "P-36",
@@ -686,21 +686,21 @@
       "solid": true,
       "description": "Besi tempa hitam; memancarkan cahaya kuning bulat radius 90px.",
       "light": {
-        "radius": 90,
-        "color": "#ffcc66",
-        "flicker": 0.05,
-        "offsetY": -64
+        "radius": 100,
+        "color": "#ffd166",
+        "flicker": 0.06,
+        "offsetY": -168
       },
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 756,
-        "w": 144,
-        "h": 220
+        "x": 789,
+        "y": 555,
+        "w": 76,
+        "h": 222
       },
-      "anchorX": 72,
-      "anchorY": 206
+      "anchorX": 33,
+      "anchorY": 214
     },
     {
       "id": "P-37",
@@ -711,21 +711,21 @@
       "solid": false,
       "description": "Dipasang pada tiang pintu kedai dan gudang pelabuhan.",
       "light": {
-        "radius": 60,
-        "color": "#ffb84d",
-        "flicker": 0.08,
-        "offsetY": -28
+        "radius": 68,
+        "color": "#ffbb55",
+        "flicker": 0.07,
+        "offsetY": -37
       },
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 148,
-        "y": 756,
-        "w": 144,
-        "h": 160
+        "x": 616,
+        "y": 1025,
+        "w": 72,
+        "h": 105
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 42,
+      "anchorY": 96
     },
     {
       "id": "P-38",
@@ -736,21 +736,21 @@
       "solid": true,
       "description": "Milik tukang besi; memancarkan cahaya oren berkelip.",
       "light": {
-        "radius": 75,
-        "color": "#ff7733",
-        "flicker": 0.18,
-        "offsetY": -20
+        "radius": 72,
+        "color": "#ff7b29",
+        "flicker": 0.12,
+        "offsetY": -53
       },
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 296,
-        "y": 756,
-        "w": 144,
-        "h": 160
+        "x": 404,
+        "y": 1025,
+        "w": 98,
+        "h": 110
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 49,
+      "anchorY": 101
     },
     {
       "id": "P-39",
@@ -763,13 +763,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 444,
-        "y": 756,
-        "w": 200,
-        "h": 188
+        "x": 400,
+        "y": 825,
+        "w": 188,
+        "h": 176
       },
-      "anchorX": 100,
-      "anchorY": 174
+      "anchorX": 124,
+      "anchorY": 166
     },
     {
       "id": "P-40",
@@ -782,13 +782,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 648,
-        "y": 756,
-        "w": 144,
-        "h": 160
+        "x": 1104,
+        "y": 1025,
+        "w": 98,
+        "h": 92
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 55,
+      "anchorY": 83
     },
     {
       "id": "P-41",
@@ -801,13 +801,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 796,
-        "y": 756,
-        "w": 256,
-        "h": 216
+        "x": 1711,
+        "y": 8,
+        "w": 262,
+        "h": 288
       },
-      "anchorX": 128,
-      "anchorY": 202
+      "anchorX": 130,
+      "anchorY": 278
     },
     {
       "id": "P-42",
@@ -820,13 +820,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1056,
-        "y": 756,
-        "w": 144,
-        "h": 160
+        "x": 510,
+        "y": 1025,
+        "w": 98,
+        "h": 106
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 48,
+      "anchorY": 97
     },
     {
       "id": "P-43",
@@ -839,13 +839,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1204,
-        "y": 756,
-        "w": 144,
-        "h": 160
+        "x": 1557,
+        "y": 825,
+        "w": 66,
+        "h": 136
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 32,
+      "anchorY": 127
     },
     {
       "id": "P-44",
@@ -858,13 +858,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1352,
-        "y": 756,
-        "w": 144,
-        "h": 160
+        "x": 866,
+        "y": 825,
+        "w": 70,
+        "h": 164
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 25,
+      "anchorY": 155
     },
     {
       "id": "P-45",
@@ -877,13 +877,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1500,
-        "y": 756,
-        "w": 144,
-        "h": 160
+        "x": 1365,
+        "y": 825,
+        "w": 78,
+        "h": 138
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 35,
+      "anchorY": 129
     },
     {
       "id": "P-46",
@@ -896,13 +896,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1648,
-        "y": 756,
-        "w": 144,
-        "h": 160
+        "x": 1631,
+        "y": 825,
+        "w": 98,
+        "h": 133
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 58,
+      "anchorY": 124
     },
     {
       "id": "P-47",
@@ -915,13 +915,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 980,
-        "w": 256,
-        "h": 276
+        "x": 8,
+        "y": 555,
+        "w": 235,
+        "h": 262
       },
-      "anchorX": 128,
-      "anchorY": 262
+      "anchorX": 118,
+      "anchorY": 252
     },
     {
       "id": "P-48",
@@ -934,13 +934,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 260,
-        "y": 980,
-        "w": 144,
-        "h": 160
+        "x": 1606,
+        "y": 1025,
+        "w": 98,
+        "h": 78
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 49,
+      "anchorY": 69
     },
     {
       "id": "P-49",
@@ -953,13 +953,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 408,
-        "y": 980,
-        "w": 200,
-        "h": 188
+        "x": 1669,
+        "y": 555,
+        "w": 188,
+        "h": 193
       },
-      "anchorX": 100,
-      "anchorY": 174
+      "anchorX": 122,
+      "anchorY": 183
     },
     {
       "id": "P-50",
@@ -972,13 +972,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 612,
-        "y": 980,
-        "w": 144,
-        "h": 160
+        "x": 1794,
+        "y": 1025,
+        "w": 80,
+        "h": 66
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 45,
+      "anchorY": 57
     },
     {
       "id": "P-51",
@@ -991,13 +991,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 760,
-        "y": 980,
-        "w": 144,
-        "h": 160
+        "x": 90,
+        "y": 1025,
+        "w": 98,
+        "h": 126
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 50,
+      "anchorY": 117
     },
     {
       "id": "P-52",
@@ -1010,13 +1010,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 908,
-        "y": 980,
-        "w": 144,
-        "h": 160
+        "x": 696,
+        "y": 1025,
+        "w": 98,
+        "h": 105
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 38,
+      "anchorY": 96
     },
     {
       "id": "P-53",
@@ -1029,13 +1029,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1056,
-        "y": 980,
-        "w": 144,
-        "h": 160
+        "x": 944,
+        "y": 825,
+        "w": 98,
+        "h": 146
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 48,
+      "anchorY": 137
     },
     {
       "id": "P-54",
@@ -1048,13 +1048,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1204,
-        "y": 980,
-        "w": 200,
-        "h": 248
+        "x": 873,
+        "y": 555,
+        "w": 126,
+        "h": 208
       },
-      "anchorX": 100,
-      "anchorY": 234
+      "anchorX": 85,
+      "anchorY": 198
     },
     {
       "id": "P-55",
@@ -1067,13 +1067,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1408,
-        "y": 980,
-        "w": 200,
-        "h": 188
+        "x": 1473,
+        "y": 555,
+        "w": 188,
+        "h": 200
       },
-      "anchorX": 100,
-      "anchorY": 174
+      "anchorX": 123,
+      "anchorY": 190
     },
     {
       "id": "P-56",
@@ -1086,13 +1086,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1612,
-        "y": 980,
-        "w": 144,
-        "h": 160
+        "x": 1737,
+        "y": 825,
+        "w": 98,
+        "h": 133
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 46,
+      "anchorY": 124
     },
     {
       "id": "P-57",
@@ -1105,13 +1105,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 1260,
-        "w": 312,
-        "h": 304
+        "x": 251,
+        "y": 555,
+        "w": 197,
+        "h": 262
       },
-      "anchorX": 156,
-      "anchorY": 290
+      "anchorX": 114,
+      "anchorY": 252
     },
     {
       "id": "P-58",
@@ -1124,13 +1124,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 316,
-        "y": 1260,
-        "w": 200,
-        "h": 188
+        "x": 8,
+        "y": 825,
+        "w": 188,
+        "h": 192
       },
-      "anchorX": 100,
-      "anchorY": 174
+      "anchorX": 123,
+      "anchorY": 182
     },
     {
       "id": "P-59",
@@ -1149,13 +1149,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 520,
-        "y": 1260,
-        "w": 200,
-        "h": 188
+        "x": 1007,
+        "y": 555,
+        "w": 188,
+        "h": 206
       },
-      "anchorX": 100,
-      "anchorY": 174
+      "anchorX": 124,
+      "anchorY": 196
     },
     {
       "id": "P-60",
@@ -1168,13 +1168,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 724,
-        "y": 1260,
-        "w": 200,
-        "h": 188
+        "x": 1843,
+        "y": 825,
+        "w": 188,
+        "h": 132
       },
-      "anchorX": 100,
-      "anchorY": 174
+      "anchorX": 106,
+      "anchorY": 122
     },
     {
       "id": "P-61",
@@ -1189,11 +1189,11 @@
       "spriteRect": {
         "x": 0,
         "y": 0,
-        "w": 96,
-        "h": 96
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-62",
@@ -1206,13 +1206,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 96,
+        "x": 160,
         "y": 0,
-        "w": 96,
-        "h": 96
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-63",
@@ -1225,13 +1225,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 192,
+        "x": 320,
         "y": 0,
-        "w": 96,
-        "h": 96
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-64",
@@ -1244,13 +1244,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 288,
+        "x": 480,
         "y": 0,
-        "w": 96,
-        "h": 96
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-65",
@@ -1263,13 +1263,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 384,
+        "x": 640,
         "y": 0,
-        "w": 96,
-        "h": 96
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-66",
@@ -1282,13 +1282,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 480,
+        "x": 800,
         "y": 0,
-        "w": 96,
-        "h": 96
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-67",
@@ -1302,12 +1302,12 @@
       "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 96,
-        "w": 96,
-        "h": 96
+        "y": 160,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-68",
@@ -1320,13 +1320,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 96,
-        "y": 96,
-        "w": 96,
-        "h": 96
+        "x": 160,
+        "y": 160,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-69",
@@ -1339,13 +1339,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 192,
-        "y": 96,
-        "w": 96,
-        "h": 96
+        "x": 320,
+        "y": 160,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-70",
@@ -1358,13 +1358,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 288,
-        "y": 96,
-        "w": 96,
-        "h": 96
+        "x": 480,
+        "y": 160,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-71",
@@ -1377,13 +1377,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 384,
-        "y": 96,
-        "w": 96,
-        "h": 96
+        "x": 640,
+        "y": 160,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-72",
@@ -1396,13 +1396,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 480,
-        "y": 96,
-        "w": 96,
-        "h": 96
+        "x": 800,
+        "y": 160,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-73",
@@ -1416,12 +1416,12 @@
       "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 192,
-        "w": 96,
-        "h": 96
+        "y": 320,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-74",
@@ -1434,13 +1434,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 96,
-        "y": 192,
-        "w": 96,
-        "h": 96
+        "x": 160,
+        "y": 320,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-75",
@@ -1453,13 +1453,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 192,
-        "y": 192,
-        "w": 96,
-        "h": 96
+        "x": 320,
+        "y": 320,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-76",
@@ -1472,13 +1472,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 288,
-        "y": 192,
-        "w": 96,
-        "h": 96
+        "x": 480,
+        "y": 320,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-77",
@@ -1491,13 +1491,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 384,
-        "y": 192,
-        "w": 96,
-        "h": 96
+        "x": 640,
+        "y": 320,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-78",
@@ -1510,13 +1510,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 480,
-        "y": 192,
-        "w": 96,
-        "h": 96
+        "x": 800,
+        "y": 320,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-79",
@@ -1530,12 +1530,12 @@
       "renderScale": 0.5,
       "spriteRect": {
         "x": 0,
-        "y": 288,
-        "w": 96,
-        "h": 96
+        "y": 480,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-80",
@@ -1548,13 +1548,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 96,
-        "y": 288,
-        "w": 96,
-        "h": 96
+        "x": 160,
+        "y": 480,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-81",
@@ -1567,13 +1567,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 928,
-        "y": 1260,
-        "w": 144,
-        "h": 160
+        "x": 1512,
+        "y": 1025,
+        "w": 86,
+        "h": 81
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 26,
+      "anchorY": 72
     },
     {
       "id": "P-82",
@@ -1586,13 +1586,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1076,
-        "y": 1260,
-        "w": 144,
-        "h": 160
+        "x": 168,
+        "y": 1161,
+        "w": 76,
+        "h": 58
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 33,
+      "anchorY": 49
     },
     {
       "id": "P-83",
@@ -1605,13 +1605,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1224,
-        "y": 1260,
-        "w": 144,
-        "h": 160
+        "x": 86,
+        "y": 1161,
+        "w": 74,
+        "h": 59
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 33,
+      "anchorY": 50
     },
     {
       "id": "P-84",
@@ -1624,13 +1624,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1372,
-        "y": 1260,
-        "w": 144,
-        "h": 160
+        "x": 1210,
+        "y": 1025,
+        "w": 98,
+        "h": 91
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 53,
+      "anchorY": 82
     },
     {
       "id": "P-85",
@@ -1643,13 +1643,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1520,
-        "y": 1260,
-        "w": 144,
-        "h": 160
+        "x": 326,
+        "y": 1161,
+        "w": 72,
+        "h": 56
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 32,
+      "anchorY": 47
     },
     {
       "id": "P-86",
@@ -1668,13 +1668,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1668,
-        "y": 1260,
-        "w": 144,
-        "h": 160
+        "x": 1882,
+        "y": 1025,
+        "w": 44,
+        "h": 66
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 21,
+      "anchorY": 57
     },
     {
       "id": "P-87",
@@ -1687,13 +1687,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1816,
-        "y": 1260,
-        "w": 144,
-        "h": 160
+        "x": 8,
+        "y": 1025,
+        "w": 74,
+        "h": 128
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 35,
+      "anchorY": 119
     },
     {
       "id": "P-88",
@@ -1706,13 +1706,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 0,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 802,
+        "y": 1025,
+        "w": 98,
+        "h": 101
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 32,
+      "anchorY": 92
     },
     {
       "id": "P-89",
@@ -1725,13 +1725,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 148,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 252,
+        "y": 1161,
+        "w": 66,
+        "h": 58
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 41,
+      "anchorY": 49
     },
     {
       "id": "P-90",
@@ -1744,13 +1744,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 296,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 8,
+        "y": 1161,
+        "w": 70,
+        "h": 64
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 22,
+      "anchorY": 55
     },
     {
       "id": "P-91",
@@ -1763,13 +1763,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 444,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 648,
+        "y": 1161,
+        "w": 66,
+        "h": 46
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 35,
+      "anchorY": 37
     },
     {
       "id": "P-92",
@@ -1782,13 +1782,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 592,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 406,
+        "y": 1161,
+        "w": 70,
+        "h": 56
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 30,
+      "anchorY": 47
     },
     {
       "id": "P-93",
@@ -1801,13 +1801,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 740,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 1712,
+        "y": 1025,
+        "w": 74,
+        "h": 67
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 36,
+      "anchorY": 58
     },
     {
       "id": "P-94",
@@ -1820,13 +1820,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 192,
-        "y": 288,
-        "w": 96,
-        "h": 96
+        "x": 320,
+        "y": 480,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     },
     {
       "id": "P-95",
@@ -1839,13 +1839,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 888,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 484,
+        "y": 1161,
+        "w": 78,
+        "h": 56
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 43,
+      "anchorY": 47
     },
     {
       "id": "P-96",
@@ -1858,13 +1858,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1036,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 302,
+        "y": 1025,
+        "w": 94,
+        "h": 112
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 56,
+      "anchorY": 103
     },
     {
       "id": "P-97",
@@ -1877,13 +1877,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1184,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 196,
+        "y": 1025,
+        "w": 98,
+        "h": 124
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 51,
+      "anchorY": 115
     },
     {
       "id": "P-98",
@@ -1896,13 +1896,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1332,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 908,
+        "y": 1025,
+        "w": 98,
+        "h": 98
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 41,
+      "anchorY": 89
     },
     {
       "id": "P-99",
@@ -1915,13 +1915,13 @@
       "sheet": "props",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 1480,
-        "y": 1568,
-        "w": 144,
-        "h": 160
+        "x": 570,
+        "y": 1161,
+        "w": 70,
+        "h": 52
       },
-      "anchorX": 72,
-      "anchorY": 146
+      "anchorX": 34,
+      "anchorY": 43
     },
     {
       "id": "P-100",
@@ -1934,13 +1934,13 @@
       "sheet": "evidence",
       "renderScale": 0.5,
       "spriteRect": {
-        "x": 288,
-        "y": 288,
-        "w": 96,
-        "h": 96
+        "x": 480,
+        "y": 480,
+        "w": 160,
+        "h": 160
       },
-      "anchorX": 48,
-      "anchorY": 84
+      "anchorX": 80,
+      "anchorY": 80
     }
   ]
 }
