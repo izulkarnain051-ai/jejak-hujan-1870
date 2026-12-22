@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jejak-hujan-1870-v6.1';
+const CACHE_NAME = 'jejak-hujan-1870-v7';
 
 const CORE_ASSETS = [
   './',
@@ -19,12 +19,18 @@ const CORE_ASSETS = [
   './data/case3.json',
   './data/case4.json',
   './data/case5.json',
+  './data/case6.json',
+  './data/case7.json',
+  './data/case8.json',
+  './data/case9.json',
+  './data/case10.json',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/backgrounds/poster_home.jpg',
   './assets/backgrounds/bg_city_harbour.jpg',
   './assets/backgrounds/bg_hotel_factory.jpg',
   './assets/backgrounds/bg_crypt_sunrise.jpg',
+  './assets/backgrounds/bg_station_clocktower.jpg',
   './assets/sprites/armand.png',
   './assets/sprites/npcs.png',
   './assets/sprites/portraits.png',

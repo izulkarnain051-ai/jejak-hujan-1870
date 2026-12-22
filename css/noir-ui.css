@@ -381,4 +381,96 @@ html, body {
   .poster-screen { align-items: flex-end; justify-content: center; }
   .poster-content { text-align: center; align-items: center; }
   .poster-actions { justify-content: center; }
+  .trust-pill { padding: 2px 5px; font-size: 10px; }
 }
+
+/* ====== v7.0: Companion System, Red Herring Analysis & Final Logic Battle ====== */
+.noir-btn.emerald {
+  border-color: #34d399;
+  background: linear-gradient(180deg, #065f46, #064e3b);
+  color: #d1fae5;
+}
+.noir-btn.emerald:hover { background: linear-gradient(180deg, #059669, #065f46); }
+
+.trust-pill { border-color: rgba(52, 211, 153, 0.72); color: #a7f3d0; }
+.trust-pill.warn { border-color: rgba(251, 191, 36, 0.85); color: #fde68a; }
+.trust-pill.low { border-color: rgba(239, 68, 68, 0.9); color: #fecaca; }
+
+.companion-picker {
+  margin: 8px 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: rgba(14, 10, 7, 0.7);
+}
+.companion-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.comp-btn {
+  flex: 1 1 160px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--brass-dim);
+  background: #1d150f;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 12px;
+  cursor: pointer;
+}
+.comp-btn.active {
+  border-color: #34d399;
+  background: rgba(6, 95, 70, 0.55);
+  color: #d1fae5;
+}
+
+.bag-tag {
+  display: inline-block;
+  margin-left: auto;
+  padding: 1px 4px;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+.bag-tag.genuine { background: rgba(6, 95, 70, 0.85); color: #a7f3d0; }
+.bag-tag.fake { background: rgba(153, 27, 27, 0.85); color: #fecaca; }
+
+.analysis-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.analysis-result {
+  margin-top: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+  background: rgba(14, 10, 7, 0.85);
+}
+.analysis-result.genuine { border-color: #34d399; color: #a7f3d0; }
+.analysis-result.fake { border-color: #ef4444; color: #fecaca; }
+
+.logic-battle-box {
+  text-align: center;
+  border-color: #f2cb72;
+  box-shadow: inset 0 0 0 2px #451a03, 0 0 42px rgba(201, 155, 73, 0.42);
+}
+.logic-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.logic-opt-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 1.5px solid var(--brass);
+  background: #1d150f;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+}
+.logic-opt-btn:hover { border-color: #fef08a; background: rgba(139, 90, 25, 0.38); }
+.logic-opt-btn img { width: 42px; height: 42px; object-fit: contain; }
+

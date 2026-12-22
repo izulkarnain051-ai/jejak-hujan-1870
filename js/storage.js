@@ -1,12 +1,15 @@
-// js/storage.js — Auto-save kemajuan babak, bintang kredibiliti, bukti & XP dalam localStorage
+// js/storage.js — Auto-save kemajuan 10 babak, Rakan Setugas, Meter Kepercayaan, Analisis Pantas & XP
 
 const STORAGE_KEY = 'jejak_hujan_1870_save_v1';
+const TOTAL_CASES = 10;
 
 const RANKS = [
   { minXp: 0, title: 'Penyiasat Baharu' },
   { minXp: 150, title: 'Inspektor Muda' },
   { minXp: 350, title: 'Detektif Utama' },
-  { minXp: 600, title: 'Legenda Bandar 1870' }
+  { minXp: 600, title: 'Legenda Bandar 1870' },
+  { minXp: 950, title: 'Penguasa Konspirasi' },
+  { minXp: 1300, title: 'Penjaga Fajar 1870' }
 ];
 
 export function computeRank(xp) {
@@ -27,11 +30,15 @@ function createEmptyCaseState() {
     questioned: [],
     paidInformants: [],
     alibiBroken: false,
-    solved: false
+    solved: false,
+    quickAnalysisUsed: false,
+    analyzedEvidence: {}
   };
 }
 
 export function getDefaultSave() {
+  const cases = {};
+  for (let i = 1; i <= TOTAL_CASES; i++) cases[i] = createEmptyCaseState();
   return {
     currentCase: 1,
     unlockedCases: [1],
@@ -39,13 +46,9 @@ export function getDefaultSave() {
     xp: 0,
     coins: 0,
     sfxEnabled: true,
-    cases: {
-      1: createEmptyCaseState(),
-      2: createEmptyCaseState(),
-      3: createEmptyCaseState(),
-      4: createEmptyCaseState(),
-      5: createEmptyCaseState()
-    }
+    companionId: 'COMP-HARITH',
+    companionTrust: 100,
+    cases
   };
 }
 
@@ -57,9 +60,7 @@ export class StorageManager {
   load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return getDefaultSave();
-      }
+      if (!raw) return getDefaultSave();
       const parsed = JSON.parse(raw);
       const base = getDefaultSave();
       const merged = {
@@ -67,12 +68,16 @@ export class StorageManager {
         ...parsed,
         cases: { ...base.cases }
       };
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= TOTAL_CASES; i++) {
         merged.cases[i] = {
           ...createEmptyCaseState(),
           ...(parsed.cases && parsed.cases[i] ? parsed.cases[i] : {})
         };
       }
+      if (!['COMP-HARITH', 'COMP-CLARA'].includes(merged.companionId)) {
+        merged.companionId = 'COMP-HARITH';
+      }
+      merged.companionTrust = Math.max(0, Math.min(100, Number.isFinite(merged.companionTrust) ? merged.companionTrust : 100));
       return merged;
     } catch {
       return getDefaultSave();
@@ -101,6 +106,27 @@ export class StorageManager {
 
   resetAll() {
     this.data = getDefaultSave();
+    this.save();
+  }
+
+  setCompanion(companionId) {
+    if (companionId === 'COMP-HARITH' || companionId === 'COMP-CLARA') {
+      this.data.companionId = companionId;
+      this.save();
+    }
+  }
+
+  adjustTrust(delta) {
+    this.data.companionTrust = Math.max(0, Math.min(100, this.data.companionTrust + delta));
+    this.save();
+    return this.data.companionTrust;
+  }
+
+  markQuickAnalysisUsed(caseId, evId, isRedHerring) {
+    const cs = this.getCaseState(caseId);
+    cs.quickAnalysisUsed = true;
+    cs.analyzedEvidence = cs.analyzedEvidence || {};
+    cs.analyzedEvidence[evId] = isRedHerring ? 'red_herring' : 'genuine';
     this.save();
   }
 
@@ -185,7 +211,7 @@ export class StorageManager {
       this.data.xp += gainedXp;
     }
     const nextCase = caseId + 1;
-    if (nextCase <= 5 && !this.data.unlockedCases.includes(nextCase)) {
+    if (nextCase <= TOTAL_CASES && !this.data.unlockedCases.includes(nextCase)) {
       this.data.unlockedCases.push(nextCase);
     }
     this.save();

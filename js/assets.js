@@ -27,7 +27,12 @@ export class AssetManager {
       ['case2', './data/case2.json'],
       ['case3', './data/case3.json'],
       ['case4', './data/case4.json'],
-      ['case5', './data/case5.json']
+      ['case5', './data/case5.json'],
+      ['case6', './data/case6.json'],
+      ['case7', './data/case7.json'],
+      ['case8', './data/case8.json'],
+      ['case9', './data/case9.json'],
+      ['case10', './data/case10.json']
     ];
 
     const imgTasks = [
@@ -40,7 +45,8 @@ export class AssetManager {
       ['evidence', './assets/props/evidence.png'],
       ['bg_city_harbour', './assets/backgrounds/bg_city_harbour.jpg'],
       ['bg_hotel_factory', './assets/backgrounds/bg_hotel_factory.jpg'],
-      ['bg_crypt_sunrise', './assets/backgrounds/bg_crypt_sunrise.jpg']
+      ['bg_crypt_sunrise', './assets/backgrounds/bg_crypt_sunrise.jpg'],
+      ['bg_station_clocktower', './assets/backgrounds/bg_station_clocktower.jpg']
     ];
 
     const total = jsonTasks.length + imgTasks.length;
@@ -299,6 +305,20 @@ export class AssetManager {
         tone(220, 330, 0.55, 'sine', 0.07, 0);
         tone(440, 587.33, 0.65, 'triangle', 0.06, 0.08);
         tone(880, 659.25, 0.85, 'sine', 0.05, 0.18);
+        break;
+      case 'gear_lock':
+        // Heavy iron clocktower gear latch
+        tone(140, 52, 0.22, 'sawtooth', 0.11, 0);
+        tone(95, 42, 0.34, 'square', 0.08, 0.14);
+        tone(520, 180, 0.12, 'triangle', 0.07, 0.22);
+        break;
+      case 'chime_midnight':
+        // Deep bronze clocktower midnight bell toll
+        tone(110, 108, 1.45, 'sine', 0.16, 0);
+        tone(220, 218, 1.15, 'triangle', 0.09, 0);
+        tone(330, 326, 0.85, 'sine', 0.06, 0);
+        tone(110, 108, 1.4, 'sine', 0.14, 0.9);
+        tone(220, 218, 1.0, 'triangle', 0.08, 0.9);
         break;
       default:
         break;

@@ -1413,6 +1413,786 @@
       "gender": "male",
       "voicePitch": 0.72,
       "voiceRate": 0.92
+    },
+    {
+      "id": "COMP-HARITH",
+      "name": "Inspektor Muda Harith",
+      "role": "Rakan Setugas",
+      "rowIndex": 37,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.96,
+      "voiceRate": 1.0,
+      "portraits": {
+        "calm": {
+          "x": 0,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 160,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 320,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "COMP-CLARA",
+      "name": "Inspektor Muda Clara",
+      "role": "Rakan Setugas",
+      "rowIndex": 38,
+      "static": false,
+      "gender": "female",
+      "voicePitch": 1.24,
+      "voiceRate": 1.0,
+      "portraits": {
+        "calm": {
+          "x": 480,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 640,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 800,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-31",
+      "name": "Encik Lim",
+      "role": "Juru Tulis Pelabuhan / Suspek",
+      "rowIndex": 39,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.9,
+      "voiceRate": 0.98,
+      "portraits": {
+        "calm": {
+          "x": 960,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1120,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1280,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-32",
+      "name": "Badrul",
+      "role": "Pekerja Dermaga / Suspek",
+      "rowIndex": 40,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.8,
+      "voiceRate": 0.92,
+      "portraits": {
+        "calm": {
+          "x": 1440,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1600,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1760,
+          "y": 1600,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-33",
+      "name": "Tuan Edward",
+      "role": "Ejen Insurans / Suspek",
+      "rowIndex": 41,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.84,
+      "voiceRate": 0.96,
+      "portraits": {
+        "calm": {
+          "x": 0,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 160,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 320,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-34",
+      "name": "Rashid",
+      "role": "Konduktor Kereta Api / Suspek",
+      "rowIndex": 42,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.86,
+      "voiceRate": 0.96,
+      "portraits": {
+        "calm": {
+          "x": 480,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 640,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 800,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-35",
+      "name": "Cik Elena",
+      "role": "Wartawan / Suspek",
+      "rowIndex": 43,
+      "static": false,
+      "gender": "female",
+      "voicePitch": 1.22,
+      "voiceRate": 1.02,
+      "portraits": {
+        "calm": {
+          "x": 960,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1120,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1280,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-36",
+      "name": "Tuan Victor",
+      "role": "Peniaga Ubat / Suspek",
+      "rowIndex": 44,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.82,
+      "voiceRate": 0.94,
+      "portraits": {
+        "calm": {
+          "x": 1440,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1600,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1760,
+          "y": 1760,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-37",
+      "name": "Azman",
+      "role": "Pembantu Pustakawan / Suspek",
+      "rowIndex": 45,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.98,
+      "voiceRate": 1.0,
+      "portraits": {
+        "calm": {
+          "x": 0,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 160,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 320,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-38",
+      "name": "Prof. Karim",
+      "role": "Ahli Sejarah / Suspek",
+      "rowIndex": 46,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.78,
+      "voiceRate": 0.88,
+      "portraits": {
+        "calm": {
+          "x": 480,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 640,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 800,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-39",
+      "name": "Pak Mat",
+      "role": "Tukang Sapu / Suspek",
+      "rowIndex": 47,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.76,
+      "voiceRate": 0.86,
+      "portraits": {
+        "calm": {
+          "x": 960,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1120,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1280,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-40",
+      "name": "Tuan Richard",
+      "role": "Peguam Hartanah / Suspek",
+      "rowIndex": 48,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.79,
+      "voiceRate": 0.92,
+      "portraits": {
+        "calm": {
+          "x": 1440,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1600,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1760,
+          "y": 1920,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-41",
+      "name": "Encik Omar",
+      "role": "Ketua Pelayan / Suspek",
+      "rowIndex": 49,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.82,
+      "voiceRate": 0.9,
+      "portraits": {
+        "calm": {
+          "x": 0,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 160,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 320,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-42",
+      "name": "Daniel",
+      "role": "Anak Saudara / Suspek",
+      "rowIndex": 50,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 1.02,
+      "voiceRate": 1.02,
+      "portraits": {
+        "calm": {
+          "x": 480,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 640,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 800,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-43",
+      "name": "Puan Salma",
+      "role": "Tukang Masak / Suspek",
+      "rowIndex": 51,
+      "static": false,
+      "gender": "female",
+      "voicePitch": 1.14,
+      "voiceRate": 0.94,
+      "portraits": {
+        "calm": {
+          "x": 960,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1120,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1280,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-44",
+      "name": "Inspektor Besar Gerald",
+      "role": "Ketua Polis Bandar / Suspek",
+      "rowIndex": 52,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.72,
+      "voiceRate": 0.88,
+      "portraits": {
+        "calm": {
+          "x": 1440,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1600,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1760,
+          "y": 2080,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-45",
+      "name": "Encik Yahya",
+      "role": "Tukang Jam / Suspek",
+      "rowIndex": 53,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.8,
+      "voiceRate": 0.9,
+      "portraits": {
+        "calm": {
+          "x": 0,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 160,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 320,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-46",
+      "name": "Kapten Idris",
+      "role": "Mangsa (Kapten Kapal)",
+      "rowIndex": 54,
+      "static": true,
+      "gender": "male",
+      "voicePitch": 0.8,
+      "voiceRate": 0.9,
+      "portraits": {
+        "calm": {
+          "x": 480,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 640,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 800,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-47",
+      "name": "Doktor Halim",
+      "role": "Mangsa (Bekas Doktor)",
+      "rowIndex": 55,
+      "static": true,
+      "gender": "male",
+      "voicePitch": 0.82,
+      "voiceRate": 0.9,
+      "portraits": {
+        "calm": {
+          "x": 960,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1120,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1280,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-48",
+      "name": "Puan Mariah",
+      "role": "Mangsa (Pustakawan Kanan)",
+      "rowIndex": 56,
+      "static": true,
+      "gender": "female",
+      "voicePitch": 1.16,
+      "voiceRate": 0.92,
+      "portraits": {
+        "calm": {
+          "x": 1440,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1600,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1760,
+          "y": 2240,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "NPC-49",
+      "name": "Dato' Raymond",
+      "role": "Mangsa (Penaja Kewangan)",
+      "rowIndex": 57,
+      "static": true,
+      "gender": "male",
+      "voicePitch": 0.74,
+      "voiceRate": 0.86,
+      "portraits": {
+        "calm": {
+          "x": 0,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 160,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 320,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-31",
+      "name": "Encik Lim (Terbongkar)",
+      "role": "Penjenayah Terbongkar",
+      "rowIndex": 58,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.84,
+      "voiceRate": 1.02,
+      "portraits": {
+        "calm": {
+          "x": 480,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 640,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 800,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-36",
+      "name": "Tuan Victor (Terbongkar)",
+      "role": "Penjenayah Terbongkar",
+      "rowIndex": 59,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.78,
+      "voiceRate": 1.02,
+      "portraits": {
+        "calm": {
+          "x": 960,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1120,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1280,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-40",
+      "name": "Tuan Richard (Terbongkar)",
+      "role": "Penjenayah Terbongkar",
+      "rowIndex": 60,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.74,
+      "voiceRate": 1.0,
+      "portraits": {
+        "calm": {
+          "x": 1440,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 1600,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 1760,
+          "y": 2400,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-42",
+      "name": "Daniel (Terbongkar)",
+      "role": "Penjenayah Terbongkar",
+      "rowIndex": 61,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.96,
+      "voiceRate": 1.06,
+      "portraits": {
+        "calm": {
+          "x": 0,
+          "y": 2560,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 160,
+          "y": 2560,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 320,
+          "y": 2560,
+          "w": 160,
+          "h": 160
+        }
+      }
+    },
+    {
+      "id": "VILLAIN-NPC-44",
+      "name": "Inspektor Besar Gerald (Tuan Bayang!)",
+      "role": "Penjenayah Terbongkar",
+      "rowIndex": 62,
+      "static": false,
+      "gender": "male",
+      "voicePitch": 0.68,
+      "voiceRate": 0.96,
+      "portraits": {
+        "calm": {
+          "x": 480,
+          "y": 2560,
+          "w": 160,
+          "h": 160
+        },
+        "nervous": {
+          "x": 640,
+          "y": 2560,
+          "w": 160,
+          "h": 160
+        },
+        "shocked": {
+          "x": 800,
+          "y": 2560,
+          "w": 160,
+          "h": 160
+        }
+      }
     }
   ],
   "portraitSheet": "./assets/sprites/portraits.png"

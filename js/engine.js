@@ -53,6 +53,11 @@ export class IsometricEngine {
     this.fogPuffs = [];
     this.lightningAlpha = 0;
     this.lightningTimer = 9 + Math.random() * 14;
+    this.blackoutTimer = 11;
+    this.blackoutActive = 0;
+    this.rainStopped = false;
+    this.gearsLocked = false;
+    this.companion = null;
     this.shadowState = { visible: true, timer: 4.5 };
     this.nearestInteractable = null;
 
@@ -173,7 +178,22 @@ export class IsometricEngine {
     this.policeBackup = [];
     this.whistleWaves = [];
     this.arrestHoldTimer = 0;
+    this.rainStopped = false;
+    this.gearsLocked = false;
+    this.blackoutTimer = 11 + Math.random() * 4;
+    this.blackoutActive = 0;
     this._mountScene(caseData, caseData.spawn, true);
+  }
+
+  refreshCompanionSprite() {
+    if (!this.currentCase || !this.currentCase.companionEnabled) { this.companion = null; return; }
+    const compId = this.storage.data.companionId || 'COMP-HARITH';
+    const def = this.assets.npcsById[compId];
+    if (!def) return;
+    if (this.companion) {
+      this.companion.id = compId;
+      this.companion.def = def;
+    }
   }
 
   enterInterior(interiorId) {
@@ -244,6 +264,31 @@ export class IsometricEngine {
     }));
 
     this.player.reset(spawn, resetHp);
+
+    // Spawn Companion Follow AI (or captive inside Babak 10 pelantar_gear)
+    this.companion = null;
+    if (this.currentCase && this.currentCase.companionEnabled) {
+      const compId = this.storage.data.companionId || 'COMP-HARITH';
+      const cDef = this.assets.npcsById[compId];
+      if (cDef) {
+        const cs = this.storage.getCaseState(this.currentCase.id);
+        const kidnappedHere = this.currentCase.companionKidnapped && !cs.solved;
+        if (!kidnappedHere) {
+          const sx = Math.max(1.5, Math.min(scene.mapWidth - 1.5, this.player.col - 1.1));
+          const sy = Math.max(1.5, Math.min(scene.mapHeight - 1.5, this.player.row + 1.0));
+          this.companion = {
+            id: compId, def: cDef, col: sx, row: sy, dir: 'NE',
+            moving: false, animTime: 0, captive: false
+          };
+        } else if (this.activeInterior && this.activeInterior.id === 'pelantar_gear') {
+          this.companion = {
+            id: compId, def: cDef, col: 6.5, row: 3.2, dir: 'SE',
+            moving: false, animTime: 0, captive: true
+          };
+        }
+      }
+    }
+
     const iso = this.gridToIso(this.player.col, this.player.row);
     this.camX = iso.x;
     this.camY = iso.y - 16;
@@ -392,7 +437,7 @@ export class IsometricEngine {
         rt.dir = (dx + dy) < 0 ? ((dx - dy) < 0 ? 'NW' : 'NE') : ((dx - dy) < 0 ? 'SW' : 'SE');
         continue;
       }
-      const wps = rt.data.waypoints;
+      const wps = rt.data.waypoints || rt.data.patrol;
       if (!wps || wps.length < 2) { rt.moving = false; continue; }
       if (rt.pauseTimer > 0) { rt.pauseTimer -= dt; rt.moving = false; continue; }
       const target = wps[rt.wpIdx];
@@ -742,6 +787,47 @@ export class IsometricEngine {
     }
   }
 
+  triggerClocktowerVictory(caseData) {
+    this.gearsLocked = true;
+    this.rainStopped = true;
+    this.assets.playSfx('gear_lock');
+    setTimeout(() => this.assets.playSfx('chime_midnight'), 260);
+    this.triggerScreenShake(0.45);
+    if (this.companion) this.companion.captive = false;
+    this.exposeKiller(caseData);
+    if (this.exposedKiller) {
+      this.exposedKiller.state = 'arrested';
+      this.arrestHoldTimer = 2.4;
+    }
+  }
+
+  _updateCompanion(dt) {
+    const c = this.companion;
+    if (!c) return;
+    c.animTime += dt;
+    if (c.captive) { c.moving = false; return; }
+    if (this.locked || this.fadeDir !== 0 || this.player.state === 'inspect') {
+      c.moving = false;
+      return;
+    }
+    const dx = this.player.col - c.col;
+    const dy = this.player.row - c.row;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 1.55) {
+      const sp = Math.min(2.65, 1.4 + (dist - 1.5) * 1.15);
+      const step = Math.min(dist - 1.45, sp * dt);
+      const ux = dx / (dist || 1), uy = dy / (dist || 1);
+      const nc = c.col + ux * step, nr = c.row + uy * step;
+      if (this.isWalkable(nc, c.row, 0.16)) c.col = nc;
+      if (this.isWalkable(c.col, nr, 0.16)) c.row = nr;
+      c.dir = (dx + dy) < 0 ? ((dx - dy) < 0 ? 'NW' : 'NE') : ((dx - dy) < 0 ? 'SW' : 'SE');
+      c.moving = true;
+      if (dist > 6.5) { c.col = this.player.col - ux * 1.5; c.row = this.player.row - uy * 1.5; }
+    } else {
+      c.moving = false;
+    }
+  }
+
   update(dt) {
     this.time += dt;
     if (!this.activeScene) return;
@@ -761,6 +847,7 @@ export class IsometricEngine {
 
     this.zoom += (this.targetZoom - this.zoom) * (1 - Math.exp(-dt * 10));
     this.player.update(dt, this, this.locked || this.fadeDir !== 0);
+    this._updateCompanion(dt);
     this._updateNpcs(dt);
     this._updateEnemies(dt);
     if (!this.locked && this.fadeDir === 0) {
@@ -804,8 +891,8 @@ export class IsometricEngine {
       if (d.life <= 0) this.droplets.splice(i, 1);
     }
 
-    // Subtle ambient rain ripples on visible puddles
-    if (!this.activeInterior && Math.random() < dt * 8.0) {
+    // Subtle ambient rain ripples on visible puddles (stops when Babak 10 clears at midnight)
+    if (!this.activeInterior && !this.rainStopped && Math.random() < dt * 8.0) {
       const rc = Math.floor(this.player.col + (Math.random() - 0.5) * 14);
       const rr = Math.floor(this.player.row + (Math.random() - 0.5) * 14);
       const t = this.getTileAt(rc, rr);
@@ -814,13 +901,29 @@ export class IsometricEngine {
       }
     }
 
+    // Babak 9 thunderstorm gaslamp blackout pulses
+    if (this.currentCase && this.currentCase.powerBlackout) {
+      if (this.blackoutActive > 0) {
+        this.blackoutActive = Math.max(0, this.blackoutActive - dt);
+      } else {
+        this.blackoutTimer -= dt;
+        if (this.blackoutTimer <= 0) {
+          this.blackoutActive = 2.1;
+          this.blackoutTimer = 12 + Math.random() * 6;
+          this.lightningAlpha = 0.26;
+        }
+      }
+    } else {
+      this.blackoutActive = 0;
+    }
+
     this.shadowState.timer -= dt;
     if (this.shadowState.timer <= 0) {
       this.shadowState.visible = !this.shadowState.visible;
       this.shadowState.timer = this.shadowState.visible ? 4.0 : 8.5;
     }
 
-    if (!this.activeInterior) {
+    if (!this.activeInterior && !this.rainStopped) {
       for (const d of this.rainDrops) {
         d.x -= d.speed * 0.24 * dt; d.y += d.speed * dt;
         if (d.y > this.viewH + 30 || d.x < -40) {
@@ -845,8 +948,8 @@ export class IsometricEngine {
         this.lightningAlpha = 0.22;
         this.lightningTimer = 14 + Math.random() * 18;
       }
-      if (this.lightningAlpha > 0) this.lightningAlpha = Math.max(0, this.lightningAlpha - dt * 1.4);
     }
+    if (this.lightningAlpha > 0) this.lightningAlpha = Math.max(0, this.lightningAlpha - dt * 1.4);
   }
 
   render() {
@@ -1100,13 +1203,30 @@ export class IsometricEngine {
       const oIso = this.gridToIso(off.col, off.row);
       lightSources.push({ x: oIso.x, y: oIso.y - 6, radius: 78, color: '#93c5fd', flicker: 0.04 });
     }
+    if (this.companion) {
+      const cp = this.companion;
+      renderList.push({ kind: 'companion', minC: cp.col - 0.18, maxC: cp.col + 0.18, minR: cp.row - 0.18, maxR: cp.row + 0.18, layer: 0, sortKey: cp.col + cp.row, cp });
+      const cIso = this.gridToIso(cp.col, cp.row);
+      if (cp.captive) {
+        const dp = 0.55 + 0.35 * Math.sin(this.time * 6.5);
+        ctx.strokeStyle = `rgba(248, 113, 113, ${dp})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.ellipse(cIso.x, cIso.y + 16, 22, 11, 0, 0, Math.PI * 2); ctx.stroke();
+        lightSources.push({ x: cIso.x, y: cIso.y - 6, radius: 85, color: '#fca5a5', flicker: 0.08, isPlayer: true });
+      } else {
+        ctx.strokeStyle = 'rgba(110, 231, 183, 0.35)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.ellipse(cIso.x, cIso.y + 16, 14, 7, 0, 0, Math.PI * 2); ctx.stroke();
+        lightSources.push({ x: cIso.x, y: cIso.y - 6, radius: 56, color: '#a7f3d0', flicker: 0.04, isPlayer: true });
+      }
+    }
     renderList.push({ kind: 'player', minC: this.player.col - 0.18, maxC: this.player.col + 0.18, minR: this.player.row - 0.18, maxR: this.player.row + 0.18, layer: 0, sortKey: this.player.col + this.player.row });
 
     const lVec = this.player.getLanternVector();
     const flareBoost = this.player.flareTimer > 0 ? 185 : 0;
     const senseBoost = this.player.senseTimer > 0 ? 60 : 0;
-    lightSources.push({ x: pIso.x, y: pIso.y - 6, radius: 68 + flareBoost + senseBoost, color: '#ffcf70', flicker: 0.06 });
-    lightSources.push({ x: pIso.x + lVec.x * 42, y: pIso.y - 4 + lVec.y * 28, radius: 96, color: '#ffe08a', flicker: 0.05 });
+    lightSources.push({ x: pIso.x, y: pIso.y - 6, radius: 68 + flareBoost + senseBoost, color: '#ffcf70', flicker: 0.06, isPlayer: true });
+    lightSources.push({ x: pIso.x + lVec.x * 42, y: pIso.y - 4 + lVec.y * 28, radius: 96, color: '#ffe08a', flicker: 0.05, isPlayer: true });
 
     const sorted = this._sortRenderList(renderList);
     for (const item of sorted) {
@@ -1114,13 +1234,17 @@ export class IsometricEngine {
       else if (item.kind === 'evidence') this._drawEvidence(ctx, item.ev, item.def);
       else if (item.kind === 'coin') this._drawCoin(ctx, item.coin, item.def);
       else if (item.kind === 'npc') this._drawNpc(ctx, item.rt);
+      else if (item.kind === 'companion') this._drawCompanion(ctx, item.cp);
       else if (item.kind === 'enemy') this._drawEnemy(ctx, item.e);
       else if (item.kind === 'player') this._drawPlayer(ctx);
     }
     ctx.restore();
 
+    if (this.currentCase && this.currentCase.clocktowerGears) {
+      this._renderClocktowerGears(ctx);
+    }
     this._renderLighting(ctx, lightSources);
-    if (!this.activeInterior) this._renderWeather(ctx);
+    if (!this.activeInterior && !this.rainStopped) this._renderWeather(ctx);
     if (this.lightningAlpha > 0.01) {
       ctx.fillStyle = `rgba(219, 234, 254, ${this.lightningAlpha})`;
       ctx.fillRect(0, 0, this.viewW, this.viewH);
@@ -1283,21 +1407,77 @@ export class IsometricEngine {
     ctx.restore();
   }
 
+  _drawCompanion(ctx, cp) {
+    const iso = this.gridToIso(cp.col, cp.row);
+    const sheet = this.assets.images.npcs;
+    if (!sheet || !cp.def) return;
+    const ns = this.assets.spritesCatalog.npcSheet;
+    const fw = ns.frameW, fh = ns.frameH, sc = ns.renderScale || 0.5;
+    const back = cp.dir === 'NE' || cp.dir === 'NW';
+    const flip = cp.dir === 'SW' || cp.dir === 'NW';
+    const frameCol = cp.moving ? (back ? (6 + (Math.floor(cp.animTime * 4.6) % 2)) : (2 + (Math.floor(cp.animTime * 5.2) % 4))) : (Math.floor(cp.animTime * 1.4) % 2);
+    const bob = cp.moving ? Math.abs(Math.sin(cp.animTime * 6.8)) * 1.6 : Math.sin(cp.animTime * 2.2) * 0.4;
+    const sway = cp.moving ? Math.sin(cp.animTime * 6.8) * 0.02 : 0;
+    ctx.save();
+    ctx.translate(iso.x, iso.y + 16 - bob);
+    if (sway) ctx.rotate(sway);
+    if (flip) ctx.scale(-1, 1);
+    ctx.drawImage(sheet, frameCol * fw, cp.def.rowIndex * fh, fw, fh, -(ns.anchorX * sc), -(ns.anchorY * sc), fw * sc, fh * sc);
+    ctx.restore();
+  }
+
+  _renderClocktowerGears(ctx) {
+    const drawGear = (gx, gy, outerR, teeth, speed, alpha) => {
+      ctx.save();
+      ctx.translate(gx, gy);
+      ctx.rotate(this.gearsLocked ? 0.35 : this.time * speed);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = this.gearsLocked ? '#eab308' : '#c99b49';
+      ctx.fillStyle = 'rgba(201, 155, 73, 0.08)';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      for (let i = 0; i < teeth * 2; i++) {
+        const a = (i / (teeth * 2)) * Math.PI * 2;
+        const r = i % 2 === 0 ? outerR : outerR - 12;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, outerR * 0.62, 0, Math.PI * 2); ctx.stroke();
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(Math.cos(a) * 18, Math.sin(a) * 18); ctx.lineTo(Math.cos(a) * outerR * 0.62, Math.sin(a) * outerR * 0.62); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    };
+    drawGear(this.viewW * 0.14, this.viewH * 0.24, 96, 14, 0.18, this.activeInterior ? 0.28 : 0.16);
+    drawGear(this.viewW * 0.87, this.viewH * 0.28, 118, 16, -0.14, this.activeInterior ? 0.28 : 0.15);
+    drawGear(this.viewW * 0.78, this.viewH * 0.14, 62, 10, 0.26, this.activeInterior ? 0.22 : 0.12);
+  }
+
   _renderLighting(ctx, sources) {
     const lw = this.lightCanvas.width, lh = this.lightCanvas.height;
     const lctx = this.lightCtx;
     const sx = lw / this.viewW, sy = lh / this.viewH;
+    const isBlackout = this.blackoutActive > 0;
     lctx.clearRect(0, 0, lw, lh);
     lctx.globalCompositeOperation = 'source-over';
-    lctx.fillStyle = this.activeInterior
-      ? (this.activeInterior.ambient || 'rgba(18, 12, 10, 0.44)')
-      : ((this.currentCase.weather && this.currentCase.weather.ambient) || 'rgba(8, 10, 18, 0.74)');
+    lctx.fillStyle = isBlackout
+      ? 'rgba(4, 6, 12, 0.90)'
+      : (this.activeInterior
+        ? (this.activeInterior.ambient || 'rgba(18, 12, 10, 0.44)')
+        : ((this.currentCase.weather && this.currentCase.weather.ambient) || 'rgba(8, 10, 18, 0.74)'));
     lctx.fillRect(0, 0, lw, lh);
     lctx.globalCompositeOperation = 'destination-out';
     for (const s of sources) {
+      const dim = (isBlackout && !s.isPlayer) ? 0.24 : 1.0;
       const x = ((s.x - this.camX) * this.zoom + this.viewW / 2) * sx;
       const y = ((s.y - this.camY) * this.zoom + this.viewH / 2) * sy;
-      const r = s.radius * this.zoom * (1 + Math.sin(this.time * 6.5 + s.x * 0.08) * s.flicker) * sx;
+      const r = s.radius * dim * this.zoom * (1 + Math.sin(this.time * 6.5 + s.x * 0.08) * s.flicker) * sx;
+      if (r <= 1) continue;
       const g = lctx.createRadialGradient(x, y, r * 0.08, x, y, r);
       g.addColorStop(0, 'rgba(0,0,0,0.98)'); g.addColorStop(0.55, 'rgba(0,0,0,0.58)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       lctx.fillStyle = g; lctx.beginPath(); lctx.arc(x, y, r, 0, Math.PI * 2); lctx.fill();
@@ -1307,9 +1487,11 @@ export class IsometricEngine {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (const s of sources) {
+      const dim = (isBlackout && !s.isPlayer) ? 0.2 : 1.0;
       const x = (s.x - this.camX) * this.zoom + this.viewW / 2;
       const y = (s.y - this.camY) * this.zoom + this.viewH / 2;
-      const r = s.radius * this.zoom * 0.68;
+      const r = s.radius * dim * this.zoom * 0.68;
+      if (r <= 1) continue;
       const g = ctx.createRadialGradient(x, y, 2, x, y, r);
       g.addColorStop(0, 'rgba(255, 200, 96, 0.24)'); g.addColorStop(0.5, 'rgba(245, 158, 11, 0.08)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();

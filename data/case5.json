@@ -2342,5 +2342,6 @@
     ],
     "confession": "Bandar ini sentiasa gelap, Detektif... Jika saya tidak melakukannya, orang lain akan mengambil tempat saya.",
     "epilogueNote": "Dr. Victor Moreau akhirnya ditangkap. Buat kali pertama, matahari terbit menembusi hujan pagi di bandar 1870 — Legenda Bandar 1870 telah tercipta!"
-  }
+  },
+  "isFinalCase": false
 }

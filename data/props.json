@@ -1941,6 +1941,426 @@
       },
       "anchorX": 80,
       "anchorY": 80
+    },
+    {
+      "id": "P-101",
+      "name": "Pisau Potong Tali (Berdakwat)",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Pisau kargo di sebelah mayat Kapten Idris dengan kesan merah mencurigakan.",
+      "isRedHerring": true,
+      "analysisNote": "BUKTI PALSU (Red Herring): Ujian kimia membuktikan kesan merah itu ialah dakwat cop kargo merah, bukan darah manusia!",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 16,
+        "y": 648,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-102",
+      "name": "Manifest Kapal Terkoyak",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Satu muka surat rekod kargo telah dikoyakkan — satu peti kayu 'Jam Poket' dilaporkan hilang.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN: Nombor siri peti 'Jam Poket' dipadam secara sengaja menggunakan dakwat Juru Tulis Pelabuhan.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 208,
+        "y": 648,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-103",
+      "name": "Jam Poket Rosak (10:15)",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Jam poket perak import yang berhenti tepat pada 10:15 malam — bercop sama seperti Surat Rahsia Babak 1.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN (Kaitan Babak 1): Masa 10:15 membuktikan berlaku pertukaran kargo sebelum waktu rasmi kematian.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 400,
+        "y": 648,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-104",
+      "name": "Lencana Emas Terjatuh",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Lencana emas berukir lambang bayang ditemui tersepit di bawah papan kayu dermaga.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN: Lambang emas ini bukan milik pekerja dermaga — ini cop pegawai tinggi Ibu Pejabat Polis.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 592,
+        "y": 648,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-105",
+      "name": "Botol Ubat Tidur Kosong",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Botol kecil herba penenang yang ditemui bergolek berhampiran tempat duduk mangsa.",
+      "isRedHerring": true,
+      "analysisNote": "BUKTI PALSU (Red Herring): Tiada cap jari mangsa atau kesan racun berbahaya — botol ini milik penumpang biasa yang mabuk perjalanan.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 784,
+        "y": 648,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-106",
+      "name": "Tiket Tertebuk Dua Kali",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Tiket kereta api ekspres yang ditebuk dua kali membuktikan seseorang berpatah balik melalui luar gerabak.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN: Laluan rahsia di luar gerabak menghubungkan tempat jualan ubat terus ke kabin Doktor Halim.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 16,
+        "y": 808,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-107",
+      "name": "Keratan Telegram Terbakar",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Kertas telegram separuh hangus bertulisan kod 'Jam 10:15' yang dihantar dari Dermaga Kabut.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN (Kaitan Babak 6): Menghubungkan penyeludupan kargo Dermaga Kabut dengan pembunuhan Doktor Halim.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 208,
+        "y": 808,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-108",
+      "name": "Kunci Bilik Enjin",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Kunci tembaga berat milik konduktor yang hilang sejak kereta api tersekat akibat tanah runtuh.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN: Membolehkan suspek mematikan lampu wap dan memasuki gerabak hadapan tanpa dilihat.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 400,
+        "y": 808,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-109",
+      "name": "Cermin Mata Pecah",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Cermin mata bingkai emas retak milik Prof. Karim yang dijumpai di kaki rak buku.",
+      "isRedHerring": true,
+      "analysisNote": "BUKTI PALSU (Red Herring): Habuk tebal pada kanta membuktikan ia jatuh sehari lebih awal sebelum kejadian pembunuhan.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 592,
+        "y": 808,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-110",
+      "name": "Debu Lilin Biru",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Serbuk lilin meterai biru pekat — hanya digunakan di bilik arkib sulit dan pejabat guaman.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN: Debu lilin biru ini sepadan tepat dengan meterai rasmi pejabat Tuan Richard.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 784,
+        "y": 808,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-111",
+      "name": "Rekod Peminjaman Dipadam",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Buku daftar pinjaman arkib yang baris akhirnya dicakar keras dengan dakwat hitam.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN: Menunjukkan rekod Peta Rangkaian Sindiket 1870 telah dipinjam menggunakan nama samaran.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 16,
+        "y": 968,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-112",
+      "name": "Muka Surat 42 Koyak",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Helai buku tua yang mengandungi senarai pembeli rahsia tonik racun Tuan Victor.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN (Kaitan Babak 7): Membuktikan rangkaian antara peguam Tuan Richard dan racun Tuan Victor.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 208,
+        "y": 968,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-113",
+      "name": "Mangkuk Sup Terbalik",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Mangkuk porselin retak berisi sisa sup herba pahit yang tumpah di lantai dewan makan.",
+      "isRedHerring": true,
+      "analysisNote": "BUKTI PALSU (Red Herring): Ujian bau mengesahkan ia hanya rempah halia dan kayu manis sebagai helah pengalih perhatian.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 400,
+        "y": 968,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-114",
+      "name": "Saputangan Berbau Belerang",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Saputangan sutera berdebu kuning belerang yang digunakan untuk mematikan injap lampu gas bawah tanah.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN: Membuktikan pembunuh sengaja memadam lampu gas rumah agam untuk menyerang semasa gelap.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 592,
+        "y": 968,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-115",
+      "name": "Surat Ugutan Tulisan Kidal",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Surat ugutan bertulisan tangan condong kidal dengan dakwat biru pekat dari 'Tuan Bayang'.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN: Tulisan dan dakwat biru pekat ini membuktikan arahan terus daripada ketua sindiket.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 784,
+        "y": 968,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-116",
+      "name": "Kunci Peti Besi Kembar",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Sepasang kunci tembaga kembar yang membuka peti besi dokumen geran tanah dan wasiat baharu.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI TULEN (Kaitan Babak 1 & 8): Menghubungkan rampasan tanah Lorong Gaslamp dengan pembunuhan Dato' Raymond.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 16,
+        "y": 1128,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-117",
+      "name": "Manifest + Jam Poket (10:15)",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Dossier gabungan manifest kargo yang diubah dan jam poket rosak tepat jam 10:15 malam.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI PEMUTUS #1: Membuktikan pegawai tinggi mengarahkan perubahan masa jam poket Babak 1 & Babak 6!",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 208,
+        "y": 1128,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-118",
+      "name": "Cop Lilin Biru + Surat Ugutan",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Meterai tembaga biru sepadan dengan surat ugutan yang diterima Daniel dan rekod siasatan yang dipadam.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI PEMUTUS #2: Membuktikan orang dalam Polis Bandar menggunakan cop biru untuk menutup jejak sindiket!",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 400,
+        "y": 1128,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-119",
+      "name": "Cincin Meterai / Lencana Emas",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Cincin meterai emas berukir lambang bayang — sepadan sempurna dengan lencana yang jatuh di Dermaga Kabut.",
+      "isRedHerring": false,
+      "analysisNote": "BUKTI PEMUTUS #3: Mengesahkan identiti sebenar 'Tuan Bayang' ialah Inspektor Besar Gerald!",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 592,
+        "y": 1128,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
+    },
+    {
+      "id": "P-120",
+      "name": "Pelan Tuas Pengunci Gear",
+      "category": "evidence",
+      "gridW": 1,
+      "gridH": 1,
+      "solid": false,
+      "description": "Lakara biru sistem tuas gear menara jam yang menunjukkan titik henti mekanisme jam.",
+      "isRedHerring": true,
+      "analysisNote": "BUKTI SAMPINGAN (Red Herring): Menjelaskan cara mengunci gear dengan selamat, tetapi bukan bukti langsung identiti Tuan Bayang.",
+      "sheet": "evidence",
+      "renderScale": 0.35,
+      "spriteRect": {
+        "x": 784,
+        "y": 1128,
+        "w": 160,
+        "h": 144
+      },
+      "anchorX": 80,
+      "anchorY": 140
     }
   ]
 }

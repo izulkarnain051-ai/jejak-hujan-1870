@@ -35,6 +35,7 @@
         <div class="hud-credibility" title="Kredibiliti">
           <span id="hud-stars" class="stars-wrap"></span>
         </div>
+        <span id="hud-trust" class="stat-pill trust-pill hidden" title="Kepercayaan Rakan Setugas">🤝 <span id="hud-trust-val">100%</span></span>
         <span id="hud-status" class="status-pill">AKTIF</span>
         <span class="stat-pill" title="Syiling Emas Victoria">🪙 <span id="hud-coins">0</span></span>
         <span class="stat-pill hide-sm" title="XP & Pangkat"><span id="hud-xp">0 XP</span> • <span id="hud-rank">Penyiasat Baharu</span></span>
@@ -101,6 +102,7 @@
           <div class="dialogue-actions">
             <button id="btn-ask" class="noir-btn" type="button">TANYA SOALAN</button>
             <button id="btn-show" class="noir-btn amber" type="button">TUNJUK BUKTI 🔍</button>
+            <button id="btn-ask-companion" class="noir-btn emerald hidden" type="button">TANYA RAKAN 🤝</button>
             <button id="btn-accuse" class="noir-btn danger" type="button">TUDUH PEMBUNUH ⚠</button>
           </div>
         </div>
@@ -128,16 +130,16 @@
         </div>
         <h1 class="poster-title">JEJAK HUJAN<span>— 1870 —</span></h1>
         <p class="poster-tagline">
-          Lima lokasi jenayah, sepuluh ruang rahsia, suspek yang kelihatan tenang hingga terbongkar belangnya — panggil polis untuk memberkas dalang sebenar!
+          Sepuluh babak konspirasi berkait, dua puluh ruang rahsia, rakan setugas forensik & bukti palsu — bongkar identiti sebenar "Tuan Bayang" sebelum jam berdentang tengah malam!
         </p>
         <div class="poster-meta">
           <span id="title-rank">Penyiasat Baharu • 0 XP</span>
           <span class="sep">•</span>
-          <span id="title-progress">0 / 5 Babak Selesai</span>
+          <span id="title-progress">0 / 10 Babak Selesai</span>
         </div>
         <div class="poster-actions">
           <button id="btn-start-game" class="poster-btn primary" type="button">▶ MULAKAN SIASATAN</button>
-          <button id="btn-title-cases" class="poster-btn secondary" type="button">ARKIB 5 BABAK</button>
+          <button id="btn-title-cases" class="poster-btn secondary" type="button">ARKIB 10 BABAK</button>
           <button id="btn-install-pwa" class="poster-btn secondary hidden" type="button">⬇ PASANG APP (PWA)</button>
         </div>
         <div class="poster-hint">
@@ -152,6 +154,10 @@
         <div id="intro-kicker" class="kicker">KES</div>
         <h2 id="intro-title">KES #01</h2>
         <p id="intro-summary" class="dossier-copy"></p>
+        <div id="intro-companion-wrap" class="companion-picker hidden">
+          <div class="pick-label">Pilih Rakan Setugas (Babak 6–10)</div>
+          <div id="intro-companion-btns" class="companion-btns"></div>
+        </div>
         <div class="objective-box">
           <strong>Arahan Siasatan:</strong> <span id="intro-objective"></span>
         </div>
@@ -159,12 +165,16 @@
       </div>
     </div>
 
-    <!-- Modal Pemilihan 5 Babak -->
+    <!-- Modal Pemilihan 10 Babak -->
     <div id="case-modal" class="overlay hidden">
       <div class="dossier-box wide">
         <div class="modal-head">
-          <h2>ARKIB LIMA BABAK 1870</h2>
+          <h2>ARKIB SEPULUH BABAK 1870</h2>
           <button id="btn-close-cases" class="dialogue-close" type="button">✕</button>
+        </div>
+        <div class="companion-picker">
+          <div class="pick-label">Rakan Setugas Forensik (Babak 6–10)</div>
+          <div id="arkib-companion-btns" class="companion-btns"></div>
         </div>
         <div id="case-grid" class="case-grid"></div>
       </div>
@@ -179,6 +189,10 @@
         </div>
         <img id="ev-detail-img" class="ev-detail-img" alt="Ikon bukti">
         <p id="ev-detail-desc" class="dossier-copy"></p>
+        <div id="ev-analysis-box" class="analysis-box hidden">
+          <button id="btn-quick-analysis" class="noir-btn emerald lg" type="button">🔬 ANALISIS PANTAS (1×)</button>
+          <p id="ev-analysis-result" class="analysis-result hidden"></p>
+        </div>
       </div>
     </div>
 
@@ -245,19 +259,32 @@
       </div>
     </div>
 
-    <!-- Modal Epilog Matahari Terbit -->
+    <!-- Modal Pertempuran Logik Terakhir (Babak 10 — 3 Soalan Beruntun) -->
+    <div id="logic-battle-modal" class="overlay showdown-overlay hidden">
+      <div class="dossier-box logic-battle-box">
+        <div id="lb-round" class="kicker gold">PERTEMPURAN LOGIK TERAKHIR • 1 / 3</div>
+        <h2>⚔ BONGKAR "TUAN BAYANG"</h2>
+        <div class="sd-portrait-wrap">
+          <canvas id="lb-portrait" width="160" height="160" aria-label="Potret Tuan Bayang"></canvas>
+        </div>
+        <p id="lb-prompt" class="sd-prompt"></p>
+        <div id="lb-options" class="logic-options"></div>
+      </div>
+    </div>
+
+    <!-- Modal Epilog Tengah Malam (10 / 10 Babak) -->
     <div id="epilogue-modal" class="overlay sunrise-overlay hidden">
       <div class="dossier-box epilogue-box">
         <div class="sunrise-disc" aria-hidden="true"></div>
-        <div class="kicker gold">EPILOG • FAJAR PERTAMA 1870</div>
-        <h2>MATAHARI TERBIT DI ATAS HUJAN</h2>
+        <div class="kicker gold">EPILOG • 12:00 TENGAH MALAM 1870</div>
+        <h2>HUJAN BERHENTI DI MENARA JAM</h2>
         <p class="dossier-copy">
-          Dengan tumbangnya Dr. Victor Moreau, bayang-bayang sindiket rahsia 1870 akhirnya terburai. Buat kali pertama sejak bertahun-tahun, cahaya matahari pagi menembusi awan hujan di bandar pelabuhan ini.
+          Dengan tumpasnya Inspektor Besar Gerald ("Tuan Bayang") di Pelantar Gear Gergasi, rakan setugas anda menarik tuas pengunci gear tepat jam 12:00 tengah malam. Hujan akhirnya berhenti — konspirasi sepuluh babak Jejak Hujan: 1870 tamat buat selama-lamanya.
         </p>
         <div class="epilogue-stats">
           <div><span>Jumlah XP</span><strong id="epilogue-xp">0 XP</strong></div>
           <div><span>Pangkat Akhir</span><strong id="epilogue-rank">Penyiasat Baharu</strong></div>
-          <div><span>Babak Selesai</span><strong id="epilogue-cases">5 / 5</strong></div>
+          <div><span>Babak Selesai</span><strong id="epilogue-cases">10 / 10</strong></div>
         </div>
         <button id="btn-epilogue-replay" class="noir-btn amber lg" type="button">BUKA ARKIB BABAK</button>
       </div>

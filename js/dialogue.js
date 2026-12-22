@@ -38,6 +38,7 @@ export class DialogueSystem {
     this.btnAsk = document.getElementById('btn-ask');
     this.btnShow = document.getElementById('btn-show');
     this.btnAccuse = document.getElementById('btn-accuse');
+    this.btnCompanion = document.getElementById('btn-ask-companion');
     this.btnClose = document.getElementById('btn-dialogue-close');
 
     this._bindEvents();
@@ -72,6 +73,13 @@ export class DialogueSystem {
       this.assets.playSfx('click');
       if (this.ui.onOpenAccuse) this.ui.onOpenAccuse(this.activeNpc);
     });
+
+    if (this.btnCompanion) {
+      this.btnCompanion.addEventListener('click', () => {
+        this.assets.playSfx('click');
+        this.askCompanion();
+      });
+    }
   }
 
   _setPortrait(npcId, emotion = 'calm') {
@@ -170,6 +178,9 @@ export class DialogueSystem {
 
   setCase(caseData) {
     this.activeCase = caseData;
+    if (this.btnCompanion) {
+      this.btnCompanion.classList.toggle('hidden', !(caseData && caseData.companionEnabled));
+    }
     this.close();
   }
 
@@ -181,16 +192,42 @@ export class DialogueSystem {
 
     const meta = this.assets.npcsById[npc.id];
     const roleTag = npc.isSuspect ? ' (Suspek)' : (npc.cost ? ' (Informan)' : '');
-    this.elSpeaker.textContent = `${meta ? meta.name : npc.label}${roleTag}`;
+    this.elSpeaker.textContent = `${meta ? meta.name : (npc.label || npc.id)}${roleTag}`;
     this._setPortrait(npc.id, 'calm');
 
     this.btnAsk.disabled = false;
     this.btnShow.disabled = !npc.isSuspect && !npc.showResponses;
-    this.typeText(npc.intro || '...');
+    if (this.btnCompanion) this.btnCompanion.classList.toggle('hidden', !this.activeCase.companionEnabled);
+    this.typeText(npc.intro || npc.greeting || '...');
     this._renderQuestionChips();
 
     if (this.ui.onTalkingNpcChange) this.ui.onTalkingNpcChange(npc.id);
     if (this.ui.onLockChange) this.ui.onLockChange(true);
+  }
+
+  askCompanion() {
+    if (!this.activeCase || !this.activeCase.companionEnabled) return;
+    const compId = this.storage.data.companionId || 'COMP-HARITH';
+    const meta = this.assets.npcsById[compId];
+    const compName = meta ? meta.name : 'Rakan Setugas';
+    const trust = this.storage.data.companionTrust;
+
+    if (trust < 35) {
+      this.elBox.classList.remove('hidden');
+      this.elSpeaker.textContent = `${compName} (Kepercayaan Rendah: ${trust}%)`;
+      this._setPortrait(compId, 'nervous');
+      this.typeText('Maaf, Detektif... terlalu banyak tuduhan salah menyebabkan kepercayaan saya tergugat. Pecahkan alibi suspek dengan bukti tulen dahulu untuk memulihkan keyakinan saya!');
+      if (this.ui.onToast) this.ui.onToast(`Kepercayaan Rakan terlalu rendah (${trust}%)!`);
+      return;
+    }
+
+    const hints = this.activeCase.companionHints || {};
+    const hintText = (this.activeNpc && hints[this.activeNpc.id]) || hints.general || 'Periksa semula kaitan bukti antara babak terdahulu dan suspek yang mempunyai akses lokasi!';
+    this.elBox.classList.remove('hidden');
+    this.elSpeaker.textContent = `${compName} (Pandangan Kedua)`;
+    this._setPortrait(compId, 'nervous');
+    this.typeText(`"${hintText}"`);
+    if (this.ui.onToast) this.ui.onToast(`Pandangan Kedua daripada ${compName}`);
   }
 
   showNarration(speakerName, portraitId, text, autoButtons = false, emotion = 'calm') {
@@ -202,6 +239,9 @@ export class DialogueSystem {
     this.elChips.innerHTML = '';
     this.btnAsk.disabled = !autoButtons;
     this.btnShow.disabled = true;
+    if (this.btnCompanion) {
+      this.btnCompanion.classList.toggle('hidden', !(this.activeCase && this.activeCase.companionEnabled));
+    }
     this.typeText(text);
     if (this.ui.onTalkingNpcChange) this.ui.onTalkingNpcChange(null);
     if (this.ui.onLockChange) this.ui.onLockChange(false);
@@ -328,12 +368,20 @@ export class DialogueSystem {
     if (!this.activeNpc) return;
     this.player.triggerState('accuse', 0.65);
 
+    const meta = this.assets.npcsById[this.activeNpc.id];
+    const roleTag = this.activeNpc.isSuspect ? ' (Suspek)' : (this.activeNpc.cost ? ' (Informan)' : '');
+    this.elSpeaker.textContent = `${meta ? meta.name : (this.activeNpc.label || this.activeNpc.id)}${roleTag}`;
+
     const map = this.activeNpc.showResponses || {};
     const resp = map[evId] || map.default || { status: 'neutral', reply: 'Menarik, tetapi saya tidak pasti kaitan bukti itu.' };
 
     if (resp.status === 'break') {
       this.assets.playSfx('alibi_break');
       this.storage.markAlibiBroken(this.activeCase.id);
+      if (this.activeCase.companionEnabled) {
+        this.storage.adjustTrust(25);
+        if (this.ui.onHudRefresh) this.ui.onHudRefresh();
+      }
       this._setPortrait(this.activeNpc.id, 'shocked');
       this.typeText(`⚡ ALIBI RUNTUH! "${resp.reply}" — Tekan [TUDUH PEMBUNUH] untuk menangkap pelaku sebenar!`);
       if (this.ui.onToast) this.ui.onToast('ALIBI SUSPEK BERJAYA DIPECAHKAN!');
@@ -344,10 +392,13 @@ export class DialogueSystem {
     } else if (resp.status === 'wrong') {
       this.assets.playSfx('penalty');
       const left = this.storage.loseStar(this.activeCase.id);
+      if (this.activeCase.companionEnabled) {
+        this.storage.adjustTrust(-20);
+      }
       this._setPortrait(this.activeNpc.id, 'shocked');
       this.typeText(`✗ BUKTI TIDAK RELEVAN (-1 ★): "${resp.reply}"`);
       if (this.ui.onHudRefresh) this.ui.onHudRefresh();
-      if (this.ui.onToast) this.ui.onToast('Kredibiliti dipotong 1 Bintang!');
+      if (this.ui.onToast) this.ui.onToast(this.activeCase.companionEnabled ? 'Kredibiliti -1★ • Kepercayaan Rakan -20%!' : 'Kredibiliti dipotong 1 Bintang!');
       if (left <= 0 && this.ui.onCaseFail) setTimeout(() => this.ui.onCaseFail(), 950);
     } else {
       this.assets.playSfx('click');

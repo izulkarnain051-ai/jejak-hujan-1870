@@ -40,8 +40,10 @@ class JejakHujanApp {
     }
 
     this.assets.setSfxEnabled(this.storage.data.sfxEnabled);
-    for (let n = 61; n <= 80; n++) {
-      this.evidenceUrls[`P-${n}`] = this.assets.getEvidenceDataUrl(`P-${n}`);
+    for (const p of (this.assets.propsCatalog && this.assets.propsCatalog.props) || []) {
+      if (p.sheet === 'evidence') {
+        this.evidenceUrls[p.id] = this.assets.getEvidenceDataUrl(p.id);
+      }
     }
 
     const canvas = document.getElementById('game-canvas');
@@ -271,7 +273,7 @@ class JejakHujanApp {
     });
     document.getElementById('btn-solved-next').addEventListener('click', () => {
       this.assets.playSfx('click'); document.getElementById('solved-modal').classList.add('hidden');
-      if (this.currentCaseId < 5) this.loadCase(this.currentCaseId + 1, true);
+      if (this.currentCaseId < 10) this.loadCase(this.currentCaseId + 1, true);
       else this.openEpilogue();
     });
     document.getElementById('btn-fail-retry').addEventListener('click', () => {
@@ -313,7 +315,32 @@ class JejakHujanApp {
   showTitleScreen() {
     document.getElementById('title-screen').classList.remove('hidden');
     document.getElementById('title-rank').textContent = `${this.storage.getRank()} • ${this.storage.data.xp} XP`;
-    document.getElementById('title-progress').textContent = `${this.storage.data.completedCases.length} / 5 Babak Selesai`;
+    document.getElementById('title-progress').textContent = `${this.storage.data.completedCases.length} / 10 Babak Selesai`;
+  }
+
+  _renderCompanionPicker(containerId) {
+    const wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    const options = [
+      { id: 'COMP-HARITH', label: '🕵 Inspektor Muda Harith' },
+      { id: 'COMP-CLARA', label: '🔍 Inspektor Muda Clara' }
+    ];
+    for (const opt of options) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'comp-btn' + (this.storage.data.companionId === opt.id ? ' active' : '');
+      btn.textContent = opt.label;
+      btn.addEventListener('click', () => {
+        this.assets.playSfx('click');
+        this.storage.setCompanion(opt.id);
+        if (this.engine) this.engine.refreshCompanionSprite();
+        this._renderCompanionPicker('intro-companion-btns');
+        this._renderCompanionPicker('arkib-companion-btns');
+        this.showToast(`Rakan Setugas dipilih: ${opt.label.replace(/^[^\s]+\s/, '')}`);
+      });
+      wrap.appendChild(btn);
+    }
   }
 
   closeAllModals() {
@@ -326,6 +353,8 @@ class JejakHujanApp {
     const data = this.assets.cases[caseId];
     if (!data) return;
     this.stopShowdown();
+    const lb = document.getElementById('logic-battle-modal');
+    if (lb) lb.classList.add('hidden');
     this.currentCaseId = caseId;
     this.storage.setCurrentCase(caseId);
     this.engine.loadCase(data);
@@ -346,7 +375,12 @@ class JejakHujanApp {
     document.getElementById('intro-kicker').textContent = `${data.difficulty} • ${data.timeLabel}`;
     document.getElementById('intro-title').textContent = data.intro.title;
     document.getElementById('intro-summary').textContent = data.intro.summary;
-    document.getElementById('intro-objective').textContent = `${data.intro.objective} Awas penyerang sindiket di lorong gelap — guna [Shift] Elak & [F] Silau Lentera!`;
+    const compWrap = document.getElementById('intro-companion-wrap');
+    if (compWrap) {
+      compWrap.classList.toggle('hidden', !data.companionEnabled);
+      if (data.companionEnabled) this._renderCompanionPicker('intro-companion-btns');
+    }
+    document.getElementById('intro-objective').textContent = `${data.intro.objective} Awas penyerang sindiket di lorong gelap — guna [Shift] Elak, [F] Silau & [Q] Deria!`;
     document.getElementById('intro-modal').classList.remove('hidden');
   }
 
@@ -379,6 +413,16 @@ class JejakHujanApp {
       starsEl.appendChild(s);
     }
 
+    const trustEl = document.getElementById('hud-trust');
+    const trustVal = document.getElementById('hud-trust-val');
+    if (trustEl && trustVal) {
+      const t = this.storage.data.companionTrust;
+      trustEl.classList.toggle('hidden', !(data && data.companionEnabled));
+      trustEl.classList.toggle('warn', t >= 35 && t < 65);
+      trustEl.classList.toggle('low', t < 35);
+      trustVal.textContent = `${t}%`;
+    }
+
     const statusEl = document.getElementById('hud-status');
     statusEl.textContent = cs.solved ? 'SELESAI' : 'AKTIF';
     statusEl.classList.toggle('solved', cs.solved);
@@ -400,6 +444,7 @@ class JejakHujanApp {
       empty.textContent = 'Cari kilauan emas di jalanan & dalam bangunan.';
       bagList.appendChild(empty);
     } else {
+      const analyzed = cs.analyzedEvidence || {};
       for (const evId of cs.evidence) {
         const def = this.assets.propsById[evId];
         if (!def) continue;
@@ -408,6 +453,13 @@ class JejakHujanApp {
         const img = document.createElement('img'); img.src = this.evidenceUrls[evId] || ''; img.alt = def.name;
         const name = document.createElement('span'); name.textContent = def.name;
         item.appendChild(img); item.appendChild(name);
+        if (analyzed[evId] === 'red_herring') {
+          const tag = document.createElement('span'); tag.className = 'bag-tag fake'; tag.textContent = 'PALSU';
+          item.appendChild(tag);
+        } else if (analyzed[evId] === 'genuine') {
+          const tag = document.createElement('span'); tag.className = 'bag-tag genuine'; tag.textContent = 'TULEN';
+          item.appendChild(tag);
+        }
         item.addEventListener('click', () => { this.assets.playSfx('click'); this.openEvidenceDetail(evId); });
         bagList.appendChild(item);
       }
@@ -445,20 +497,64 @@ class JejakHujanApp {
 
   openEvidenceDetail(evId) {
     const def = this.assets.propsById[evId];
+    const data = this.assets.cases[this.currentCaseId];
+    const cs = this.storage.getCaseState(this.currentCaseId);
     if (!def) return;
     this.engine.locked = true;
     document.getElementById('ev-detail-img').src = this.evidenceUrls[evId] || '';
     document.getElementById('ev-detail-title').textContent = def.name;
     document.getElementById('ev-detail-desc').textContent = def.description;
+
+    const aBox = document.getElementById('ev-analysis-box');
+    const aBtn = document.getElementById('btn-quick-analysis');
+    const aRes = document.getElementById('ev-analysis-result');
+    if (aBox && aBtn && aRes) {
+      if (data && data.companionEnabled) {
+        aBox.classList.remove('hidden');
+        const analyzed = (cs.analyzedEvidence || {})[evId];
+        if (analyzed) {
+          aBtn.disabled = true;
+          aBtn.textContent = '✓ TELAH DIANALISIS';
+          aRes.textContent = def.analysisNote || (def.isRedHerring ? 'BUKTI PALSU (Red Herring)!' : 'BUKTI TULEN!');
+          aRes.className = `analysis-result ${def.isRedHerring ? 'fake' : 'genuine'}`;
+        } else if (cs.quickAnalysisUsed) {
+          aBtn.disabled = true;
+          aBtn.textContent = 'ANALISIS PANTAS TELAH DIGUNAKAN (1/1)';
+          aRes.className = 'analysis-result hidden';
+        } else if (this.storage.data.companionTrust < 35) {
+          aBtn.disabled = true;
+          aBtn.textContent = `KEPERCAYAAN RAKAN RENDAH (${this.storage.data.companionTrust}%)`;
+          aRes.className = 'analysis-result hidden';
+        } else {
+          aBtn.disabled = false;
+          aBtn.textContent = '🔬 ANALISIS PANTAS RAKAN (1×)';
+          aRes.className = 'analysis-result hidden';
+          aBtn.onclick = () => {
+            this.assets.playSfx('clue');
+            this.storage.markQuickAnalysisUsed(this.currentCaseId, evId, Boolean(def.isRedHerring));
+            aBtn.disabled = true;
+            aBtn.textContent = '✓ ANALISIS SELESAI';
+            aRes.textContent = def.analysisNote || (def.isRedHerring ? 'BUKTI PALSU (Red Herring)!' : 'BUKTI TULEN!');
+            aRes.className = `analysis-result ${def.isRedHerring ? 'fake' : 'genuine'}`;
+            this.refreshHud();
+            this.showToast(def.isRedHerring ? '⚠ Amaran Forensik: Bukti Palsu (Red Herring)!' : '✓ Disahkan: Bukti Tulen!');
+          };
+        }
+      } else {
+        aBox.classList.add('hidden');
+      }
+    }
     document.getElementById('evidence-modal').classList.remove('hidden');
   }
 
   openCaseSelector() {
     this.engine.locked = true;
+    this._renderCompanionPicker('arkib-companion-btns');
     const grid = document.getElementById('case-grid');
     grid.innerHTML = '';
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= 10; i++) {
       const c = this.assets.cases[i];
+      if (!c) continue;
       const cs = this.storage.getCaseState(i);
       const totalEv = this._getAllCaseEvidenceCount(c);
       const card = document.createElement('button');
@@ -535,6 +631,15 @@ class JejakHujanApp {
     this.player.triggerState('accuse', 0.8);
 
     if (isCorrect) {
+      if (data.companionEnabled) {
+        this.storage.adjustTrust(30);
+        this.refreshHud();
+      }
+      if (sol.finalLogicBattle && sol.finalLogicBattle.length > 0) {
+        this.dialogue.close();
+        this.startFinalLogicBattle(data);
+        return;
+      }
       this.dialogue.close();
       this.engine.locked = false;
       this.engine.exposeKiller(data);
@@ -559,14 +664,81 @@ class JejakHujanApp {
     } else {
       this.assets.playSfx('penalty');
       const left = this.storage.loseStar(this.currentCaseId);
+      if (data.companionEnabled) {
+        this.storage.adjustTrust(-25);
+      }
       this.refreshHud();
-      this.showToast('DAKWAAN SALAH! Kredibiliti -1 Bintang ★');
+      this.showToast(data.companionEnabled ? 'DAKWAAN SALAH! -1★ & Kepercayaan Rakan -25%!' : 'DAKWAAN SALAH! Kredibiliti -1 Bintang ★');
       if (left <= 0) this.openFailModal('Kredibiliti habis! Pembunuh melarikan diri ke dalam kabus 1870.');
       else {
         this.engine.locked = false;
         this.dialogue.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Bukti atau suspek itu tidak menepati fakta sebenar... Semak kembali bukti pemutus!', false, 'nervous');
       }
     }
+  }
+
+  startFinalLogicBattle(caseData) {
+    const steps = caseData.solution.finalLogicBattle || [];
+    if (steps.length === 0) { this._finishCaseSolved(caseData); return; }
+    let idx = 0;
+    this.engine.locked = true;
+    const modal = document.getElementById('logic-battle-modal');
+    const rEl = document.getElementById('lb-round');
+    const pEl = document.getElementById('lb-prompt');
+    const oEl = document.getElementById('lb-options');
+    const cEl = document.getElementById('lb-portrait');
+    this.assets.drawNpcPortrait(cEl, caseData.solution.killerId, 'shocked');
+    this.assets.playSfx('alibi_break');
+
+    const renderStep = () => {
+      const st = steps[idx];
+      rEl.textContent = `PERTEMPURAN LOGIK TERAKHIR • ${idx + 1} / ${steps.length}`;
+      pEl.textContent = st.prompt;
+      oEl.innerHTML = '';
+      for (const evId of st.options) {
+        const def = this.assets.propsById[evId];
+        if (!def) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'logic-opt-btn';
+        const img = document.createElement('img'); img.src = this.evidenceUrls[evId] || ''; img.alt = def.name;
+        const lbl = document.createElement('span'); lbl.textContent = def.name;
+        btn.appendChild(img); btn.appendChild(lbl);
+        btn.addEventListener('click', () => {
+          if (evId === st.correct) {
+            this.assets.playSfx('clue');
+            this.showToast(`✓ Hujah ${idx + 1}/${steps.length} tepat!`);
+            idx += 1;
+            if (idx >= steps.length) {
+              modal.classList.add('hidden');
+              this.engine.locked = false;
+              this.engine.triggerClocktowerVictory(caseData);
+              const cb = document.getElementById('chase-banner');
+              if (cb) {
+                cb.textContent = '⏱ 12:00 TENGAH MALAM! Tuas gear dikunci — "Tuan Bayang" terperangkap & hujan berhenti!';
+                cb.classList.remove('hidden');
+                cb.classList.add('police-enroute');
+              }
+              this.showToast('⏱ Gear dikunci! Hujan berhenti tepat jam 12:00 tengah malam!');
+            } else {
+              renderStep();
+            }
+          } else {
+            this.assets.playSfx('penalty');
+            const left = this.storage.loseStar(caseData.id);
+            this.refreshHud();
+            this.showToast('Hujah tersasar! Kredibiliti -1★!');
+            if (left <= 0) {
+              modal.classList.add('hidden');
+              this.openFailModal('Tuan Bayang sempat melepaskan diri ketika jam berdentang tengah malam!');
+            }
+          }
+        });
+        oEl.appendChild(btn);
+      }
+    };
+    renderStep();
+    modal.classList.remove('hidden');
   }
 
   handleCallPolice() {
@@ -742,7 +914,7 @@ class JejakHujanApp {
     document.getElementById('solved-confession').textContent = `"${sol.confession}"`;
     document.getElementById('solved-note').textContent = sol.epilogueNote;
     document.getElementById('solved-xp').textContent = `+${res.gainedXp + 30} XP (Termasuk +30 XP Konfrontasi!) • Pangkat: ${this.storage.getRank()}`;
-    document.getElementById('btn-solved-next').textContent = data.isFinalCase ? 'LIHAT EPILOG MATAHARI TERBIT' : `BABAK ${this.currentCaseId + 1} →`;
+    document.getElementById('btn-solved-next').textContent = data.isFinalCase ? 'LIHAT EPILOG TENGAH MALAM' : `BABAK ${this.currentCaseId + 1} →`;
     document.getElementById('solved-modal').classList.remove('hidden');
     this.engine.locked = true;
   }
@@ -760,7 +932,7 @@ class JejakHujanApp {
     this.assets.playSfx('solved');
     document.getElementById('epilogue-xp').textContent = `${this.storage.data.xp} XP`;
     document.getElementById('epilogue-rank').textContent = this.storage.getRank();
-    document.getElementById('epilogue-cases').textContent = `${this.storage.data.completedCases.length} / 5 Babak`;
+    document.getElementById('epilogue-cases').textContent = `${this.storage.data.completedCases.length} / 10 Babak`;
     document.getElementById('epilogue-modal').classList.remove('hidden');
   }
 
