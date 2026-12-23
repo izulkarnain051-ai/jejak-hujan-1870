@@ -37,6 +37,7 @@ export class AssetManager {
 
     const imgTasks = [
       ['armand', './assets/sprites/armand.png'],
+      ['companions', './assets/sprites/companions.png'],
       ['npcs', './assets/sprites/npcs.png'],
       ['portraits', './assets/sprites/portraits.png'],
       ['tileset', './assets/props/tileset.png'],
@@ -342,7 +343,9 @@ export class AssetManager {
     const prof = this.getVoiceProfile(npcId);
     const now = this.audioCtx.currentTime;
     const base = prof.gender === 'female' ? 275 * (prof.pitch / 1.25) : 138 * (prof.pitch / 0.86);
-    const emoMult = emotion === 'shocked' || emotion === 'evil' ? 1.18 : (emotion === 'nervous' ? 1.07 : 1.0);
+    const emoMult = (emotion === 'shocked' || emotion === 'evil' || emotion === 'captive')
+      ? 1.18
+      : ((emotion === 'nervous' || emotion === 'alert' || emotion === 'whistle') ? 1.07 : (emotion === 'happy' ? 1.04 : 1.0));
     const f = base * emoMult * (0.93 + Math.random() * 0.16);
     const osc = this.audioCtx.createOscillator();
     const g = this.audioCtx.createGain();
@@ -389,8 +392,10 @@ export class AssetManager {
       } else {
         utter.lang = 'ms-MY';
       }
-      const pMod = emotion === 'shocked' || emotion === 'evil' ? 1.08 : (emotion === 'nervous' ? 1.04 : 1.0);
-      const rMod = emotion === 'shocked' || emotion === 'evil' ? 1.06 : 1.0;
+      const pMod = (emotion === 'shocked' || emotion === 'evil' || emotion === 'captive')
+        ? 1.08
+        : ((emotion === 'nervous' || emotion === 'alert') ? 1.04 : (emotion === 'happy' ? 1.03 : 1.0));
+      const rMod = (emotion === 'shocked' || emotion === 'evil' || emotion === 'alert' || emotion === 'captive') ? 1.06 : 1.0;
       utter.pitch = Math.max(0.5, Math.min(1.8, prof.pitch * pMod));
       utter.rate = Math.max(0.75, Math.min(1.3, prof.rate * rMod));
       utter.volume = 0.85;
@@ -428,7 +433,16 @@ export class AssetManager {
     }
 
     if (sheet && map) {
-      const rect = map[emotion] || ((emotion === 'police' || emotion === 'evil') ? map.shocked : null) || map.calm;
+      let rect = map[emotion];
+      if (!rect) {
+        if (emotion === 'police' || emotion === 'evil' || emotion === 'captive' || emotion === 'whistle') {
+          rect = map.shocked || map.nervous || map.calm;
+        } else if (emotion === 'alert') {
+          rect = map.nervous || map.shocked || map.calm;
+        } else {
+          rect = map.calm;
+        }
+      }
       if (rect) {
         ctx.drawImage(sheet, rect.x, rect.y, rect.w, rect.h, 0, 0, canvas.width, canvas.height);
         return;

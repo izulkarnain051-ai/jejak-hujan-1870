@@ -53,13 +53,16 @@ class JejakHujanApp {
       onHudRefresh: () => this.refreshHud(),
       onToast: (msg) => this.showToast(msg),
       onOpenAccuse: (npc) => this.openAccuseModal(npc ? npc.id : null),
-      onCaseFail: (reason) => this.openFailModal(reason)
+      onCaseFail: (reason) => this.openFailModal(reason),
+      getCompanionState: () => (this.engine ? this.engine.companion : null),
+      onCompanionPose: (pose) => { if (this.engine) this.engine.triggerCompanionState(pose, 1.1); }
     });
 
     this.engine = new IsometricEngine(canvas, this.assets, this.storage, this.player, {
       onEvidencePickup: (ev) => this.handleEvidencePickup(ev),
       onCoinPickup: (coin) => this.handleCoinPickup(coin),
       onNpcInteract: (npc) => this.dialogue.openNpc(npc),
+      onCompanionInteract: (cp) => this.dialogue.openCompanion(cp),
       onExitGate: () => this.handleExitGate(),
       onSceneChange: (room) => this.handleSceneChange(room),
       onNearestChange: (item) => this.updateActionPrompt(item),
@@ -323,21 +326,29 @@ class JejakHujanApp {
     if (!wrap) return;
     wrap.innerHTML = '';
     const options = [
-      { id: 'COMP-HARITH', label: '🕵 Inspektor Muda Harith' },
-      { id: 'COMP-CLARA', label: '🔍 Inspektor Muda Clara' }
+      { id: 'COMP-HARITH', label: 'Inspektor Muda Harith' },
+      { id: 'COMP-CLARA', label: 'Inspektor Muda Clara' }
     ];
     for (const opt of options) {
+      const isActive = this.storage.data.companionId === opt.id;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'comp-btn' + (this.storage.data.companionId === opt.id ? ' active' : '');
-      btn.textContent = opt.label;
+      btn.className = 'comp-btn' + (isActive ? ' active' : '');
+      const cv = document.createElement('canvas');
+      cv.width = 68;
+      cv.height = 68;
+      this.assets.drawNpcPortrait(cv, opt.id, isActive ? 'happy' : 'calm');
+      const span = document.createElement('span');
+      span.textContent = opt.label;
+      btn.appendChild(cv);
+      btn.appendChild(span);
       btn.addEventListener('click', () => {
         this.assets.playSfx('click');
         this.storage.setCompanion(opt.id);
         if (this.engine) this.engine.refreshCompanionSprite();
         this._renderCompanionPicker('intro-companion-btns');
         this._renderCompanionPicker('arkib-companion-btns');
-        this.showToast(`Rakan Setugas dipilih: ${opt.label.replace(/^[^\s]+\s/, '')}`);
+        this.showToast(`Rakan Setugas dipilih: ${opt.label}`);
       });
       wrap.appendChild(btn);
     }
@@ -469,7 +480,7 @@ class JejakHujanApp {
   updateActionPrompt(item) {
     const btn = document.getElementById('btn-touch-action');
     if (!btn) return;
-    const labels = { evidence: 'KUTIP', coin: 'SYILING', door: 'MASUK', exit_room: 'KELUAR', exit: 'TERUS', npc: 'SOAL' };
+    const labels = { evidence: 'KUTIP', coin: 'SYILING', door: 'MASUK', exit_room: 'KELUAR', exit: 'TERUS', npc: 'SOAL', companion: 'RAKAN' };
     if (!item) { btn.textContent = 'SIASAT'; btn.classList.remove('highlight'); }
     else { btn.textContent = labels[item.type] || 'SIASAT'; btn.classList.add('highlight'); }
   }
@@ -508,6 +519,23 @@ class JejakHujanApp {
     const aBox = document.getElementById('ev-analysis-box');
     const aBtn = document.getElementById('btn-quick-analysis');
     const aRes = document.getElementById('ev-analysis-result');
+    const renderAnalysisCard = (isFake, noteText) => {
+      const compId = this.storage.data.companionId || 'COMP-HARITH';
+      aRes.innerHTML = '';
+      const row = document.createElement('div');
+      row.className = 'analysis-head';
+      const cv = document.createElement('canvas');
+      cv.width = 96;
+      cv.height = 96;
+      this.assets.drawNpcPortrait(cv, compId, isFake ? 'shocked' : 'thinking');
+      const txt = document.createElement('div');
+      txt.textContent = noteText;
+      row.appendChild(cv);
+      row.appendChild(txt);
+      aRes.appendChild(row);
+      aRes.className = `analysis-result ${isFake ? 'fake' : 'genuine'}`;
+    };
+
     if (aBox && aBtn && aRes) {
       if (data && data.companionEnabled) {
         aBox.classList.remove('hidden');
@@ -515,8 +543,7 @@ class JejakHujanApp {
         if (analyzed) {
           aBtn.disabled = true;
           aBtn.textContent = '✓ TELAH DIANALISIS';
-          aRes.textContent = def.analysisNote || (def.isRedHerring ? 'BUKTI PALSU (Red Herring)!' : 'BUKTI TULEN!');
-          aRes.className = `analysis-result ${def.isRedHerring ? 'fake' : 'genuine'}`;
+          renderAnalysisCard(Boolean(def.isRedHerring), def.analysisNote || (def.isRedHerring ? 'BUKTI PALSU (Red Herring)!' : 'BUKTI TULEN!'));
         } else if (cs.quickAnalysisUsed) {
           aBtn.disabled = true;
           aBtn.textContent = 'ANALISIS PANTAS TELAH DIGUNAKAN (1/1)';
@@ -532,10 +559,10 @@ class JejakHujanApp {
           aBtn.onclick = () => {
             this.assets.playSfx('clue');
             this.storage.markQuickAnalysisUsed(this.currentCaseId, evId, Boolean(def.isRedHerring));
+            if (this.engine) this.engine.triggerCompanionState(def.isRedHerring ? 'alert' : 'inspect', 1.2);
             aBtn.disabled = true;
             aBtn.textContent = '✓ ANALISIS SELESAI';
-            aRes.textContent = def.analysisNote || (def.isRedHerring ? 'BUKTI PALSU (Red Herring)!' : 'BUKTI TULEN!');
-            aRes.className = `analysis-result ${def.isRedHerring ? 'fake' : 'genuine'}`;
+            renderAnalysisCard(Boolean(def.isRedHerring), def.analysisNote || (def.isRedHerring ? 'BUKTI PALSU (Red Herring)!' : 'BUKTI TULEN!'));
             this.refreshHud();
             this.showToast(def.isRedHerring ? '⚠ Amaran Forensik: Bukti Palsu (Red Herring)!' : '✓ Disahkan: Bukti Tulen!');
           };
@@ -672,7 +699,19 @@ class JejakHujanApp {
       if (left <= 0) this.openFailModal('Kredibiliti habis! Pembunuh melarikan diri ke dalam kabus 1870.');
       else {
         this.engine.locked = false;
-        this.dialogue.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Bukti atau suspek itu tidak menepati fakta sebenar... Semak kembali bukti pemutus!', false, 'nervous');
+        if (data.companionEnabled) {
+          const compId = this.storage.data.companionId || 'COMP-HARITH';
+          const cMeta = this.assets.npcsById[compId];
+          this.dialogue.showNarration(
+            `${cMeta ? cMeta.name.toUpperCase() : 'RAKAN SETUGAS'} (TERKEJUT!)`,
+            compId,
+            'Tunggu, Detektif Armand! Dakwaan atau bukti itu tidak sepadan dengan fakta sebenar kes — mari semak semula bukti tulen sebelum menuduh!',
+            false,
+            'shocked'
+          );
+        } else {
+          this.dialogue.showNarration('DETEKTIF ARMAND', 'PLAYER', 'Bukti atau suspek itu tidak menepati fakta sebenar... Semak kembali bukti pemutus!', false, 'nervous');
+        }
       }
     }
   }
@@ -713,13 +752,22 @@ class JejakHujanApp {
               modal.classList.add('hidden');
               this.engine.locked = false;
               this.engine.triggerClocktowerVictory(caseData);
+              const compId = this.storage.data.companionId || 'COMP-HARITH';
+              const cMeta = this.assets.npcsById[compId];
+              this.dialogue.showNarration(
+                `${cMeta ? cMeta.name.toUpperCase() : 'RAKAN SETUGAS'} (DISELAMATKAN!)`,
+                compId,
+                'Syukur, Detektif Armand! Ikatan saya sudah terlerai dan tuas gear berjaya mengunci laluan Tuan Bayang tepat jam 12:00 tengah malam!',
+                false,
+                'happy'
+              );
               const cb = document.getElementById('chase-banner');
               if (cb) {
                 cb.textContent = '⏱ 12:00 TENGAH MALAM! Tuas gear dikunci — "Tuan Bayang" terperangkap & hujan berhenti!';
                 cb.classList.remove('hidden');
                 cb.classList.add('police-enroute');
               }
-              this.showToast('⏱ Gear dikunci! Hujan berhenti tepat jam 12:00 tengah malam!');
+              this.showToast('⏱ Gear dikunci! Rakan diselamatkan & hujan berhenti tepat 12:00 tengah malam!');
             } else {
               renderStep();
             }
@@ -762,6 +810,7 @@ class JejakHujanApp {
     }
     // Dispatched!
     this.player.triggerState('accuse', 0.85);
+    this.engine.triggerCompanionState('alert', 1.25);
     if (pb) pb.classList.remove('police-ready');
     if (cb) {
       cb.textContent = '📣 Wisel ditiup! Konstabel Miller & Inspektor Garret sedang mengejar penjenayah...';

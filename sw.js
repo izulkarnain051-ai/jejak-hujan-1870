@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jejak-hujan-1870-v7';
+const CACHE_NAME = 'jejak-hujan-1870-v8';
 
 const CORE_ASSETS = [
   './',
@@ -32,6 +32,7 @@ const CORE_ASSETS = [
   './assets/backgrounds/bg_crypt_sunrise.jpg',
   './assets/backgrounds/bg_station_clocktower.jpg',
   './assets/sprites/armand.png',
+  './assets/sprites/companions.png',
   './assets/sprites/npcs.png',
   './assets/sprites/portraits.png',
   './assets/props/tileset.png',

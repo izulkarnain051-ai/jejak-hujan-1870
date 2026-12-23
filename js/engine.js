@@ -196,6 +196,14 @@ export class IsometricEngine {
     }
   }
 
+  triggerCompanionState(stateName, durationSec = 0.75) {
+    if (!this.companion || this.companion.captive) return;
+    this.companion.state = stateName;
+    this.companion.frameIdx = 0;
+    this.companion.animTimer = 0;
+    this.companion.holdTimer = durationSec;
+  }
+
   enterInterior(interiorId) {
     if (!this.currentCase || !this.currentCase.interiors) return;
     const room = this.currentCase.interiors.find((r) => r.id === interiorId);
@@ -277,13 +285,15 @@ export class IsometricEngine {
           const sx = Math.max(1.5, Math.min(scene.mapWidth - 1.5, this.player.col - 1.1));
           const sy = Math.max(1.5, Math.min(scene.mapHeight - 1.5, this.player.row + 1.0));
           this.companion = {
-            id: compId, def: cDef, col: sx, row: sy, dir: 'NE',
-            moving: false, animTime: 0, captive: false
+            id: compId, def: cDef, col: sx, row: sy, vx: 0, vy: 0, dir: 'NE',
+            state: 'idle', frameIdx: 0, animTimer: 0, walkCycle: 0,
+            holdTimer: 0, splashTimer: 0, moving: false, animTime: 0, captive: false, dangerAlert: false
           };
         } else if (this.activeInterior && this.activeInterior.id === 'pelantar_gear') {
           this.companion = {
-            id: compId, def: cDef, col: 6.5, row: 3.2, dir: 'SE',
-            moving: false, animTime: 0, captive: true
+            id: compId, def: cDef, col: 6.5, row: 3.2, vx: 0, vy: 0, dir: 'SW',
+            state: 'captive', frameIdx: 0, animTimer: 0, walkCycle: 0,
+            holdTimer: 0, splashTimer: 0, moving: false, animTime: 0, captive: true, dangerAlert: false
           };
         }
       }
@@ -368,16 +378,32 @@ export class IsometricEngine {
       const ed = this.activeInterior.exitDoor;
       list.push({ type: 'exit_room', col: ed.col + 0.5, row: ed.row + 0.5, data: ed, radius: 1.55 });
     }
+    if (this.companion) {
+      list.push({
+        type: 'companion',
+        col: this.companion.col,
+        row: this.companion.row,
+        data: this.companion,
+        radius: this.companion.captive ? 1.85 : 1.35
+      });
+    }
     return list;
   }
 
   findNearestInteractable() {
-    let best = null, bestDist = Infinity;
+    let bestPrimary = null, bestPrimaryDist = Infinity;
+    let bestComp = null, bestCompDist = Infinity;
     for (const item of this.getInteractables()) {
       const d = Math.hypot(item.col - this.player.col, item.row - this.player.row);
-      if (d <= item.radius && d < bestDist) { best = item; bestDist = d; }
+      if (d <= item.radius) {
+        if (item.type === 'companion' && !item.data.captive) {
+          if (d < bestCompDist) { bestComp = item; bestCompDist = d; }
+        } else if (d < bestPrimaryDist) {
+          bestPrimary = item; bestPrimaryDist = d;
+        }
+      }
     }
-    return best;
+    return bestPrimary || bestComp;
   }
 
   interactNearest() {
@@ -392,7 +418,8 @@ export class IsometricEngine {
     let clicked = null, bestDist = 1.25;
     for (const item of this.getInteractables()) {
       const d = Math.hypot(item.col - g.col, item.row - g.row);
-      if (d < bestDist) { clicked = item; bestDist = d; }
+      const eff = (item.type === 'companion' && !item.data.captive) ? d + 0.12 : d;
+      if (eff < bestDist) { clicked = item; bestDist = eff; }
     }
     if (clicked) {
       const pd = Math.hypot(clicked.col - this.player.col, clicked.row - this.player.row);
@@ -406,9 +433,10 @@ export class IsometricEngine {
   }
 
   _triggerInteraction(item) {
-    if (item.type === 'evidence') { this.player.triggerState('inspect', 0.55); if (this.callbacks.onEvidencePickup) this.callbacks.onEvidencePickup(item.data); }
+    if (item.type === 'evidence') { this.player.triggerState('inspect', 0.55); this.triggerCompanionState('inspect', 0.65); if (this.callbacks.onEvidencePickup) this.callbacks.onEvidencePickup(item.data); }
     else if (item.type === 'coin') { this.player.triggerState('inspect', 0.35); if (this.callbacks.onCoinPickup) this.callbacks.onCoinPickup(item.data); }
     else if (item.type === 'npc') { if (this.callbacks.onNpcInteract) this.callbacks.onNpcInteract(item.data); }
+    else if (item.type === 'companion') { if (this.callbacks.onCompanionInteract) this.callbacks.onCompanionInteract(item.data); }
     else if (item.type === 'door') this.enterInterior(item.data.interiorId);
     else if (item.type === 'exit_room') this.exitInterior();
     else if (item.type === 'exit') { if (this.callbacks.onExitGate) this.callbacks.onExitGate(); }
@@ -793,7 +821,11 @@ export class IsometricEngine {
     this.assets.playSfx('gear_lock');
     setTimeout(() => this.assets.playSfx('chime_midnight'), 260);
     this.triggerScreenShake(0.45);
-    if (this.companion) this.companion.captive = false;
+    if (this.companion) {
+      this.companion.captive = false;
+      this.companion.state = 'alert';
+      this.companion.holdTimer = 1.8;
+    }
     this.exposeKiller(caseData);
     if (this.exposedKiller) {
       this.exposedKiller.state = 'arrested';
@@ -801,30 +833,153 @@ export class IsometricEngine {
     }
   }
 
+  _dir8FromDelta(dc, dr) {
+    const isoX = dc - dr;
+    const isoY = dc + dr;
+    const len = Math.hypot(isoX, isoY) || 1;
+    const nx = isoX / len, ny = isoY / len;
+    const rx = Math.abs(nx) > 0.38 ? Math.sign(nx) : 0;
+    const ry = Math.abs(ny) > 0.38 ? Math.sign(ny) : 0;
+    if (rx === 0 && ry < 0) return 'N';
+    if (rx > 0 && ry < 0) return 'NE';
+    if (rx > 0 && ry === 0) return 'E';
+    if (rx > 0 && ry > 0) return 'SE';
+    if (rx === 0 && ry > 0) return 'S';
+    if (rx < 0 && ry > 0) return 'SW';
+    if (rx < 0 && ry === 0) return 'W';
+    if (rx < 0 && ry < 0) return 'NW';
+    return null;
+  }
+
   _updateCompanion(dt) {
     const c = this.companion;
     if (!c) return;
     c.animTime += dt;
-    if (c.captive) { c.moving = false; return; }
-    if (this.locked || this.fadeDir !== 0 || this.player.state === 'inspect') {
+    if (c.splashTimer > 0) c.splashTimer = Math.max(0, c.splashTimer - dt);
+    if (c.holdTimer > 0) c.holdTimer = Math.max(0, c.holdTimer - dt);
+
+    const csSpec = this.assets.spritesCatalog && this.assets.spritesCatalog.companionSheet;
+    const stepAnim = (stateName) => {
+      if (c.state !== stateName) {
+        c.state = stateName;
+        c.frameIdx = 0;
+        c.animTimer = 0;
+      }
+      if (!csSpec) return;
+      const anim = csSpec.animations[c.state] || csSpec.animations.idle;
+      c.animTimer += dt * 1000;
+      if (c.animTimer >= anim.frameMs) {
+        c.animTimer -= anim.frameMs;
+        if (anim.loop) c.frameIdx = (c.frameIdx + 1) % anim.cols.length;
+        else c.frameIdx = Math.min(c.frameIdx + 1, anim.cols.length - 1);
+      }
+    };
+
+    if (c.captive) {
       c.moving = false;
+      c.vx = 0;
+      c.vy = 0;
+      const dx = this.player.col - c.col, dy = this.player.row - c.row;
+      const faceDir = this._dir8FromDelta(dx, dy);
+      if (faceDir) c.dir = faceDir;
+      stepAnim('captive');
       return;
     }
+
+    // Check nearby hostile threat so companion turns & raises alert pose
+    let threatTarget = null;
+    if (this.exposedKiller && this.exposedKiller.state !== 'arrested') {
+      threatTarget = this.exposedKiller;
+    } else {
+      let bestTd = 4.9;
+      for (const e of this.enemyRuntime) {
+        if (e.state === 'chase' || e.state === 'windup' || e.state === 'alert') {
+          const td = Math.hypot(e.col - c.col, e.row - c.row);
+          if (td < bestTd) { bestTd = td; threatTarget = e; }
+        }
+      }
+    }
+    c.dangerAlert = Boolean(threatTarget);
+
+    if (this.locked || this.fadeDir !== 0) {
+      c.moving = false;
+      c.vx = 0;
+      c.vy = 0;
+      if (this.talkingNpcId) {
+        const talkNpc = this.npcRuntime.find((n) => n.data.id === this.talkingNpcId);
+        if (talkNpc) {
+          const fd = this._dir8FromDelta(talkNpc.col - c.col, talkNpc.row - c.row);
+          if (fd) c.dir = fd;
+        }
+      }
+      stepAnim(c.holdTimer > 0 ? c.state : 'idle');
+      return;
+    }
+
     const dx = this.player.col - c.col;
     const dy = this.player.row - c.row;
     const dist = Math.hypot(dx, dy);
-    if (dist > 1.55) {
-      const sp = Math.min(2.65, 1.4 + (dist - 1.5) * 1.15);
-      const step = Math.min(dist - 1.45, sp * dt);
+    const wantFollow = dist > 1.55 && this.player.state !== 'inspect';
+
+    let targetVx = 0, targetVy = 0;
+    if (wantFollow) {
+      const sp = Math.min(2.55, 1.35 + (dist - 1.5) * 1.15);
       const ux = dx / (dist || 1), uy = dy / (dist || 1);
-      const nc = c.col + ux * step, nr = c.row + uy * step;
-      if (this.isWalkable(nc, c.row, 0.16)) c.col = nc;
-      if (this.isWalkable(c.col, nr, 0.16)) c.row = nr;
-      c.dir = (dx + dy) < 0 ? ((dx - dy) < 0 ? 'NW' : 'NE') : ((dx - dy) < 0 ? 'SW' : 'SE');
+      targetVx = ux * sp;
+      targetVy = uy * sp;
+      if (dist > 6.8) {
+        c.col = this.player.col - ux * 1.5;
+        c.row = this.player.row - uy * 1.5;
+      }
+    }
+
+    const blend = 1 - Math.exp(-dt * (wantFollow ? 10.5 : 13.0));
+    c.vx += (targetVx - c.vx) * blend;
+    c.vy += (targetVy - c.vy) * blend;
+    if (!wantFollow && Math.hypot(c.vx, c.vy) < 0.04) {
+      c.vx = 0;
+      c.vy = 0;
+    }
+
+    const curSpd = Math.hypot(c.vx, c.vy);
+    if (curSpd > 0.07) {
       c.moving = true;
-      if (dist > 6.5) { c.col = this.player.col - ux * 1.5; c.row = this.player.row - uy * 1.5; }
+      c.walkCycle += dt * (4.2 + curSpd * 1.45);
+      const nc = c.col + c.vx * dt;
+      const nr = c.row + c.vy * dt;
+      let moved = false;
+      if (this.isWalkable(nc, c.row, 0.16)) { c.col = nc; moved = true; } else c.vx = 0;
+      if (this.isWalkable(c.col, nr, 0.16)) { c.row = nr; moved = true; } else c.vy = 0;
+
+      const moveDir = this._dir8FromDelta(c.vx || dx, c.vy || dy);
+      if (moveDir) c.dir = moveDir;
+
+      if (moved) {
+        const tile = this.getTileAt(c.col, c.row);
+        if (tile && (tile.effect === 'ripple' || tile.effect === 'blood_ripple') && c.splashTimer <= 0) {
+          c.splashTimer = 0.28;
+          this.spawnPuddleSplash(c.col, c.row, tile.effect === 'blood_ripple');
+        }
+      }
+      stepAnim('walk');
     } else {
       c.moving = false;
+      if (threatTarget) {
+        const td = this._dir8FromDelta(threatTarget.col - c.col, threatTarget.row - c.row);
+        if (td) c.dir = td;
+        stepAnim('alert');
+      } else if (c.holdTimer > 0) {
+        stepAnim(c.state);
+      } else if (this.player.state === 'inspect') {
+        const fd = this._dir8FromDelta(dx, dy);
+        if (fd) c.dir = fd;
+        stepAnim('inspect');
+      } else if (this.player.state === 'accuse') {
+        c.dir = this.player.dir || c.dir;
+        stepAnim('alert');
+      } else {
+        stepAnim('idle');
+      }
     }
   }
 
@@ -1207,6 +1362,9 @@ export class IsometricEngine {
       const cp = this.companion;
       renderList.push({ kind: 'companion', minC: cp.col - 0.18, maxC: cp.col + 0.18, minR: cp.row - 0.18, maxR: cp.row + 0.18, layer: 0, sortKey: cp.col + cp.row, cp });
       const cIso = this.gridToIso(cp.col, cp.row);
+      const csSpec = this.assets.spritesCatalog && this.assets.spritesCatalog.companionSheet;
+      const cMeta = csSpec && csSpec.companions && csSpec.companions[cp.id];
+      const hasLantern = cMeta ? cMeta.hasLantern : (cp.id === 'COMP-HARITH');
       if (cp.captive) {
         const dp = 0.55 + 0.35 * Math.sin(this.time * 6.5);
         ctx.strokeStyle = `rgba(248, 113, 113, ${dp})`;
@@ -1214,10 +1372,16 @@ export class IsometricEngine {
         ctx.beginPath(); ctx.ellipse(cIso.x, cIso.y + 16, 22, 11, 0, 0, Math.PI * 2); ctx.stroke();
         lightSources.push({ x: cIso.x, y: cIso.y - 6, radius: 85, color: '#fca5a5', flicker: 0.08, isPlayer: true });
       } else {
-        ctx.strokeStyle = 'rgba(110, 231, 183, 0.35)';
+        ctx.strokeStyle = cp.dangerAlert ? 'rgba(251, 191, 36, 0.65)' : 'rgba(110, 231, 183, 0.38)';
         ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.ellipse(cIso.x, cIso.y + 16, 14, 7, 0, 0, Math.PI * 2); ctx.stroke();
-        lightSources.push({ x: cIso.x, y: cIso.y - 6, radius: 56, color: '#a7f3d0', flicker: 0.04, isPlayer: true });
+        lightSources.push({
+          x: cIso.x, y: cIso.y - 6,
+          radius: hasLantern ? 66 : 56,
+          color: hasLantern ? '#ffd584' : '#a7f3d0',
+          flicker: hasLantern ? 0.05 : 0.03,
+          isPlayer: true
+        });
       }
     }
     renderList.push({ kind: 'player', minC: this.player.col - 0.18, maxC: this.player.col + 0.18, minR: this.player.row - 0.18, maxR: this.player.row + 0.18, layer: 0, sortKey: this.player.col + this.player.row });
@@ -1409,18 +1573,49 @@ export class IsometricEngine {
 
   _drawCompanion(ctx, cp) {
     const iso = this.gridToIso(cp.col, cp.row);
+    const isNear = this.nearestInteractable && this.nearestInteractable.type === 'companion';
+    if (isNear) {
+      ctx.strokeStyle = cp.captive ? 'rgba(248, 113, 113, 0.95)' : 'rgba(110, 231, 183, 0.92)';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath(); ctx.ellipse(iso.x, iso.y + 16, 17, 8.5, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    const compSheet = this.assets.images.companions;
+    const csSpec = this.assets.spritesCatalog && this.assets.spritesCatalog.companionSheet;
+    if (compSheet && csSpec && csSpec.companions[cp.id]) {
+      const fw = csSpec.frameW, fh = csSpec.frameH, sc = csSpec.renderScale || 0.5;
+      const baseRow = csSpec.companions[cp.id].baseRow;
+      const dirOff = csSpec.directions[cp.dir] !== undefined ? csSpec.directions[cp.dir] : 4;
+      const rowIdx = baseRow + dirOff;
+      const anim = csSpec.animations[cp.state] || csSpec.animations.idle;
+      const colIdx = anim.cols[Math.min(cp.frameIdx || 0, anim.cols.length - 1)];
+
+      const isWalk = cp.state === 'walk' && cp.moving;
+      const bob = cp.captive
+        ? Math.sin(cp.animTime * 4.2) * 0.65
+        : (isWalk ? Math.abs(Math.sin(cp.walkCycle)) * 1.65 : Math.sin(cp.animTime * 2.2) * 0.4);
+      const sway = cp.captive
+        ? Math.sin(cp.animTime * 5.0) * 0.014
+        : (isWalk ? Math.sin(cp.walkCycle) * 0.022 : 0);
+
+      ctx.save();
+      ctx.translate(iso.x, iso.y + 16 - bob);
+      if (sway) ctx.rotate(sway);
+      ctx.drawImage(compSheet, colIdx * fw, rowIdx * fh, fw, fh, -(csSpec.anchorX * sc), -(csSpec.anchorY * sc), fw * sc, fh * sc);
+      ctx.restore();
+      return;
+    }
+
+    // Fallback to npcs.png if companions.png not loaded
     const sheet = this.assets.images.npcs;
     if (!sheet || !cp.def) return;
     const ns = this.assets.spritesCatalog.npcSheet;
     const fw = ns.frameW, fh = ns.frameH, sc = ns.renderScale || 0.5;
-    const back = cp.dir === 'NE' || cp.dir === 'NW';
-    const flip = cp.dir === 'SW' || cp.dir === 'NW';
+    const back = cp.dir === 'NE' || cp.dir === 'NW' || cp.dir === 'N';
+    const flip = cp.dir === 'SW' || cp.dir === 'NW' || cp.dir === 'W';
     const frameCol = cp.moving ? (back ? (6 + (Math.floor(cp.animTime * 4.6) % 2)) : (2 + (Math.floor(cp.animTime * 5.2) % 4))) : (Math.floor(cp.animTime * 1.4) % 2);
-    const bob = cp.moving ? Math.abs(Math.sin(cp.animTime * 6.8)) * 1.6 : Math.sin(cp.animTime * 2.2) * 0.4;
-    const sway = cp.moving ? Math.sin(cp.animTime * 6.8) * 0.02 : 0;
     ctx.save();
-    ctx.translate(iso.x, iso.y + 16 - bob);
-    if (sway) ctx.rotate(sway);
+    ctx.translate(iso.x, iso.y + 16);
     if (flip) ctx.scale(-1, 1);
     ctx.drawImage(sheet, frameCol * fw, cp.def.rowIndex * fh, fw, fh, -(ns.anchorX * sc), -(ns.anchorY * sc), fw * sc, fh * sc);
     ctx.restore();

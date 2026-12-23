@@ -2,8 +2,12 @@
 
 const EMOTION_LABELS = {
   calm: 'TENANG',
+  thinking: 'ANALISIS',
   nervous: 'GELISAH',
   shocked: 'TERKEJUT',
+  alert: 'WASPADA',
+  happy: 'LEGA',
+  captive: 'TAWANAN',
   whistle: 'WISEL POLIS',
   police: 'ARAHAN POLIS',
   evil: 'TERBONGKAR'
@@ -85,6 +89,7 @@ export class DialogueSystem {
   _setPortrait(npcId, emotion = 'calm') {
     this.portraitNpcId = npcId || 'PLAYER';
     this.emotion = emotion;
+    this.portraitT = 0;
     this.assets.drawNpcPortrait(this.elPortrait, this.portraitNpcId, emotion);
     if (this.elEmotion) {
       this.elEmotion.textContent = EMOTION_LABELS[emotion] || 'TENANG';
@@ -93,8 +98,11 @@ export class DialogueSystem {
     if (this.elPortraitWrap) {
       this.elPortraitWrap.classList.remove('pulse-shock', 'pulse-nervous');
       void this.elPortraitWrap.offsetWidth;
-      if (emotion === 'shocked' || emotion === 'evil') this.elPortraitWrap.classList.add('pulse-shock');
-      else if (emotion === 'nervous') this.elPortraitWrap.classList.add('pulse-nervous');
+      if (emotion === 'shocked' || emotion === 'evil' || emotion === 'captive') {
+        this.elPortraitWrap.classList.add('pulse-shock');
+      } else if (emotion === 'nervous' || emotion === 'alert') {
+        this.elPortraitWrap.classList.add('pulse-nervous');
+      }
     }
     this._startPortraitAnim();
   }
@@ -139,12 +147,18 @@ export class DialogueSystem {
       dx = Math.sin(t * 18.0) * 1.0;
       dy += Math.sin(t * 3.8) * 1.2;
       scale = 1.02 + Math.sin(t * 3.2) * 0.012;
-    } else if (emo === 'shocked' || emo === 'evil') {
-      dx = Math.sin(t * 34.0) * (this.portraitT < 0.7 ? 2.6 : 0.8);
-      dy += Math.cos(t * 29.0) * 0.8;
-      scale = 1.04 + Math.sin(t * 6.5) * 0.016;
-    } else if (emo === 'whistle' || emo === 'police') {
-      scale = 1.02 + Math.abs(Math.sin(t * 8.0)) * 0.022;
+    } else if (emo === 'shocked' || emo === 'evil' || emo === 'captive') {
+      dx = Math.sin(t * 30.0) * (this.portraitT < 0.7 ? 2.4 : 0.9);
+      dy += Math.cos(t * 25.0) * 0.8;
+      scale = 1.035 + Math.sin(t * 6.2) * 0.015;
+    } else if (emo === 'whistle' || emo === 'police' || emo === 'alert') {
+      scale = 1.02 + Math.abs(Math.sin(t * 7.5)) * 0.02;
+    } else if (emo === 'thinking') {
+      dy += Math.sin(t * 2.6) * 1.0;
+      scale = 1.015 + Math.sin(t * 2.4) * 0.008;
+    } else if (emo === 'happy') {
+      dy -= Math.abs(Math.sin(t * 3.4)) * 1.1;
+      scale = 1.015 + Math.sin(t * 3.0) * 0.01;
     }
 
     ctx.save();
@@ -163,7 +177,7 @@ export class DialogueSystem {
         ctx.fillStyle = `rgba(186, 230, 253, ${0.85 * (1 - ((dropY - 36) / 52) * 0.5)})`;
         ctx.beginPath(); ctx.ellipse(dropX, dropY, 2.2, 4.2, 0, 0, Math.PI * 2); ctx.fill();
       }
-    } else if (emo === 'evil' || emo === 'shocked') {
+    } else if (emo === 'evil' || emo === 'shocked' || emo === 'captive') {
       const pulse = 0.14 + 0.12 * Math.sin(t * 9.0);
       ctx.strokeStyle = `rgba(239, 68, 68, ${pulse + 0.45})`;
       ctx.lineWidth = 4;
@@ -173,6 +187,21 @@ export class DialogueSystem {
       ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - ring / 60) * 0.55})`;
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(c.width / 2, c.height / 2, 28 + ring, 0, Math.PI * 2); ctx.stroke();
+    } else if (emo === 'thinking') {
+      const pulse = 0.28 + 0.18 * Math.sin(t * 4.5);
+      ctx.strokeStyle = `rgba(45, 212, 191, ${pulse})`;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, c.width - 4, c.height - 4);
+    } else if (emo === 'alert') {
+      const pulse = 0.35 + 0.2 * Math.sin(t * 7.0);
+      ctx.strokeStyle = `rgba(245, 158, 11, ${pulse})`;
+      ctx.lineWidth = 3.5;
+      ctx.strokeRect(2, 2, c.width - 4, c.height - 4);
+    } else if (emo === 'happy') {
+      const pulse = 0.28 + 0.16 * Math.sin(t * 3.8);
+      ctx.strokeStyle = `rgba(52, 211, 153, ${pulse})`;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, c.width - 4, c.height - 4);
     }
   }
 
@@ -205,12 +234,95 @@ export class DialogueSystem {
     if (this.ui.onLockChange) this.ui.onLockChange(true);
   }
 
-  askCompanion() {
+  openCompanion(compRuntime) {
     if (!this.activeCase || !this.activeCase.companionEnabled) return;
-    const compId = this.storage.data.companionId || 'COMP-HARITH';
+    const compId = (compRuntime && compRuntime.id) || this.storage.data.companionId || 'COMP-HARITH';
     const meta = this.assets.npcsById[compId];
     const compName = meta ? meta.name : 'Rakan Setugas';
     const trust = this.storage.data.companionTrust;
+    const cs = this.storage.getCaseState(this.activeCase.id);
+    const isCaptive = Boolean(compRuntime && compRuntime.captive);
+
+    this.activeNpc = null;
+    this.mode = 'companion';
+    this.elBox.classList.remove('hidden');
+    this.btnAsk.disabled = true;
+    this.btnShow.disabled = true;
+    if (this.btnCompanion) this.btnCompanion.classList.remove('hidden');
+    this.elChips.innerHTML = '';
+
+    const addChip = (label, emo, reply, animPose = null) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-btn';
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        this.assets.playSfx('click');
+        this._setPortrait(compId, emo);
+        if (animPose && this.ui.onCompanionPose) this.ui.onCompanionPose(animPose);
+        this.typeText(reply);
+      });
+      this.elChips.appendChild(btn);
+    };
+
+    if (isCaptive) {
+      this.elSpeaker.textContent = `${compName} (Tawanan Menara Jam!)`;
+      this._setPortrait(compId, 'captive');
+      this.typeText('Detektif Armand! Syukur anda sampai! Inspektor Besar Gerald mengikat saya di pelantar gear ini — patahkan semua dalihnya dengan tiga bukti pemutus sebelum jam 12:00 berdentang!');
+      addChip('Kelemahan Tuan Bayang?', 'captive', 'Gunakan tiga bukti gabungan: Manifest + Jam 10:15, Cop Lilin Biru + Surat Ugutan, dan Cincin Meterai Emas untuk membuktikan Gerald ialah Tuan Bayang!');
+      addChip('Bertahan! Saya selamatkan awak!', 'alert', 'Berhati-hati dengan orang suruhannya, Detektif! Sebaik sahaja dalihnya runtuh, kunci tuas gear itu segera!');
+    } else if (cs.solved) {
+      this.elSpeaker.textContent = `${compName} (Kes Selesai)`;
+      this._setPortrait(compId, 'happy');
+      this.typeText('Kerjasama yang cemerlang, Detektif Armand! Semua bukti berkait kemas dan pelaku sebenar sudah tumpas.');
+      addChip('Ulasan Kes Ini', 'thinking', `"${(this.activeCase.companionHints && this.activeCase.companionHints.general) || 'Rangkaian Tuan Bayang semakin jelas terbongkar!'}"`, 'inspect');
+      addChip('Sedia Ke Babak Seterusnya', 'happy', 'Saya sentiasa bersedia mengiringi anda ke lokasi seterusnya, Detektif!');
+    } else {
+      const initEmo = (compRuntime && compRuntime.dangerAlert) ? 'alert' : (trust < 35 ? 'nervous' : 'calm');
+      this.elSpeaker.textContent = `${compName} (Rakan Setugas • Kepercayaan ${trust}%)`;
+      this._setPortrait(compId, initEmo);
+      const greet = initEmo === 'alert'
+        ? 'Awas, Detektif Armand! Saya mengesan gerakan penyerang sindiket berhampiran kita — bersedia dengan [F] Silau Lentera atau [Shift] Elak!'
+        : (trust < 35
+          ? 'Detektif... kita perlu lebih berhati-hati sebelum menuduh. Mari kumpul bukti tulen dan pecahkan alibi suspek dahulu.'
+          : 'Saya di belakang anda, Detektif Armand. Perhatikan setiap butiran bukti dan percanggahan masa suspek.');
+
+      this.typeText(greet);
+      const hints = this.activeCase.companionHints || {};
+      addChip('Pandangan Kedua Kes', 'thinking', `"${hints.general || 'Semak semula bukti yang mengaitkan akses lokasi dan masa kejadian!'}"`, 'inspect');
+      addChip('Tinjau Ancaman Lorong', 'alert', 'Penyerang sindiket bersembunyi di sudut gelap. Tekan [Q] Deria Detektif untuk mengesan kedudukan mereka dan bukti palsu!', 'alert');
+      addChip(
+        `Kepercayaan (${trust}%)`,
+        trust >= 70 ? 'happy' : (trust >= 35 ? 'calm' : 'nervous'),
+        trust >= 70
+          ? `Kepercayaan saya penuh (${trust}%)! Anda masih boleh menggunakan Analisis Pantas pada mana-mana bukti dalam Beg Bukti untuk mengesan Red Herring.`
+          : (trust >= 35
+            ? `Kepercayaan kita sederhana (${trust}%). Elakkan menunjukkan bukti yang salah supaya analisis kita kekal tajam.`
+            : `Kepercayaan merosot (${trust}%)! Pecahkan alibi suspek dengan bukti tulen (+25%) untuk memulihkan kerjasama kita.`)
+      );
+      addChip('Sedia Wisel Polis?', 'whistle', 'Wisel polis saya sentiasa di tangan! Sebaik sahaja anda mendedahkan pembunuh sebenar, tekan [P] untuk kita kepung dan berkas dia!', 'alert');
+    }
+
+    if (this.ui.onTalkingNpcChange) this.ui.onTalkingNpcChange(null);
+    if (this.ui.onLockChange) this.ui.onLockChange(true);
+  }
+
+  askCompanion() {
+    if (!this.activeCase || !this.activeCase.companionEnabled) return;
+    const compState = this.ui.getCompanionState ? this.ui.getCompanionState() : null;
+    const compId = (compState && compState.id) || this.storage.data.companionId || 'COMP-HARITH';
+    const meta = this.assets.npcsById[compId];
+    const compName = meta ? meta.name : 'Rakan Setugas';
+    const trust = this.storage.data.companionTrust;
+
+    if (compState && compState.captive) {
+      this.elBox.classList.remove('hidden');
+      this.elSpeaker.textContent = `${compName} (Tawanan Menara Jam!)`;
+      this._setPortrait(compId, 'captive');
+      this.typeText('Detektif Armand! Jangan risaukan ikatan saya dahulu — kumpulkan tiga bukti pemutus di menara ini dan tumpaskan dalih Inspektor Besar Gerald sebelum jam 12:00!');
+      if (this.ui.onToast) this.ui.onToast(`${compName} sedang ditawan di Pelantar Gear!`);
+      return;
+    }
 
     if (trust < 35) {
       this.elBox.classList.remove('hidden');
@@ -223,10 +335,12 @@ export class DialogueSystem {
 
     const hints = this.activeCase.companionHints || {};
     const hintText = (this.activeNpc && hints[this.activeNpc.id]) || hints.general || 'Periksa semula kaitan bukti antara babak terdahulu dan suspek yang mempunyai akses lokasi!';
+    const isDanger = Boolean(compState && compState.dangerAlert && !this.activeNpc);
     this.elBox.classList.remove('hidden');
-    this.elSpeaker.textContent = `${compName} (Pandangan Kedua)`;
-    this._setPortrait(compId, 'nervous');
-    this.typeText(`"${hintText}"`);
+    this.elSpeaker.textContent = `${compName} (${isDanger ? 'Amaran & Pandangan' : 'Pandangan Kedua'})`;
+    this._setPortrait(compId, isDanger ? 'alert' : 'thinking');
+    if (this.ui.onCompanionPose) this.ui.onCompanionPose(isDanger ? 'alert' : 'inspect');
+    this.typeText(isDanger ? `⚠ Awas ancaman berdekatan! "${hintText}"` : `"${hintText}"`);
     if (this.ui.onToast) this.ui.onToast(`Pandangan Kedua daripada ${compName}`);
   }
 

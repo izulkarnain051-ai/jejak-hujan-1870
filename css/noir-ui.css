@@ -256,8 +256,11 @@ html, body {
   padding: 2px 8px; font-family: var(--font-display); font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
   background: rgba(20,14,10,0.92); border: 1px solid var(--brass); color: var(--brass-bright);
 }
-.emotion-badge.emo-shocked, .emotion-badge.emo-evil { border-color: #ef4444; background: rgba(127,29,29,0.95); color: #fecaca; }
+.emotion-badge.emo-shocked, .emotion-badge.emo-evil, .emotion-badge.emo-captive { border-color: #ef4444; background: rgba(127,29,29,0.95); color: #fecaca; }
 .emotion-badge.emo-whistle, .emotion-badge.emo-police { border-color: #60a5fa; background: rgba(23,37,84,0.96); color: #dbeafe; }
+.emotion-badge.emo-thinking { border-color: #2dd4bf; background: rgba(19,78,74,0.95); color: #ccfbf1; }
+.emotion-badge.emo-alert { border-color: #f59e0b; background: rgba(120,53,15,0.95); color: #fef3c7; }
+.emotion-badge.emo-happy { border-color: #34d399; background: rgba(6,78,59,0.95); color: #d1fae5; }
 
 .dialogue-content { flex: 1; min-width: 0; }
 .dialogue-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(201,155,73,0.3); }
@@ -404,19 +407,46 @@ html, body {
 }
 .companion-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .comp-btn {
-  flex: 1 1 160px;
-  padding: 7px 10px;
+  flex: 1 1 170px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
   border: 1.5px solid var(--brass-dim);
   background: #1d150f;
   color: var(--ink);
   font-family: var(--font-display);
   font-size: 12px;
+  text-align: left;
   cursor: pointer;
+}
+.comp-btn canvas {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--brass);
+  background: #0e0a07;
 }
 .comp-btn.active {
   border-color: #34d399;
   background: rgba(6, 95, 70, 0.55);
   color: #d1fae5;
+}
+.comp-btn.active canvas {
+  border-color: #34d399;
+}
+.analysis-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.analysis-head canvas {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--brass);
+  background: #0e0a07;
 }
 
 .bag-tag {

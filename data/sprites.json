@@ -1441,8 +1441,39 @@
           "y": 1600,
           "w": 160,
           "h": 160
+        },
+        "thinking": {
+          "x": 0,
+          "y": 2720,
+          "w": 160,
+          "h": 160
+        },
+        "alert": {
+          "x": 160,
+          "y": 2720,
+          "w": 160,
+          "h": 160
+        },
+        "happy": {
+          "x": 320,
+          "y": 2720,
+          "w": 160,
+          "h": 160
+        },
+        "captive": {
+          "x": 480,
+          "y": 2720,
+          "w": 160,
+          "h": 160
+        },
+        "whistle": {
+          "x": 640,
+          "y": 2720,
+          "w": 160,
+          "h": 160
         }
-      }
+      },
+      "dedicatedSheet": "companions"
     },
     {
       "id": "COMP-CLARA",
@@ -1471,8 +1502,39 @@
           "y": 1600,
           "w": 160,
           "h": 160
+        },
+        "thinking": {
+          "x": 800,
+          "y": 2720,
+          "w": 160,
+          "h": 160
+        },
+        "alert": {
+          "x": 960,
+          "y": 2720,
+          "w": 160,
+          "h": 160
+        },
+        "happy": {
+          "x": 1120,
+          "y": 2720,
+          "w": 160,
+          "h": 160
+        },
+        "captive": {
+          "x": 1280,
+          "y": 2720,
+          "w": 160,
+          "h": 160
+        },
+        "whistle": {
+          "x": 1440,
+          "y": 2720,
+          "w": 160,
+          "h": 160
         }
-      }
+      },
+      "dedicatedSheet": "companions"
     },
     {
       "id": "NPC-31",
@@ -2195,5 +2257,78 @@
       }
     }
   ],
-  "portraitSheet": "./assets/sprites/portraits.png"
+  "portraitSheet": "./assets/sprites/portraits.png",
+  "companionSheet": {
+    "sheet": "./assets/sprites/companions.png",
+    "frameW": 96,
+    "frameH": 128,
+    "anchorX": 48,
+    "anchorY": 122,
+    "cols": 12,
+    "renderScale": 0.5,
+    "companions": {
+      "COMP-HARITH": {
+        "baseRow": 0,
+        "hasLantern": true
+      },
+      "COMP-CLARA": {
+        "baseRow": 8,
+        "hasLantern": false
+      }
+    },
+    "directions": {
+      "N": 0,
+      "NE": 1,
+      "E": 2,
+      "SE": 3,
+      "S": 4,
+      "SW": 5,
+      "W": 6,
+      "NW": 7
+    },
+    "animations": {
+      "idle": {
+        "cols": [
+          0,
+          1
+        ],
+        "frameMs": 650,
+        "loop": true
+      },
+      "walk": {
+        "cols": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "frameMs": 105,
+        "loop": true
+      },
+      "inspect": {
+        "cols": [
+          6,
+          7,
+          8
+        ],
+        "frameMs": 190,
+        "loop": false
+      },
+      "alert": {
+        "cols": [
+          9,
+          10
+        ],
+        "frameMs": 220,
+        "loop": false
+      },
+      "captive": {
+        "cols": [
+          11
+        ],
+        "frameMs": 800,
+        "loop": true
+      }
+    }
+  }
 }
